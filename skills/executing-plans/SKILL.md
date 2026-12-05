@@ -32,6 +32,12 @@ Tasks build their tests per the test-driven-development skill: one failing test 
 - In diazo, post each plan's tasks `building` as they start: several plans may show as building at once.
 - The main session keeps coordinating and runs no task commands itself, as with one plan. When a plan's worker returns, check it and start that plan's review without waiting for the other plans.
 
+## In a diazo folder
+
+During a diazo build, post each task and close the build as diazo's skill says in its "Showing the build", "Sign-off", "The wrap-up" and "Later" sections.
+
+Where they differ, those sections override Finish below: "Don't merge" yields to enabling auto-merge and waiting for the merge.
+
 ## Setup
 
 1. Resolve the canonical clone and workspace from its workspace instructions, then create and confirm the worktree and branch under the way of working's Git rules before naming a worker's worktree. Never implement on `main` without the user's explicit consent.

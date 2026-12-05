@@ -67,6 +67,12 @@ Each task carries its own check commands: the test command (and any build or lin
 - "Run the tests and make sure they pass": step
 - "Commit": step
 
+## In a diazo folder
+
+When a diazo folder is open, the plan's file follows the shape `diazo_print_plan` checks, which diazo's skill gives in its "Spec and plans" and "Plans" sections, not the template below.
+
+Sizing to the Risk and the Scope rules above still apply.
+
 ## Plan Document Header
 
 **Every plan MUST start with this header:**
