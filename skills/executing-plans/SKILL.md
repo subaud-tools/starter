@@ -34,7 +34,7 @@ Tasks build their tests per the test-driven-development skill: one failing test 
 
 ## In a diazo folder
 
-During a diazo build, post each task and close the build as diazo's skill says in its "Showing the build", "Sign-off", "Wrap-up" and "Later" sections.
+During a diazo build, post each task and close the build as diazo's skill says in its "Showing the build", "Sign-off", "The wrap-up" and "Later" sections.
 
 Where they differ, those sections override Finish below: "Don't merge" yields to enabling auto-merge and waiting for the merge.
 
