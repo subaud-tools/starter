@@ -236,12 +236,14 @@ needs = ["core"]
 [packages.kempt]
 description = "kempt: keeps this machine matching this file (kempt.tools)"
 
-  # kempt publishes no setup bundle; its installer already put it here, and
-  # this step keeps `kempt update` rolling it.
+  # Its installer already put it here; this step keeps `kempt update` rolling
+  # it and takes its setup: the kempt skill, its pi channel and its Claude
+  # Code plugin, which bring Ask an agent on kempt's page to sessions.
   [[packages.kempt.download]]
   site = "kempt.tools"
   tool = "kempt"
   bin = "kempt"
+  setup = true
 
   [[packages.kempt.verify]]
   command-exists = "kempt"
