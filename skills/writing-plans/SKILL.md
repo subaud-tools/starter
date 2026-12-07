@@ -16,7 +16,7 @@ The plan is usually executed by one `worker` subagent reading the whole plan as 
 **Announce at start:** "I'm using the writing-plans skill to create the implementation plan."
 
 **Where the plan goes:**
-- When the spec came from diazo: one plan per file, `plans/<n>-<topic>.md` in the planning folder, declared with `diazo_update` `plans` and printed with `diazo_print_plan`; a large spec gets several plans, each written when the one before it has produced its facts.
+- When the spec came from diazo: one plan per file, `plans/<n>-<topic>.md` in the planning folder, declared with `diazo_update` `plans` and printed with `diazo_print_plan`; a large spec gets several plans, declared as soon as you can see them, each waiting only on a real dependency (a pilot's fan-out waits on the pilot alone), as diazo's `spec-and-plans.md` says.
 - Otherwise, by default: `docs/plans/YYYY-MM-DD-<feature>.md` in the repo, committed on the work branch.
 - If `gh repo view --json visibility --jq .visibility` prints `PUBLIC`, ask the user which private repo keeps plans for it, and write it there at `docs/<repo>/plans/YYYY-MM-DD-<feature>.md`. Never commit it in the public repo.
 
@@ -69,7 +69,7 @@ Each task carries its own check commands: the test command (and any build or lin
 
 ## In a diazo folder
 
-When a diazo folder is open, the plan's file follows the shape `diazo_print_plan` checks, which diazo's skill gives in its "Spec and plans" and "Plans" sections, not the template below.
+When a diazo folder is open, the plan's file follows the shape `diazo_print_plan` checks, which diazo's `spec-and-plans.md` gives, not the template below. A diazo plan has no Review Focus section.
 
 Sizing to the Risk and the Scope rules above still apply.
 
@@ -178,7 +178,7 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
 
-**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The uncovered ones most likely to bite a person go in Review Focus, each with its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
+**4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The uncovered ones most likely to bite a person go in Review Focus, each with its test added to the owning task. An empty section means you checked and found none, not that you skipped the check. In a diazo folder there is no Review Focus section: add each test to the owning task's Checks line.
 
 **5. Proportion and scope:** Compare the plan's length to the spec's, and the Scope line to what the tasks actually build. A plan several times longer than the spec is a transcript of the program, not a plan: replace bodies with signatures, test names and assertions. Anything in a task that hasn't happened in real use moves to Follow-ups.
 

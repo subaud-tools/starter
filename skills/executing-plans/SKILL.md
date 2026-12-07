@@ -34,14 +34,12 @@ Tasks build their tests per the test-driven-development skill: one failing test 
 
 ## In a diazo folder
 
-During a diazo build, post each task and close the build as diazo's skill says in its "Showing the build", "Sign-off", "The wrap-up" and "Later" sections.
-
-Where they differ, those sections override Finish below: "Don't merge" yields to enabling auto-merge and waiting for the merge.
+During a diazo build, post each task and close the build as diazo's `build.md` says.
 
 ## Setup
 
 1. Resolve the canonical clone and workspace from its workspace instructions, then create and confirm the worktree and branch under the way of working's Git rules before naming a worker's worktree. Never implement on `main` without the user's explicit consent.
-2. Read the plan once, note its Scope line, Global Constraints and Review Focus. If the plan names a Spec, read that too: conflicts inside the plan resolve against it. A plan with no reachable spec gets a report note saying so; rulings made without one are provisional.
+2. Read the plan once, note its Scope line, Global Constraints and Review Focus (for a diazo plan, its Summary and every task's Checks line). If the plan names a Spec, read that too: conflicts inside the plan resolve against it. A plan with no reachable spec gets a report note saying so; rulings made without one are provisional.
 3. Record the base commit: `BASE=$(git -C <wt> rev-parse HEAD)`; the commands below use `$BASE`.
 4. Pick a run directory outside the repo: `${XDG_STATE_HOME:-$HOME/.local/state}/plans/<plan-basename>/`. The report (`report.md`) and the review package live there, never in the repo.
 
@@ -106,7 +104,7 @@ Build the package in the run directory:
 { git -C <wt> log --oneline "$BASE"..HEAD; git -C <wt> diff "$BASE"...HEAD; } > <run-dir>/review-package.diff
 ```
 
-Both modes end here. Dispatch a `reviewer` from the other provider family from the implementer (where the agent is pi, the `pi-subagent-dispatch` skill names the models; when the other family can't review, a same-family reviewer runs instead, noted in the PR and the report). Its three files are the plan (as the brief), the report, and the package. In the prompt, add the spec path, the plan's Review Focus section verbatim (the reviewer checks each line deliberately), and a pointer to the report's `Ruling:` lines so it can weigh the calls made. This is the one fresh-context review the run buys; don't skip it or replace it with your own read of the diff.
+Both modes end here. Dispatch a `reviewer` from the other provider family from the implementer (where the agent is pi, the `pi-subagent-dispatch` skill names the models; when the other family can't review, a same-family reviewer runs instead, noted in the PR and the report). Its three files are the plan (as the brief), the report, and the package. In the prompt, add the spec path, the plan's Review Focus section verbatim (for a diazo plan, its Summary and every task's Checks line; the reviewer checks each line deliberately), and a pointer to the report's `Ruling:` lines so it can weigh the calls made. This is the one fresh-context review the run buys; don't skip it or replace it with your own read of the diff.
 
 Handle the findings with the [receiving-code-review](../receiving-code-review/SKILL.md) skill: verify each against the code before acting, then sort it. The reviewer's severity labels are advice; grade a finding by what a reasonable person using this software gets if it ships. Its "Cannot verify from diff" list is yours too: each line becomes a ruling or a finding.
 
@@ -118,7 +116,7 @@ The review is finished when the approved behavior works and nothing regressed. A
 
 ## Finish
 
-Push the branch and open a PR against its base with `gh pr create --body-file`, per the way of working's Git rules (in visual/UX rounds, wait for the user to say the round is done). Don't merge.
+Push the branch and open a PR against its base with `gh pr create --body-file`, and enable auto-merge, per the way of working's Git rules (in visual/UX rounds, wait for the user to say the round is done). Don't merge locally.
 
 Once the merge response says merged, remove this run's worktree and its local branch: `git -C <wt> status --porcelain` prints nothing, then `git worktree remove <wt>` and `git branch -d <branch>` (`-D` after a squash merge, since squashed commits never become ancestors). This session made the worktree, so it knows nothing else uses it; leaving it is how worktrees pile up. If the merge comes after this session ends, the cleaning-up-branches skill's sweep finds it.
 

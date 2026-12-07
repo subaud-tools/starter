@@ -126,8 +126,7 @@ The subsections below serve the bounded and architectural paths (a spike stops a
 
 **Where the spec goes:**
 
-- `spec.md` in diazo's planning folder, `docs/specs/YYYY-MM-DD-<topic>/` in the repo, committed on the work branch at each approval.
-- If `gh repo view --json visibility --jq .visibility` prints `PUBLIC`, ask the user which private repo keeps specs for it, and put the folder there at `docs/<repo>/specs/YYYY-MM-DD-<topic>/`. Never commit it in the public repo.
+- `spec.md` in diazo's working folder. diazo publishes it to the workspace's home repo (the diazo skill's `home_repo` and `home_path`); commit none of it yourself.
 
 **Spec Self-Review:**
 After writing `spec.md` and before printing it, look at it with fresh eyes:
