@@ -200,9 +200,9 @@ needs = ["core"]
   to = "~/.pi/agent/skills/driving-chrome"
   backup = true
 
-  # The worker and reviewer subagents for Claude Code, from the files pi
-  # links (the pi package). An agent file of yours at either path is backed
-  # up first.
+  # The worker, reviewer and looker subagents for Claude Code, from the
+  # files pi links (the pi package). An agent file of yours at any of these
+  # paths is backed up first.
   [[packages.way-of-working.symlink]]
   from = "agents/worker.md"
   to = "~/.claude/agents/worker.md"
@@ -211,6 +211,11 @@ needs = ["core"]
   [[packages.way-of-working.symlink]]
   from = "agents/reviewer.md"
   to = "~/.claude/agents/reviewer.md"
+  backup = true
+
+  [[packages.way-of-working.symlink]]
+  from = "agents/looker.md"
+  to = "~/.claude/agents/looker.md"
   backup = true
 
   # Claude Code's read denies: the paths pi's permission policy denies (the
@@ -482,7 +487,7 @@ needs = ["core", "way-of-working"]
   file = "~/.pi/agent/claude-bridge.json"
   merge = { provider = { strictMcpConfig = true, autoMemoryEnabled = false, longContextExtraUsage = false } }
 
-  # The worker and reviewer subagents. They pin no model, so the dispatch
+  # The worker, reviewer and looker subagents. They pin no model, so the dispatch
   # picks one (the pi-subagent-dispatch skill).
   [[packages.pi.symlink]]
   from = "agents/worker.md"
@@ -492,6 +497,11 @@ needs = ["core", "way-of-working"]
   [[packages.pi.symlink]]
   from = "agents/reviewer.md"
   to = "~/.pi/agent/agents/reviewer.md"
+  backup = true
+
+  [[packages.pi.symlink]]
+  from = "agents/looker.md"
+  to = "~/.pi/agent/agents/looker.md"
   backup = true
 
   # fallbackSubagent = "none": a misspelled subagent type fails instead of
@@ -516,6 +526,9 @@ needs = ["core", "way-of-working"]
 
   [[packages.pi.verify]]
   symlink-target = { link = "~/.pi/agent/agents/reviewer.md", target = "agents/reviewer.md" }
+
+  [[packages.pi.verify]]
+  symlink-target = { link = "~/.pi/agent/agents/looker.md", target = "agents/looker.md" }
 
 # ---------------------------------------------------------------------------
 # neovim: Neovim with a LazyVim config, and what LazyVim needs (ripgrep, fd,

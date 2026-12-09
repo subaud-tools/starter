@@ -60,9 +60,9 @@ Each check applies when you choose what to build or recommend.
 - Anything that crosses a language or service boundary is typed and machine-checked: a generated contract that fails the build on drift.
 - When two parts of a UI do the same job, consolidate; when a surface looks wrong, first ask whether it should exist.
 - Before using an LLM for a mechanical string task, build the regex too and compare both on real data.
-- When designing anything with a UI, build mockups without asking first; don't describe layouts only in text. When checking page work, look at the real rendered page and assert visibility and geometry, not just that elements exist.
+- When designing anything with a UI, build mockups without asking first; don't describe layouts only in text. When checking page work, look at the real rendered page and assert visibility and geometry, not just that elements exist. Screenshots go to the `looker` subagent with the mockup or the ask; you act on its few lines. Read an image yourself only when the user tells you to look at it yourself.
 - For anything the user uses directly (a TUI, CLI output, a page), the user's hands-on use is the merge gate: demo early and iterate one visible change at a time. In visual rounds a green gate means "ready for the user's next look"; open the PR when the user says the round is done.
-- In UX iteration, edit live and rebuild in seconds: no worker, review or full gate per change. Walk each change yourself in a headless browser (console errors, element positions, screenshots) before the user looks; run the gates and one review when the user says the round is done.
+- In UX iteration, edit live and rebuild in seconds: no worker, review or full gate per change. Walk each change yourself in a headless browser (console errors, element positions, screenshots sent to the looker) before the user looks; run the gates and one review when the user says the round is done.
 
 ## Running work
 
