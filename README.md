@@ -33,7 +33,7 @@ and opens your agent on "Get me started with subaud."
 |---|---|
 | `core` | tmux |
 | `terminal` | Ghostty and FiraCode Nerd Font on a Mac, and yazi: cast opens sessions in Ghostty and runs yazi in its sidebar |
-| `way-of-working` | the shared rules (`way-of-working.md`), loaded by Claude Code through one import line in `~/.claude/CLAUDE.md` and by pi as `~/.pi/agent/APPEND_SYSTEM.md`, and the process skills, each linked into `~/.claude/skills` and `~/.pi/agent/skills`; for Claude Code, also the worker and reviewer subagents (`~/.claude/agents`) and the read denies below, added to `~/.claude/settings.json` |
+| `way-of-working` | the shared rules (`way-of-working.md`), loaded by Claude Code through one import line in `~/.claude/CLAUDE.md` and by pi as `~/.pi/agent/APPEND_SYSTEM.md`, and the process skills, each linked into `~/.claude/skills` and `~/.pi/agent/skills`; for Claude Code, also the worker, reviewer and looker subagents (`~/.claude/agents`) and the read denies below, added to `~/.claude/settings.json` |
 | `kempt` | kempt itself, so `kempt update` keeps it current |
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
@@ -52,7 +52,7 @@ agent, or run the command yourself:
 
 | Package | What | Adopt it |
 |---|---|---|
-| `pi` | the pi coding agent on your Claude Code login (the claude-bridge provider), its extensions, the worker and reviewer subagents, and a permission policy that asks before any command off its allow list | `kempt adopt pi`, then apply (below) |
+| `pi` | the pi coding agent on your Claude Code login (the claude-bridge provider), its extensions, the worker, reviewer and looker subagents, and a permission policy that asks before any command off its allow list | `kempt adopt pi`, then apply (below) |
 | `neovim` | Neovim with a LazyVim config, ripgrep, fd and FiraCode Nerd Font; an existing `~/.config/nvim` is backed up first | `kempt adopt neovim && kempt apply -yes` |
 
 `kempt adopt` only saves the choice; `kempt apply` installs it. `pi` installs
