@@ -76,6 +76,7 @@ Each check applies when you choose what to build or recommend.
 - Run `date` before anything time-sensitive; the session's date is from when it started.
 - Never `source venv/bin/activate`; call `venv/bin/<tool>` directly.
 - When a tool result is saved to a file, parse the file with `jq` or Python rather than paging it.
+- Send long build, test and CI output to a file, then read its tail or grep it; never read the whole output into the conversation.
 - When a shell command carries message text (PR bodies, comments), never put backticks or heredoc metacharacters in it; write the body to a file (`--body-file`) instead.
 - When the user leaves a run going overnight, keep executing: rule on ambiguities yourself, record each ruling with its reasoning and cost if wrong, stop only for destructive or scope decisions, and leave a morning report.
 - Never delete the user's private-key files after storing the credential elsewhere; read the stored secret back first.
