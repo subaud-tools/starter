@@ -465,13 +465,13 @@ needs = ["core", "way-of-working"]
   # collect duplicates. extensions turns off pi's built-in MCP, which
   # pi-mcp-adapter replaces. A layer on top adds its own packages; kempt
   # combines the lists.
-  # Models the bridge serves at 1M compact at about 250K (reserveTokens
-  # 750000), not near the 1M ceiling; the list matches the bridge's 1M list.
-  # Plan-gated and 200K models get no entry.
+  # remove drops the per-model reserveTokens overrides an earlier starter
+  # wrote: compacting at 250K freed too little to pay for its summaries.
   [[packages.pi.json-merge]]
   file = "~/.pi/agent/settings.json"
   arrays = "replace"
-  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000, modelOverrides = { "claude-bridge/claude-mythos-5-2" = { reserveTokens = 750000 }, "claude-bridge/claude-mythos-5-1" = { reserveTokens = 750000 }, "claude-bridge/claude-fable-5" = { reserveTokens = 750000 }, "claude-bridge/claude-fable-5-1" = { reserveTokens = 750000 }, "claude-bridge/claude-fable-5-2" = { reserveTokens = 750000 }, "claude-bridge/claude-opus-5-5" = { reserveTokens = 750000 }, "claude-bridge/claude-opus-5" = { reserveTokens = 750000 }, "claude-bridge/claude-opus-4-8" = { reserveTokens = 750000 }, "claude-bridge/claude-opus-4-7" = { reserveTokens = 750000 }, "claude-bridge/claude-sonnet-5" = { reserveTokens = 750000 }, "claude-bridge/claude-sonnet-5-5" = { reserveTokens = 750000 }, "claude-bridge/claude-haiku-5-5" = { reserveTokens = 750000 } } }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.2-subaud-tools.1", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@42.2.0-subaud-tools.1", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.5", "npm:pi-wakeup@0.4.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-casebook", "npm:pi-auto-reload@0.2.1" ] }
+  remove = [ "compaction.modelOverrides" ]
+  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000 }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.2-subaud-tools.1", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@42.2.0-subaud-tools.1", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.5", "npm:pi-wakeup@0.4.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-casebook", "npm:pi-auto-reload@0.2.1" ] }
 
   # The permission policy: yolo mode off, so a tool call off the allow list
   # asks first, and the denies (environment files, ~/.ssh, token files, git
