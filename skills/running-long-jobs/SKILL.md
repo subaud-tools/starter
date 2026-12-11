@@ -41,7 +41,7 @@ The same goes for any wait a command can do: give `wake_when_done` the command, 
 
 | What you wait on | The command |
 |---|---|
-| A pull request's checks or merge | `gh run watch <run> --exit-status` on its CI run, the id from `gh run list --branch <branch> --workflow ci --limit 1 --json databaseId --jq '.[0].databaseId'`; then read the pull request once, since auto-merge follows within seconds |
+| A pull request's checks or merge | `gh run watch <run> --exit-status` on its CI run, the id from `gh run list --branch <branch> --workflow ci --limit 1 --json databaseId --jq '.[0].databaseId'` (empty for a few seconds after a push, until GitHub starts the run); then read the pull request once, since auto-merge follows within seconds |
 | A release or any other GitHub workflow run | `gh run watch <run> --exit-status` |
 | An AWS deploy | `aws cloudformation wait stack-update-complete --stack-name <name>` (or its create or delete form) |
 | A long local test run | the test command itself |
