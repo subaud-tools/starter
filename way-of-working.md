@@ -70,7 +70,7 @@ Each check applies when you choose what to build or recommend.
 - Read-only actions are always allowed: when debugging, gather real logs and state without asking. Take mutations one explicit step at a time.
 - When an accepted plan still has tasks left, keep going. Stop only when it's done, truly blocked, needs the user's decision, or a finding makes the plan wrong.
 - Keep the main session responsive. Hand self-contained work (implementation, reviews, broad searches) to subagents and keep talking with the user while they run; do small or judgment-heavy work inline.
-- Never wait inside a tool call: no long `sleep` and no loop that sleeps between checks (CI, merges, deploys). Check once, then schedule a wakeup or a recurring check.
+- Never wait inside a tool call: no long `sleep` and no loop that sleeps between checks. When a command can wait for the thing (`gh event listen` on a pull request, `gh run watch <run> --exit-status`, `aws cloudformation wait`), check once, then hand that command to `wake_when_done`; set a timer only when no command can (a wait on a person), never as a backup.
 - Waiting isn't building time. When blocked, finish what's left of the ask or schedule a wakeup; don't fill the wait with later items.
 - A command that only needs to finish (deploy, build, test suite) runs in a named tmux window the user can watch; work needing judgment goes to a subagent. Never nohup or detach.
 - Run `date` before anything time-sensitive; the session's date is from when it started.
