@@ -51,7 +51,7 @@ Dispatch one `worker` with a short prompt naming: the plan file as its brief, th
 - Commit as the plan's commit steps say.
 - Put every deviation from the plan in the report as a `Ruling:` line, and one line per finished task with its commits and test result.
 - Stop and return `BLOCKED` if the work needs files or features the plan doesn't name, saying what and why.
-- To wait on its own pull request's checks or a workflow run, run the waiting command directly (`gh event listen` on the pull request, `gh run watch <run> --exit-status`) and read the result when it returns; never a `sleep` or a polling loop. A worker may wait inside a command this way; the main session never does.
+- To wait on its own pull request's checks or a workflow run, run the waiting command directly (`gh run watch <run> --exit-status` on the pull request's CI run) and read the result when it returns; never a `sleep` or a polling loop. A worker may wait inside a command this way; the main session never does.
 
 While it runs, don't commit in that worktree. When it returns, read the report, and check that the diff (`git -C <wt> diff "$BASE"...HEAD`) stays within the plan's scope.
 
