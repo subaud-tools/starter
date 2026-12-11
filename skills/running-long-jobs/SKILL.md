@@ -41,12 +41,12 @@ The same goes for any wait a command can do: give `wake_when_done` the command, 
 
 | What you wait on | The command |
 |---|---|
-| A pull request's checks or merge | `gh event listen --resource <PR URL> --event com.github.pull_request.check_suite.status.changed.v1,com.github.pull_request.state.changed.v1` |
+| A pull request's checks or merge | `gh run watch <run> --exit-status` on its CI run, the id from `gh run list --branch <branch> --workflow ci --limit 1 --json databaseId --jq '.[0].databaseId'`; then read the pull request once, since auto-merge follows within seconds |
 | A release or any other GitHub workflow run | `gh run watch <run> --exit-status` |
 | An AWS deploy | `aws cloudformation wait stack-update-complete --stack-name <name>` (or its create or delete form) |
 | A long local test run | the test command itself |
 
-`gh event listen` reports only what happens after it attaches: read the pull request's state once after starting the wait. Subagents, diazo, muster, galley and imprint already wake you; they need nothing.
+Use `gh run watch` on every machine: `gh event listen` is a GitHub preview that billet's app sign-in is refused. Subagents, diazo, muster, galley and imprint already wake you; they need nothing.
 
 ## Clean up
 
