@@ -352,6 +352,19 @@ needs = ["core"]
   bin = "casebook"
   setup = true
 
+  # The sweep that keeps the disk from filling: every hour, on every machine.
+  # program is not ~-expanded, so sh finds casebook under $HOME.
+  [[packages.casebook.service]]
+  label = "tools.casebook.tidy"
+  program = ["/bin/sh", "-c", "exec \"$HOME/.local/bin/casebook\" tidy"]
+  keep-alive = false
+  run-at-load = false
+  start-interval = 3600
+  stdout = "~/.local/state/casebook/tidy.out"
+  stderr = "~/.local/state/casebook/tidy.out"
+  [packages.casebook.service.env]
+  PATH = "~/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@24/bin:/usr/local/go/bin:/usr/local/bin:/usr/bin:/bin"
+
   [[packages.casebook.verify]]
   command-exists = "casebook"
 
