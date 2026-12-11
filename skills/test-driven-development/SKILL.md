@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Builds code test-first with red, green, refactor, writing one failing test per behavior the spec or plan asks for (or one that reproduces the bug actually seen) and nothing beyond. Use when implementing a feature, a bug fix or a behavior change, before writing the implementation code, and when deciding which tests a task needs.
+description: Use when implementing a feature, a bug fix or a behavior change, before writing the implementation code, and when deciding which tests a task needs. Builds code test-first with red, green, refactor, writing one failing test per behavior the spec or plan asks for (or one that reproduces the bug actually seen) and nothing beyond.
 ---
 
 # Test-Driven Development
@@ -15,14 +15,14 @@ Write the test first. Watch it fail. Write the minimal code to pass. Watch it pa
 
 ## What Gets a Test
 
-A test earns its place by pinning a behavior someone asked for or a failure that happened. The way of working's "Scope" applies to tests like any other code.
+A test earns its place by pinning a behavior someone asked for or a failure that happened. The way of working's Scope applies to tests like any other code.
 
 - **New project or new feature:** one failing test per behavior the spec or plan asks for, written from its acceptance criteria. The plan's test steps name them; when a spec has no plan, list the behaviors from its acceptance criteria first.
 - **Bug fix:** start with a test that reproduces the failure actually seen (the input, the wrong output or the error from the real report or log). It must fail for the same reason the bug did.
 - **Behavior change:** change or add the test for the new behavior first, and watch the old code fail it.
 - **Not tested:** cases nobody asked for and that haven't happened, "more tests to be safe", trivial code (constants, getters, forwarding), and prose meant for people. Record a case you think matters as a one-line follow-up instead.
 - **Needs the user's yes:** stress or fuzz runs, and test code larger than the feature it tests (the way of working: checks cost what they guard).
-- **The user checks by looking:** what the user can see (layout, motion, colour, the feel of a TUI) is checked by the user looking at the real thing, not by a test. Give the user the URL or command to see it.
+- **The user checks by looking:** what the user can see (layout, motion, colour, the feel of a TUI) is checked by the user looking at the real thing, not by a test (the way of working's Scope). Give the user the URL or command to see it.
 - **Ask the user first:** throwaway prototypes, generated code and configuration files, where a test may cost more than it protects.
 
 ## Red, Green, Refactor
@@ -217,4 +217,4 @@ Before calling the work done:
 | Must mock everything | The code is too coupled. Pass the dependency in. |
 | Test setup is huge | Extract helpers. Still complex? Simplify the design. |
 
-For a bug whose cause you don't yet know, use the systematic-debugging skill to find the root cause first; its fix starts with the reproducing test from this skill.
+For a bug whose cause you don't yet know, use **systematic-debugging** to find the root cause first; its fix starts with the reproducing test from this skill.

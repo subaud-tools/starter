@@ -1,6 +1,6 @@
 ---
 name: running-long-jobs
-description: Use before running any command likely to take more than a minute that only needs to finish (a deploy, build, test suite, benchmark, migration, data load), or before waiting on a pull request's checks, a workflow run or a deploy. Runs the command in a named tmux window the user can watch, checks it from a log file, is woken when it ends, and closes the window when done.
+description: Use when about to run a command likely to take more than a minute that only needs to finish (a deploy, build, test suite, benchmark, migration, data load), or to wait on a pull request's checks, a workflow run or a deploy. Runs the command in a named tmux window the user can watch, checks it from a log file, is woken when it ends, and closes the window when done.
 ---
 
 # Running long jobs in a tmux window

@@ -1,6 +1,6 @@
 ---
 name: cleaning-up-branches
-description: Use when cleaning up stale local or remote git branches or worktrees in any repo, deciding which branches are safe to delete, or when a cleanup pass finds branches "not merged" that look done.
+description: Use when cleaning up stale local or remote git branches or worktrees in any repo, deciding which branches are safe to delete, or when a cleanup pass finds branches "not merged" that look done. Says which branches are disposable, squash merges included, and what to check on the ones that survive.
 ---
 
 # Cleaning up branches
@@ -16,7 +16,7 @@ A branch is disposable if either is true:
 - it is an ancestor of `origin/main` or `origin/dev`, or
 - its name is the head ref of a merged PR (`gh api 'repos/<owner>/<repo>/pulls?state=closed&per_page=100' --paginate`, entries with `merged_at` set) **and** its current tip is the PR's `head.sha`. A name match alone can be a reused name or carry commits added after the merge, so a branch whose tip differs is not disposable.
 
-Never delete a branch that has an open PR or is checked out in a worktree you haven't removed. Print the full list of worktrees and branches you will remove, with why each is disposable, before removing any; a worktree with uncommitted changes is never on it.
+Never delete a branch that has an open PR or is checked out in a worktree you haven't removed. Before removing any, print the full list of worktrees and branches you will remove, with why each is disposable, as the way of working's Git says; a worktree with uncommitted changes is never on it.
 
 ## Second pass on survivors
 
