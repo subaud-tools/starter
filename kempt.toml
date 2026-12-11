@@ -1,7 +1,8 @@
 # kempt.toml: the subaud starter. Sets up a machine for the subaud suite:
-# tmux, Ghostty and yazi, every suite tool with its release setup (skills,
+# tmux and Ghostty, the 1.0 suite tools with their release setup (skills,
 # Claude Code plugin, pi channel), and the way of working (shared rules and
-# process skills). pi and neovim are packages a machine adopts on top.
+# process skills). casebook, muda, sift, imprint, cull and the sidebar (yazi)
+# are packages a machine adopts on top, like pi and neovim.
 #
 # https://subaud.tools/setup.sh runs it, from the line on the account page:
 #
@@ -33,19 +34,16 @@ description = "tmux"
   command-exists = "tmux"
 
 # ---------------------------------------------------------------------------
-# terminal: what cast needs around it. cast opens sessions in Ghostty and runs
-# yazi in its sidebar. FiraCode Nerd Font is the font the Ghostty config names
-# and carries the icons yazi draws. A config already at either path is backed
-# up before the link replaces it.
+# terminal: what cast needs around it. cast opens sessions in Ghostty.
+# FiraCode Nerd Font is the font the Ghostty config names. A config already at
+# the path is backed up before the link replaces it.
 # ---------------------------------------------------------------------------
 [packages.terminal]
-description = "Ghostty (Mac) and yazi, with FiraCode Nerd Font"
+description = "Ghostty (Mac), with FiraCode Nerd Font"
 needs = ["core"]
 
-  # Linux: Ghostty is a Mac cask here, and yazi is not in Ubuntu 24.04's
-  # apt; both stay Mac-only.
+  # Linux: Ghostty is a Mac cask here; it stays Mac-only.
   [[packages.terminal.install]]
-  brew.formulas = ["yazi"]
   brew.casks = ["ghostty", "font-fira-code-nerd-font"]
   only = { os = "darwin" }
 
@@ -56,13 +54,27 @@ needs = ["core"]
   backup = true
   only = { os = "darwin" }
 
-  [[packages.terminal.symlink]]
+# ---------------------------------------------------------------------------
+# sidebar: yazi. cast's sidebar (off by default) runs yazi; adopt this to turn
+# it on (`kempt adopt sidebar`). A config already at ~/.config/yazi is backed
+# up before the link replaces it.
+# ---------------------------------------------------------------------------
+[packages.sidebar]
+description = "yazi, for cast's sidebar"
+needs = ["core"]
+
+  # yazi is not in Ubuntu 24.04's apt, so it stays Mac-only.
+  [[packages.sidebar.install]]
+  brew.formulas = ["yazi"]
+  only = { os = "darwin" }
+
+  [[packages.sidebar.symlink]]
   from = "config/yazi"
   to = "~/.config/yazi"
   backup = true
 
   # yazi is not installed on Linux, so there is nothing to verify there.
-  [[packages.terminal.verify]]
+  [[packages.sidebar.verify]]
   command-exists = "yazi"
   only = { os = "darwin" }
 
@@ -280,7 +292,7 @@ needs = ["core"]
   command-exists = "galley"
 
 [packages.tackle]
-description = "tackle: cast, scratch, creel, sift, imprint and cull (tackle.tools)"
+description = "tackle: cast, scratch and creel (tackle.tools)"
 needs = ["core"]
 
   [[packages.tackle.download]]
@@ -303,27 +315,6 @@ needs = ["core"]
   bin = "creel"
   setup = true
 
-  [[packages.tackle.download]]
-  site = "tackle.tools"
-  product = "tackle"
-  tool = "sift"
-  bin = "sift"
-  setup = true
-
-  [[packages.tackle.download]]
-  site = "tackle.tools"
-  product = "tackle"
-  tool = "imprint"
-  bin = "imprint"
-  setup = true
-
-  [[packages.tackle.download]]
-  site = "tackle.tools"
-  product = "tackle"
-  tool = "cull"
-  bin = "cull"
-  setup = true
-
   [[packages.tackle.verify]]
   command-exists = "cast"
 
@@ -333,13 +324,44 @@ needs = ["core"]
   [[packages.tackle.verify]]
   command-exists = "creel"
 
-  [[packages.tackle.verify]]
+[packages.sift]
+description = "sift: tidy your agent's instruction files (tackle.tools)"
+needs = ["core"]
+
+  [[packages.sift.download]]
+  site = "tackle.tools"
+  product = "tackle"
+  tool = "sift"
+  bin = "sift"
+  setup = true
+
+  [[packages.sift.verify]]
   command-exists = "sift"
+[packages.imprint]
+description = "imprint: publish npm packages with your agent (tackle.tools)"
+needs = ["core"]
 
-  [[packages.tackle.verify]]
+  [[packages.imprint.download]]
+  site = "tackle.tools"
+  product = "tackle"
+  tool = "imprint"
+  bin = "imprint"
+  setup = true
+
+  [[packages.imprint.verify]]
   command-exists = "imprint"
+[packages.cull]
+description = "cull: weed out tests that don't earn their place (tackle.tools)"
+needs = ["core"]
 
-  [[packages.tackle.verify]]
+  [[packages.cull.download]]
+  site = "tackle.tools"
+  product = "tackle"
+  tool = "cull"
+  bin = "cull"
+  setup = true
+
+  [[packages.cull.verify]]
   command-exists = "cull"
 
 [packages.casebook]
@@ -573,5 +595,5 @@ needs = ["core"]
 
 # ---------------------------------------------------------------------------
 [profiles.suite]
-description = "tmux, Ghostty and yazi, the whole subaud suite and the way of working"
-packages = ["core", "terminal", "way-of-working", "kempt", "muster", "galley", "tackle", "casebook", "muda", "diazo", "billet"]
+description = "tmux and Ghostty, the subaud 1.0 tools and the way of working"
+packages = ["core", "terminal", "way-of-working", "kempt", "muster", "galley", "tackle", "diazo", "billet"]

@@ -7,8 +7,6 @@ description: Use when cleaning up stale local or remote git branches or worktree
 
 `git branch --merged` and other ancestry checks miss squash-merged branches: their commits never become ancestors of the base, so finished work looks unmerged.
 
-Start with `casebook tidy --preview`: it lists the worktrees and branches that are clean and landed, which the hourly sweep removes by itself, and the ones it leaves with the reason for each. This skill is for the ones it leaves.
-
 Locate agent-created worktrees using the way of working's Git placement rule and the canonical workspace instructions, then verify actual git registrations; placement never proves a branch or worktree disposable.
 
 ## Which branches are disposable

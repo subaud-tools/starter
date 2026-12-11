@@ -23,7 +23,7 @@ import sys
 import tomllib
 
 # Packages a machine adopts on top of the suite (`kempt adopt <name>`).
-ADOPTABLE = {"pi", "neovim"}
+ADOPTABLE = {"pi", "neovim", "casebook", "muda", "sift", "imprint", "cull", "sidebar"}
 
 # Allow exceptions in pi's path policy that Claude Code's deny rules cannot
 # express: a `!` carve-out reaches only rules relative to the current

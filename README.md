@@ -1,8 +1,8 @@
 # subaud starter
 
 A minimal [kempt](https://kempt.tools) config that sets up a machine for the
-[subaud](https://subaud.tools) suite: tmux, Ghostty and yazi, every suite
-tool (muster, galley, kempt, tackle, casebook, muda, diazo, billet) with the skills,
+[subaud](https://subaud.tools) suite: tmux and Ghostty, the subaud 1.0
+tools (muster, galley, kempt, tackle, diazo, billet) with the skills,
 Claude Code plugin and pi channel each release ships, and the way of working:
 shared rules and process skills for your agent. No shell config and no
 personal settings; every file it links over yours is backed up first.
@@ -32,14 +32,12 @@ and opens your agent on "Get me started with subaud."
 | Package | What |
 |---|---|
 | `core` | tmux |
-| `terminal` | Ghostty and FiraCode Nerd Font on a Mac, and yazi: cast opens sessions in Ghostty and runs yazi in its sidebar |
+| `terminal` | Ghostty and FiraCode Nerd Font on a Mac: cast opens sessions in Ghostty |
 | `way-of-working` | the shared rules (`way-of-working.md`), loaded by Claude Code through one import line in `~/.claude/CLAUDE.md` and by pi as `~/.pi/agent/APPEND_SYSTEM.md`, and the process skills, each linked into `~/.claude/skills` and `~/.pi/agent/skills`; for Claude Code, also the worker, reviewer and looker subagents (`~/.claude/agents`) and the read denies below, added to `~/.claude/settings.json` |
 | `kempt` | kempt itself, so `kempt update` keeps it current |
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
-| `tackle` | cast, scratch, creel, sift, imprint and cull |
-| `casebook` | triage your repos, branches and PRs with your agent |
-| `muda` | find and fix delivery waste in your pipelines |
+| `tackle` | cast, scratch and creel |
 | `diazo` | plan a change with your agent on a shared page |
 | `billet` | your project workspaces in your own AWS account |
 
@@ -47,13 +45,19 @@ and opens your agent on "Get me started with subaud."
 
 ## Packages to adopt
 
-Two packages are not in `suite`; a machine adopts them on top of it. Ask your
+These packages are not in `suite`; a machine adopts them on top of it. Ask your
 agent, or run the command yourself:
 
 | Package | What | Adopt it |
 |---|---|---|
 | `pi` | the pi coding agent on your Claude Code login (the claude-bridge provider), its extensions, the worker, reviewer and looker subagents, and a permission policy that asks before any command off its allow list | `kempt adopt pi`, then apply (below) |
 | `neovim` | Neovim with a LazyVim config, ripgrep, fd and FiraCode Nerd Font; an existing `~/.config/nvim` is backed up first | `kempt adopt neovim && kempt apply -yes` |
+| `casebook` | triage your repos, branches and PRs with your agent; an hourly tidy service removes finished worktrees | `kempt adopt casebook && kempt apply -yes` |
+| `muda` | find and fix delivery waste in your pipelines | `kempt adopt muda && kempt apply -yes` |
+| `sift` | tidy your agent's instruction files | `kempt adopt sift && kempt apply -yes` |
+| `imprint` | publish npm packages with your agent | `kempt adopt imprint && kempt apply -yes` |
+| `cull` | weed out tests that don't earn their place | `kempt adopt cull && kempt apply -yes` |
+| `sidebar` | yazi, which cast's sidebar (off by default) runs; its config is linked into `~/.config/yazi` and an existing one is backed up first | `kempt adopt sidebar && kempt apply -yes` |
 
 `kempt adopt` only saves the choice; `kempt apply` installs it. `pi` installs
 with npm on Node 24. On a Mac Node comes from Homebrew's `node@24`, which
@@ -99,7 +103,7 @@ Three things differ from pi. Claude Code denies all of `~/.ssh`, the public halv
 
 CI checks that `kempt.toml` parses, matches kempt's schema
 (`.github/kempt.schema.json`, from `kempt schema`), and that the `suite`
-profile selects every package but the two to adopt, and that the deny list
+profile selects every package but the ones to adopt, and that the deny list
 for Claude Code is pi's policy, path for path. It also fails when a
 tracked file holds a home path, an email address other than a noreply one, a
 12-digit number or a private key. Run both with `python .github/check.py`. On
