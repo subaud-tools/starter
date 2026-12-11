@@ -1,6 +1,8 @@
 # Visual Companion Guide
 
-Browser-based visual brainstorming companion for showing mockups, diagrams, and options.
+A browser-based companion for showing mockups, diagrams, and visual options during a bounded design (the architectural path shows them on diazo's cards). It is a tool, not a mode: it doesn't mean every question goes through the browser.
+
+When a question would be clearer shown than told (a real mockup, layout or diagram question, not merely a UI topic), build the mockup without asking first, as the way of working's Engineering says: start the server with `--open` and show it, and say in one line that it's up.
 
 ## When to Use
 
