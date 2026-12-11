@@ -2,6 +2,23 @@
 
 These rules apply in every project. A project's own `CLAUDE.md` or `AGENTS.md` holds what is true only there, and can override these for that project.
 
+## Which skill
+
+Before starting a task, read the skill its kind of task calls for. The rules below hold everywhere; a skill holds the steps.
+
+- An idea, feature or behaviour change to design, before any spec or plan → **brainstorming**
+- An approved design or requirements to turn into a plan → **writing-plans**
+- An approved plan to build → **executing-plans**
+- Code to write for a feature, a bug fix or a behaviour change → **test-driven-development**
+- A bug, a failing test or a build, or behaviour you didn't expect → **systematic-debugging**
+- Review findings from a reviewer, the user or a pull request comment → **receiving-code-review**
+- A command likely to take more than a minute, or a wait on CI, a release or a deploy → **running-long-jobs**
+- A subagent to dispatch from a pi session → **pi-subagent-dispatch**
+- Stale branches or worktrees to clean up → **cleaning-up-branches**
+- Pages to click, fill or read in the user's own Chrome → **driving-chrome**
+- "Remember this", or a lesson worth keeping beyond this session → **remembering**
+- A request that might call for a subaud tool (diazo, galley, muster, kempt and the rest) → **using-the-tools**
+
 ## Asking and explaining
 
 - Ask clear, specific questions in plain language, with no shorthand, jargon or assumed context. Give a concrete example of the problem, then one clear question.
@@ -70,7 +87,7 @@ Each check applies when you choose what to build or recommend.
 - Read-only actions are always allowed: when debugging, gather real logs and state without asking. Take mutations one explicit step at a time.
 - When an accepted plan still has tasks left, keep going. Stop only when it's done, truly blocked, needs the user's decision, or a finding makes the plan wrong.
 - Keep the main session responsive. Hand self-contained work (implementation, reviews, broad searches) to subagents and keep talking with the user while they run; do small or judgment-heavy work inline.
-- Never wait inside a tool call: no long `sleep` and no loop that sleeps between checks. When a command can wait for the thing (`gh run watch <run> --exit-status` on a pull request's CI run or a release, `aws cloudformation wait`), check once, then hand that command to `wake_when_done`; set a timer only when no command can (a wait on a person), never as a backup.
+- Never wait inside a tool call: no long `sleep` and no loop that sleeps between checks. When a command can wait for the thing, check once, then start that command so the session is woken when it exits (**running-long-jobs** says how in each harness); set a timer only when no command can (a wait on a person), never as a backup.
 - Waiting isn't building time. When blocked, finish what's left of the ask or schedule a wakeup; don't fill the wait with later items.
 - A command that only needs to finish (deploy, build, test suite) runs in a named tmux window the user can watch; work needing judgment goes to a subagent. Never nohup or detach.
 - Run `date` before anything time-sensitive; the session's date is from when it started.
@@ -107,7 +124,3 @@ Each check applies when you choose what to build or recommend.
 
 - Subagent briefs size proof to risk: for a small change, CI and the first real run are the test; give each a timebox, and have it report back when stuck.
 - A reviewer runs on a different model family from the implementer, so its blind spots differ; when that family can't run (signed out, out of usage), use the same family rather than block, and say so in the PR.
-
-## Remembering things
-
-When the user says "remember this", or a session learns something worth keeping, use the `remembering` skill: it says which file each kind of information belongs in, and you propose the edit as a diff for the user to approve.

@@ -5,6 +5,8 @@ description: Use when dispatching subagents from a pi session (Agent tool) — i
 
 # Dispatching pi subagents
 
+This skill is pi's: it is linked into pi only, since Claude Code runs its subagents on its own login and models.
+
 Verified 2026-10-04 on pi 1.0.1 and `@tintinweb/pi-subagents` 0.19.0.
 
 ## Choosing the model
