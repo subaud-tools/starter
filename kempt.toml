@@ -434,8 +434,10 @@ needs = ["core"]
 # ---------------------------------------------------------------------------
 # pi: the pi coding agent on the Claude Code login (the claude-bridge
 # provider), with its extensions, the worker, reviewer and looker subagents, and a
-# permission policy that asks before anything off its allow list. Not in the
-# suite: setup.sh adopts it when the line names pi (`kempt adopt pi`).
+# permission policy that asks before anything off its allow list. On Linux it
+# also installs Claude Code, which that login needs. Not in the suite: setup.sh
+# adopts it when the line names pi (`kempt adopt pi`), and a billet workspace
+# adopts it for every person.
 # ---------------------------------------------------------------------------
 [packages.pi]
 description = "pi coding agent on the claude-bridge provider, with its extensions"
@@ -458,6 +460,14 @@ needs = ["core", "way-of-working"]
   file = "~/.zprofile"
   line = 'for d in /opt/homebrew/opt/node@24/bin /usr/local/opt/node@24/bin; do [ -d "$d" ] && PATH="$d:$PATH"; done; export PATH'
   only = { os = "darwin" }
+
+  # Claude Code on Linux: billet's Claude sign-in runs `claude` as the
+  # person, and the claude-bridge provider rests on that login. npm's global
+  # prefix on a workspace is ~/.local, so it lands in ~/.local/bin. On a Mac
+  # setup.sh installs Claude Code.
+  [[packages.pi.install]]
+  npm = ["@anthropic-ai/claude-code"]
+  only = { os = "linux" }
 
   [[packages.pi.install]]
   npm = ["@earendil-works/pi-coding-agent"]
