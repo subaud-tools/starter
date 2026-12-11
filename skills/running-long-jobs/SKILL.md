@@ -29,7 +29,24 @@ Tell the user the window name and what it runs, in one line.
 
 - Done yet: `grep '^exit=' /tmp/pi-job-api-tests.log`.
 - Progress or the failure: `tail -n 40 /tmp/pi-job-api-tests.log`.
-- Not done: call `schedule_wakeup` with a delay that fits the job; never sleep or loop in a tool call.
+- Not done: hand `wake_when_done` a command that exits when the log gets its exit line, so you are woken the moment the job ends; never sleep or loop in a tool call:
+
+  ```sh
+  until grep -q '^exit=' /tmp/pi-job-api-tests.log; do sleep 5; done; tail -n 20 /tmp/pi-job-api-tests.log
+  ```
+
+## Waiting on anything else
+
+The same goes for any wait a command can do: give `wake_when_done` the command, and set a timer only when no command can wait for the thing (a wait on a person).
+
+| What you wait on | The command |
+|---|---|
+| A pull request's checks or merge | `gh event listen --resource <PR URL> --event com.github.pull_request.check_suite.status.changed.v1,com.github.pull_request.state.changed.v1` |
+| A release or any other GitHub workflow run | `gh run watch <run> --exit-status` |
+| An AWS deploy | `aws cloudformation wait stack-update-complete --stack-name <name>` (or its create or delete form) |
+| A long local test run | the test command itself |
+
+`gh event listen` reports only what happens after it attaches: read the pull request's state once after starting the wait. Subagents, diazo, muster, galley and imprint already wake you; they need nothing.
 
 ## Clean up
 
