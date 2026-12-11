@@ -5,13 +5,13 @@ description: Use when dispatching subagents from a pi session (Agent tool) — i
 
 # Dispatching pi subagents
 
+This skill is pi's: it is linked into pi only, since Claude Code runs its subagents on its own login and models.
+
 Verified 2026-10-04 on pi 1.0.1 and `@tintinweb/pi-subagents` 0.19.0.
 
 ## Choosing the model
 
-Who reviews whom is in executing-plans; this is how to carry it out. The `worker` and
-`reviewer` agent files carry **no `model:` or `isolated:` lines**, so the dispatch decides.
-(Frontmatter is authoritative in pi-subagents: a pinned field can't be overridden at dispatch.)
+Who reviews whom is in **executing-plans**; this is how to carry it out. The `worker` and `reviewer` agent files carry **no `model:` or `isolated:` lines**, so the dispatch decides. (Frontmatter is authoritative in pi-subagents: a pinned field can't be overridden at dispatch.)
 
 | Role | Model |
 |---|---|
@@ -19,10 +19,9 @@ Who reviews whom is in executing-plans; this is how to carry it out. The `worker
 | `reviewer` | a model from the **other provider family** from the implementer, on a provider you have signed in to with `/login` |
 | Security review or question | the same other-family rule |
 
-Claude runs through the `claude-bridge` provider, on the Claude Code login. Don't use the
-direct `anthropic/*` provider for children unless you have signed in to it.
+Claude runs through the `claude-bridge` provider, on the Claude Code login. Don't use the direct `anthropic/*` provider for children unless you have signed in to it.
 
-When the other family can't review (only one provider is signed in, its login expired, its usage ran out), review on the same family without asking rather than blocking, and say so in the PR and your report. Tell the user once that signing in to another provider (`/login`) restores the other-family review.
+When the other family can't review (only one provider is signed in, its login expired, its usage ran out), the way of working's Subagents says what to do. Tell the user once that signing in to another provider (`/login`) restores the other-family review.
 
 Dispatch with `isolated: false` (the default). Name the brief and report files in the prompt.
 
@@ -37,7 +36,4 @@ Dispatch with `isolated: false` (the default). Name the brief and report files i
 
 ## Smoke test
 
-After a harness change, dispatch each model you plan to use with the prompt
-"Reply with exactly the word: ready" and `max_turns: 1`. (A `worker` may answer
-`NEEDS_CONTEXT` instead: it wants a brief. That still proves the model runs.)
-Outside a session: `pi -p --no-session --model <provider/model> "Reply with exactly the word: ready"`.
+After a harness change, dispatch each model you plan to use with the prompt "Reply with exactly the word: ready" and `max_turns: 1`. (A `worker` may answer `NEEDS_CONTEXT` instead: it wants a brief. That still proves the model runs.) Outside a session: `pi -p --no-session --model <provider/model> "Reply with exactly the word: ready"`.

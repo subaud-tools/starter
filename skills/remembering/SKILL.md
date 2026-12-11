@@ -5,8 +5,7 @@ description: Use when the user says "remember this", "note that", "from now on",
 
 # Remembering
 
-There is no memory store. Things worth keeping live in the file that owns them, where they are
-read in full, versioned, and reviewable. Your job is to find that file and propose the edit.
+There is no memory store. Things worth keeping live in the file that owns them, where they are read in full, versioned, and reviewable. Your job is to find that file and propose the edit.
 
 ## Where it goes
 
@@ -21,16 +20,11 @@ read in full, versioned, and reviewable. Your job is to find that file and propo
 | Status of work in flight | nowhere new: muster threads, casebook, plan files and PRs already hold it |
 | How to do a recurring task | a skill (the user's own skills folder if it holds in every project, a repo's `.claude/skills/` if project-specific) |
 
-If it fits more than one row, choose the narrowest scope it is true for. Never put project facts
-in the global instructions file.
+If it fits more than one row, choose the narrowest scope it is true for. Never put project facts in the global instructions file.
 
 ## How
 
-1. Read the target file first. If it already says this, or says something that conflicts with it,
-   point that out instead of adding a second copy.
-2. Write the smallest edit: one rule in plain language, in the file's existing section and style.
-   Rules, not history: no dates, PR numbers or "as of" notes unless the rule depends on them.
-3. Show the user the edit as a diff (or open the file in galley for a longer change) and wait for
-   approval. Never edit an `AGENTS.md` or a `CLAUDE.md` without it.
-4. Commit it the way that repo works (a PR in repos that use them). For a global instructions file kept in
-   a private dotfiles repo, commit and push directly.
+1. Read the target file first. If it already says this, or says something that conflicts with it, point that out instead of adding a second copy.
+2. Write the smallest edit: one rule in plain language, in the file's existing section and style, written as the way of working's Writing says for rules files (no dates, PR numbers or "as of" notes unless the rule depends on them).
+3. Show the user the edit as a diff (or open the file in galley for a longer change) and wait for approval. Never edit an `AGENTS.md` or a `CLAUDE.md` without it.
+4. Commit it the way that repo works (a PR in repos that use them). For a global instructions file kept in a private dotfiles repo, commit and push directly.

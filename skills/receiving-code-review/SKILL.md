@@ -1,6 +1,6 @@
 ---
 name: receiving-code-review
-description: Handles code review findings by verifying each against the code first, fixing those that show the approved behavior failing in real use, pushing back on wrong ones with evidence, and sending everything else to one-line follow-ups; the review is finished when the approved behavior works and nothing regressed. Use when a reviewer subagent, the user, or a PR comment returns findings, before changing any code.
+description: Use when a reviewer subagent, the user, or a PR comment returns findings, before changing any code. Verifies each finding against the code first, fixes those that show the approved behavior failing in real use, pushes back on wrong ones with evidence, and sends everything else to one-line follow-ups; the review is finished when the approved behavior works and nothing regressed.
 ---
 
 # Receiving Code Review
@@ -24,7 +24,7 @@ A review is evidence to check, not a list of orders. Verify each finding against
 
 ## Sort Each Finding
 
-**Fix it:** the finding shows the approved behavior failing in real use (a reasonable person using what the user approved gets the wrong result, an error, or a regression of something that worked). Fix it under the test-driven-development skill: a test that reproduces the finding, watched failing, then passing, then the whole suite.
+**Fix it:** the finding shows the approved behavior failing in real use (a reasonable person using what the user approved gets the wrong result, an error, or a regression of something that worked). Fix it under **test-driven-development**: a test that reproduces the finding, watched failing, then passing, then the whole suite.
 
 **Push back with evidence:** the finding is wrong for this codebase. Say why in one or two sentences and point at the proof (the line, the test, the command output, the spec section). Examples: the code path it describes isn't reachable; the build target makes the "legacy" code necessary; the spec chose this behavior.
 

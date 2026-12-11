@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Finds the root cause of a bug before fixing it, in four phases (root cause investigation from real logs and state, pattern analysis against working code, one hypothesis at a time, a fix at the cause backed by a reproducing test), reproducing only in throwaway clones or temp dirs. Use when hitting any bug, test failure, build failure or unexpected behavior, before proposing a fix.
+description: Use when hitting any bug, test failure, build failure or unexpected behavior, before proposing a fix. Finds the root cause first, in four phases (root cause investigation from real logs and state, pattern analysis against working code, one hypothesis at a time, a fix at the cause backed by a reproducing test), reproducing only in throwaway clones or temp dirs.
 ---
 
 # Systematic Debugging
@@ -13,13 +13,13 @@ Find the root cause before attempting a fix. A fix aimed at the symptom usually 
 
 Propose a fix only after Phase 1 has told you what is failing and why. This holds for simple-looking bugs too: they have root causes, and finding them is quick. It holds most of all when a quick fix looks obvious, when a previous fix didn't work, or when you don't fully understand the issue.
 
-Nothing is urgent (the way of working, "Asking and explaining"). Say "I don't know yet" rather than guess a cause.
+Nothing is urgent, and "I don't know yet" beats a guessed cause (the way of working's Asking and explaining).
 
 ## Where to Investigate and Reproduce
 
 - **Gather real logs and state first.** Reading is always allowed (the way of working, "Running work"): logs, CI output (`gh run view <id> --log-failed`), the live store, `git log`, config files, process state. Collect them without asking. Mutations stay one explicit step at a time.
 - **Reproduce somewhere disposable.** Run reproductions in a throwaway clone or a temp dir (`mktemp -d`), never against a real or shared repo or a live system. A test run under a git hook once wrote junk into a shared `.git/config`: a script that runs git in a temp repo unsets the `GIT_*` environment variables first and asserts `git rev-parse --git-dir` is inside its temp dir (the way of working, "Git").
-- **Check siblings and history.** Before fixing, check how sibling repos solve the same thing and whether the failing path is live or legacy. Check whether something already shipped resolves the cause on its own; if so, say so and let the user choose (the way of working, "Verifying").
+- **Check siblings and history** before fixing, as the way of working's Verifying says: how sibling repos solve it, whether the path is live or legacy, and whether something already shipped resolves the cause.
 
 ## The Four Phases
 
@@ -45,7 +45,7 @@ Finish each phase before starting the next.
    This shows which layer fails (secrets reach the workflow, but not the build).
 5. **Trace the data flow.** When the error is deep in a call stack, trace the bad value backwards to where it originated and fix it there. See [root-cause-tracing.md](root-cause-tracing.md).
 
-Before reporting that something is missing or wrong, query the underlying source rather than a summary, prove the query can see a case you know exists, and test the boring explanations first (the way of working, "Verifying").
+Before reporting that something is missing or wrong, check the claim against the underlying source as the way of working's Verifying says.
 
 ### Phase 2: Pattern Analysis
 
@@ -63,11 +63,11 @@ Before reporting that something is missing or wrong, query the underlying source
 
 ### Phase 4: Fix the Cause
 
-1. **Write a failing test that reproduces the failure actually seen,** using the test-driven-development skill. The simplest reproduction: an automated test where the repo has a framework, a one-off script in a temp dir where it doesn't. Watch it fail for the same reason the bug did.
+1. **Write a failing test that reproduces the failure actually seen,** using **test-driven-development**. The simplest reproduction: an automated test where the repo has a framework, a one-off script in a temp dir where it doesn't. Watch it fail for the same reason the bug did.
 2. **Make one fix at the root cause.** No "while I'm here" improvements and no bundled refactoring; those go in a one-line follow-up.
 3. **Verify.** The reproducing test passes, the whole suite passes by its exit code, and the original symptom is gone where it was seen. For anything that touches an external system, that means a live run reaches it.
 4. **If the fix doesn't work,** go back to Phase 1 with what you learned.
-5. **When two or three fixes in a row each surface a new error,** the model of the problem is wrong (the way of working, "Verifying"). Stop fixing and bring it to the user: what you found, what each fix revealed, and the question it raises about the design (shared state, coupling, a pattern that doesn't fit). Each fix revealing a new problem in a different place is a sign of a wrong design, not a run of failed hypotheses.
+5. **When two or three fixes in a row each surface a new error,** stop as the way of working's Verifying says, and bring the user what you found, what each fix revealed, and the question it raises about the design (shared state, coupling, a pattern that doesn't fit). Each fix revealing a new problem in a different place is a sign of a wrong design, not a run of failed hypotheses.
 
 ## Signs You've Skipped Ahead
 

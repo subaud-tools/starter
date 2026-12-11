@@ -1,6 +1,6 @@
 ---
 name: writing-plans
-description: Writes an implementation plan from an approved spec or requirements, stating the correct change for the ask, kept as small as correctness allows, and what it leaves out, with tasks only as fine as one implementer needs, then hands off to executing-plans. Use when you have a spec or requirements for a multi-step task, before touching code.
+description: Use when you have an approved spec or requirements for a multi-step task, before touching code. Writes an implementation plan stating the correct change for the ask, kept as small as correctness allows, and what it leaves out, with tasks only as fine as one implementer needs, then hands off to executing-plans.
 ---
 
 # Writing Plans
@@ -22,14 +22,11 @@ The plan is usually executed by one `worker` subagent reading the whole plan as 
 
 ## Scope It First
 
-Before tasks, write down the correct change for the ask, kept as small as correctness allows: what it includes and what it leaves out. Apply the way of working's "Scope": every case, guard, option, fallback or test in the plan names when it happened in real use; anything else goes in a "Follow-ups" list of one line each, not in a task. If the plan comes out much bigger than the spec implied, show the user the list with what you'd drop before writing tasks.
+Before tasks, write down the correct change for the ask and what it leaves out, as the way of working's Scope says ("Scope it first", "Build for what has happened"). Anything that hasn't happened in real use goes in a "Follow-ups" list of one line each, not in a task. If the plan comes out much bigger than the spec implied, show the user the list with what you'd drop before writing tasks.
 
 ## Sizing to the Risk
 
-Every plan states, before any task:
-
-- **Risk:** what a mistake in this plan would destroy, and how it is undone.
-- **Cost:** how many Go steps and walkthrough steps it asks of the user, and any new program it writes. A gate or constraint the spec didn't have is named here.
+Every plan states its Risk and Cost before any task, as the way of working's Scope says. In a plan, the Cost line also names any gate or constraint the spec didn't have.
 
 The Risk line sets the gates:
 
@@ -56,7 +53,7 @@ Before defining tasks, map out which files will be created or modified and what 
 
 Keep tasks only as fine as a single implementer needs to work through the plan in order. There is no reviewer per task, so don't split for review gates: fold setup, configuration, scaffolding, and documentation steps into the task whose deliverable needs them. Split where a task produces something a later task consumes, or where a test cycle naturally ends. A small plan may be one task.
 
-Each task carries its own check commands: the test command (and any build or lint command) that proves the task, with the result that means it passed. In executing-plans' large-plan mode, the main session runs exactly those commands between tasks and reads their exit codes, so a task's checks must run on their own from the worktree.
+Each task carries its own check commands: the test command (and any build or lint command) that proves the task, with the result that means it passed. In **executing-plans**' large-plan mode, the main session runs exactly those commands between tasks and reads their exit codes, so a task's checks must run on their own from the worktree.
 
 ## Step Granularity
 
@@ -69,93 +66,13 @@ Each task carries its own check commands: the test command (and any build or lin
 
 ## In a diazo folder
 
-When a diazo folder is open, the plan's file follows the shape `diazo_print_plan` checks, which diazo's `spec-and-plans.md` gives, not the template below. A diazo plan has no Review Focus section.
+When a diazo folder is open, the plan's file follows the shape `diazo_print_plan` checks, which diazo's `spec-and-plans.md` gives, not `plan-template.md`. A diazo plan has no Review Focus section.
 
 Sizing to the Risk and the Scope rules above still apply.
 
 ## Plan Document Header
 
-**Every plan MUST start with this header:**
-
-```markdown
-# [Feature Name] Implementation Plan
-
-> **For agentic workers:** Execute with the executing-plans skill. Steps use checkbox (`- [ ]`) syntax for tracking.
-
-**Goal:** [One sentence describing what this builds]
-
-**Scope:** [What the change includes, and what it leaves out for later]
-
-**Risk:** [What a mistake in this plan would destroy, and how it is undone]
-
-**Cost:** [Go steps and walkthrough steps for the user; any new program; any gate the spec didn't have]
-
-**Architecture:** [2-3 sentences about approach]
-
-**Tech Stack:** [Key technologies/libraries]
-
-**Spec:** [path to the spec/design doc this plan implements; the plan argues from the spec, so the spec travels with it; executors read both]
-
-**Worktree and branch:** [resolve the canonical clone and workspace from its workspace instructions before naming the worker's worktree; path and branch name follow the way of working's Git rules]
-
-## Global Constraints
-
-[The spec's project-wide requirements (version floors, dependency limits, naming and copy rules, platform requirements), one line each, with exact values copied verbatim from the spec. Every task's requirements implicitly include this section.]
-
-## Review Focus
-
-[Up to five input classes or failure modes the spec implies but no task's tests exercise that are most likely to bite a person using this software, one line each, naming the input or condition and the behavior a reasonable person would expect, most likely first. Only cases that have happened or that a real user will hit this week; the rest are follow-ups. For each line, add the test that pins it to the task that owns the code. The final reviewer checks each line deliberately.]
-
-## Follow-ups
-
-[One line each: cases and options considered and not built, with why not yet.]
-
----
-```
-
-## Task Structure
-
-````markdown
-### Task N: [Component Name]
-
-**Files:**
-- Create: `exact/path/to/file.py`
-- Modify: `exact/path/to/existing.py:123-145`
-- Test: `tests/exact/path/to/test.py`
-
-**Interfaces:**
-- Consumes: [what this task uses from earlier tasks: exact signatures]
-- Produces: [what later tasks rely on: exact function names, parameter and return types]
-
-- [ ] **Step 1: Write the failing test**
-
-```python
-def test_specific_behavior():
-    result = function(input)
-    assert result == expected
-```
-
-- [ ] **Step 2: Run test to verify it fails**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: FAIL with "function not defined"
-
-- [ ] **Step 3: Implement `function(input: InputType) -> ResultType` in `exact/path/to/file.py`**
-
-One line on the approach when the signature and the test leave a choice (which library call, which data structure); a code block only for an algorithm they do not determine.
-
-- [ ] **Step 4: Run test to verify it passes**
-
-Run: `pytest tests/path/test.py::test_name -v`
-Expected: PASS
-
-- [ ] **Step 5: Commit**
-
-```bash
-git add tests/path/test.py src/path/file.py
-git commit -m "feat: add specific feature"
-```
-````
+Before writing the header of a plan outside diazo, read `plan-template.md` beside this skill: the header every plan MUST start with, and the structure of each task.
 
 ## What a Step Contains
 
@@ -182,7 +99,7 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **5. Proportion and scope:** Compare the plan's length to the spec's, and the Scope line to what the tasks actually build. A plan several times longer than the spec is a transcript of the program, not a plan: replace bodies with signatures, test names and assertions. Anything in a task that hasn't happened in real use moves to Follow-ups.
 
-If you find issues, fix them inline. No need to re-review: just fix and move on. If you find a spec requirement with no task, add the task.
+Fix issues inline; no need to re-review. If you find a spec requirement with no task, add the task.
 
 ## Execution Handoff
 
@@ -190,4 +107,4 @@ For a plan in a diazo folder, after saving and self-reviewing it, print its task
 
 For any other plan, after saving and self-reviewing it, review it with the user in the conversation: the Scope line and the Follow-ups list first, then the tasks a few at a time, changing the file as you agree. When it is agreed, open the plain file in the user's Markdown editor (`open <path>`) for a last read. Don't use galley for plans: it is for prose meant for people.
 
-Wait for the user's approval. If the user requests changes, make them and re-run the self-review. Once the user approves, use the executing-plans skill. It is the only execution path.
+Wait for the user's approval. If the user requests changes, make them and re-run the self-review. Once the user approves, use **executing-plans**. It is the only execution path.

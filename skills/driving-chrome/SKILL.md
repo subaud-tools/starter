@@ -1,6 +1,6 @@
 ---
 name: driving-chrome
-description: "Use when a session needs to click, fill or read pages in the user's own Chrome through the Playwright MCP server (the `playwright` tools): signed-in sites such as a dashboard, a sign-up flow or a live run. Covers starting the server with no approval prompt, and how to fill fields and click without Chrome dropping the tab."
+description: "Use when a session needs to click, fill or read pages in the user's own Chrome through the Playwright MCP server (the `playwright` tools): signed-in sites such as a dashboard, a sign-up flow or a live run. Says how to start the server with no approval prompt, and how to fill fields and click without Chrome dropping the tab."
 ---
 
 # Driving the user's Chrome with Playwright
@@ -62,4 +62,4 @@ When the page's own API is easier than clicking, call it from a tab on that site
 
 ## Before you mutate
 
-Reading is always fine. Creating, deleting or paying through the user's browser is their account acting: say what you will create before you do it, and record what you created so it can be removed.
+Reading is always fine (the way of working's Running work). Creating, deleting or paying through the user's browser is their account acting: say what you will create before you do it, and record what you created so it can be removed.

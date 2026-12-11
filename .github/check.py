@@ -1,4 +1,4 @@
-"""Checks the starter offline, in two parts; with no argument it runs both.
+"""Checks the starter offline, in three parts; with no argument it runs all three.
 
 manifest: kempt.toml parses, matches kempt's JSON Schema (written by
 `kempt schema`, kept in .github/kempt.schema.json), and the suite profile
@@ -12,7 +12,13 @@ on a machine that has kempt.
 
 private: no tracked file holds a home path, an email address other than a
 noreply one, a 12-digit number (an AWS account id) or a private key. This
-repo is public; a hit names the file, line and kind, never the text."""
+repo is public; a hit names the file, line and kind, never the text.
+
+skills: each folder under skills/ meets the standard in SKILLS.md: a SKILL.md
+whose name is the folder and whose description starts with "Use when", at
+most 10,000 bytes, linked by kempt.toml into both harnesses (pi only for
+PI_ONLY), named in way-of-working.md's "## Which skill" section, and, for the
+ADAPTED skills, carrying the superpowers attribution line."""
 
 import fnmatch
 import json
@@ -37,6 +43,16 @@ PRIVATE = [
     ("12-digit number", re.compile(r"\b\d{12}\b")),
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
 ]
+
+# Skills about pi alone, linked into pi and never into Claude Code.
+PI_ONLY = {"pi-subagent-dispatch"}
+
+# Skills adapted from obra/superpowers, which keep its attribution line.
+ADAPTED = {"brainstorming", "writing-plans", "executing-plans", "receiving-code-review",
+           "systematic-debugging", "test-driven-development"}
+ATTRIBUTION = ("Adapted from obra/superpowers (MIT) at 8ca22db; its license is in the subaud "
+               "starter repo at LICENSES/superpowers.")
+SKILL_MAX_BYTES = 10_000
 
 root = pathlib.Path(__file__).resolve().parent.parent
 
@@ -144,7 +160,66 @@ def check_private():
     return errors
 
 
-checks = {"manifest": check_manifest, "private": check_private}
+def frontmatter(text):
+    """The `key: value` lines between a SKILL.md's opening --- lines, quotes stripped."""
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return {}
+    fields = {}
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return fields
+        key, sep, value = line.partition(":")
+        if sep and not line.startswith((" ", "\t")):
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                value = value[1:-1]
+            fields[key.strip()] = value
+    return {}
+
+
+def check_skills():
+    manifest = tomllib.loads((root / "kempt.toml").read_text())
+    links = {(s.get("from"), s.get("to")) for package in manifest.get("packages", {}).values()
+             for s in package.get("symlink", [])}
+    wow = (root / "way-of-working.md").read_text()
+    router = re.search(r"^## Which skill\n(.*?)(?=^## |\Z)", wow, re.S | re.M)
+    router = router.group(1) if router else ""
+    errors = []
+    skills = sorted(p.name for p in (root / "skills").iterdir() if p.is_dir())
+    for name in skills:
+        path = root / "skills" / name / "SKILL.md"
+        if not path.is_file():
+            errors.append(f"skills/{name}: no SKILL.md")
+            continue
+        data = path.read_bytes()
+        fields = frontmatter(data.decode())
+        if fields.get("name") != name:
+            errors.append(f"skills/{name}: frontmatter name is {fields.get('name')!r}, not the folder's name")
+        if not fields.get("description", "").startswith("Use when"):
+            errors.append(f"skills/{name}: description does not start with \"Use when\"")
+        if len(data) > SKILL_MAX_BYTES:
+            errors.append(f"skills/{name}: SKILL.md is {len(data)} bytes, over {SKILL_MAX_BYTES}")
+        src = f"skills/{name}"
+        if (src, f"~/.pi/agent/skills/{name}") not in links:
+            errors.append(f"skills/{name}: kempt.toml does not link it into ~/.pi/agent/skills/{name}")
+        claude = (src, f"~/.claude/skills/{name}") in links
+        if name in PI_ONLY and claude:
+            errors.append(f"skills/{name}: kempt.toml links it into ~/.claude/skills, but it is pi only")
+        if name not in PI_ONLY and not claude:
+            errors.append(f"skills/{name}: kempt.toml does not link it into ~/.claude/skills/{name}")
+        if f"**{name}**" not in router:
+            errors.append(f"skills/{name}: way-of-working.md's \"## Which skill\" section does not name it")
+        if name in ADAPTED and ATTRIBUTION not in data.decode():
+            errors.append(f"skills/{name}: the superpowers attribution line is missing")
+    for name in sorted((PI_ONLY | ADAPTED) - set(skills)):
+        errors.append(f"check.py names skill {name}, which has no folder under skills/")
+    if not errors:
+        print(f"skills: ok ({len(skills)} skills)")
+    return errors
+
+
+checks = {"manifest": check_manifest, "private": check_private, "skills": check_skills}
 names = sys.argv[1:] or list(checks)
 errors = []
 for name in names:

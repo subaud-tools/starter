@@ -1,6 +1,8 @@
 # Visual Companion Guide
 
-Browser-based visual brainstorming companion for showing mockups, diagrams, and options.
+A browser-based companion for showing mockups, diagrams, and visual options during a bounded design (the architectural path shows them on diazo's cards). It is a tool, not a mode: it doesn't mean every question goes through the browser.
+
+When a question would be clearer shown than told (a real mockup, layout or diagram question, not merely a UI topic), build the mockup without asking first, as the way of working's Engineering says: start the server with `--open` and show it, and say in one line that it's up.
 
 ## When to Use
 
@@ -32,10 +34,10 @@ The server watches a directory for HTML files and serves the newest one to the b
 
 ## Starting a Session
 
-Start it AFTER the user approves the companion, in its own tmux window, so it stays visible (the way of working: no nohup or detached processes) without stacking its log under the pi pane. The script runs the server in the foreground; `--open` opens the user's browser on the first screen, and `--project-dir` gives the project a stable port, key and mockup directory under `${XDG_STATE_HOME:-~/.local/state}/brainstorm/`, outside the repo.
+Start it when you show the first visual, in its own tmux window, so it stays visible (the way of working: no nohup or detached processes) without stacking its log under the agent's pane. The scripts are in this skill's folder: `~/.claude/skills/brainstorming` in Claude Code, `~/.pi/agent/skills/brainstorming` in pi; the commands below write it as `<skill-dir>`. The script runs the server in the foreground; `--open` opens the user's browser on the first screen, and `--project-dir` gives the project a stable port, key and mockup directory under `${XDG_STATE_HOME:-~/.local/state}/brainstorm/`, outside the repo.
 
 ```bash
-tmux new-window -d -n brainstorm "bash ~/.pi/agent/skills/brainstorming/scripts/start-server.sh --project-dir /path/to/project --open"
+tmux new-window -d -n brainstorm "bash <skill-dir>/scripts/start-server.sh --project-dir /path/to/project --open"
 ```
 
 The server prints its startup JSON in that window and writes it to `$STATE_DIR/server-info`. Read that file for the URL and dirs: the newest session for the project is `ls -td "${XDG_STATE_HOME:-$HOME/.local/state}"/brainstorm/<project-slug>/*/ | head -1`, where `<project-slug>` is the project's absolute path with `/` replaced by `-`.
@@ -238,7 +240,7 @@ If `$STATE_DIR/events` doesn't exist, the user didn't interact with the browser 
 ## Cleaning Up
 
 ```bash
-bash ~/.pi/agent/skills/brainstorming/scripts/stop-server.sh $SESSION_DIR
+bash <skill-dir>/scripts/stop-server.sh $SESSION_DIR
 ```
 
 With `--project-dir`, mockup files persist under `${XDG_STATE_HOME:-~/.local/state}/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop. The `brainstorm` window closes on its own once the server has stopped.

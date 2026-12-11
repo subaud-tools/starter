@@ -337,6 +337,7 @@ needs = ["core"]
 
   [[packages.sift.verify]]
   command-exists = "sift"
+
 [packages.imprint]
 description = "imprint: publish npm packages with your agent (tackle.tools)"
 needs = ["core"]
@@ -350,6 +351,7 @@ needs = ["core"]
 
   [[packages.imprint.verify]]
   command-exists = "imprint"
+
 [packages.cull]
 description = "cull: weed out tests that don't earn their place (tackle.tools)"
 needs = ["core"]
