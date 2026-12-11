@@ -24,3 +24,5 @@ jobs:
         run: python .github/check.py manifest
       - name: no private text
         run: python .github/check.py private
+      - name: skills meet the standard
+        run: python .github/check.py skills

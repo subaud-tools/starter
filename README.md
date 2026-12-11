@@ -106,9 +106,11 @@ CI checks that `kempt.toml` parses, matches kempt's schema
 profile selects every package but the ones to adopt, and that the deny list
 for Claude Code is pi's policy, path for path. It also fails when a
 tracked file holds a home path, an email address other than a noreply one, a
-12-digit number or a private key. Run both with `python .github/check.py`. On
+12-digit number or a private key. Run all three with `python .github/check.py`. On
 a machine with kempt, `kempt lint kempt.toml` and
 `kempt plan -manifest kempt.toml -profile suite` check it fully.
+
+The `skills` check holds every skill under `skills/` to the standard in [SKILLS.md](SKILLS.md): a `Use when…` description, a `SKILL.md` of at most 10,000 bytes, links into both harnesses, a line in the way of working's `## Which skill`, and the superpowers attribution on the six adapted from it.
 
 The process skills are adapted in part from
 [obra/superpowers](https://github.com/obra/superpowers) (MIT); its license is
