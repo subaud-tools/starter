@@ -194,13 +194,13 @@ needs = ["core"]
 # takes the setup the release publishes beside the binary.
 # ---------------------------------------------------------------------------
 [packages.kempt]
-description = "kempt: keeps this machine matching this file (kempt.tools)"
+description = "kempt: keeps this machine matching this file (kempt.subaud.tools)"
 
   # Its installer already put it here; this step keeps `kempt update` rolling
   # it and takes its setup: the kempt skill, its pi channel and its Claude
   # Code plugin, which bring Ask an agent on kempt's page to sessions.
   [[packages.kempt.download]]
-  site = "kempt.tools"
+  site = "kempt.subaud.tools"
   tool = "kempt"
   bin = "kempt"
   setup = true
@@ -215,11 +215,11 @@ description = "kempt: keeps this machine matching this file (kempt.tools)"
   backup = true
 
 [packages.muster]
-description = "muster: messages between agent sessions on this machine (muster.tools)"
+description = "muster: messages between agent sessions on this machine (muster.subaud.tools)"
 needs = ["core"]
 
   [[packages.muster.download]]
-  site = "muster.tools"
+  site = "muster.subaud.tools"
   tool = "muster"
   bin = "muster"
   setup = true
@@ -228,11 +228,11 @@ needs = ["core"]
   command-exists = "muster"
 
 [packages.galley]
-description = "galley: review a document with your agent on a page (galley.tools)"
+description = "galley: review a document with your agent on a page (galley.subaud.tools)"
 needs = ["core"]
 
   [[packages.galley.download]]
-  site = "galley.tools"
+  site = "galley.subaud.tools"
   tool = "galley"
   bin = "galley"
   setup = true
@@ -241,24 +241,24 @@ needs = ["core"]
   command-exists = "galley"
 
 [packages.tackle]
-description = "tackle: cast, scratch and creel (tackle.tools)"
+description = "tackle: cast, scratch and creel (tackle.subaud.tools)"
 needs = ["core"]
 
   [[packages.tackle.download]]
-  site = "tackle.tools"
+  site = "tackle.subaud.tools"
   product = "tackle"
   tool = "cast"
   bin = "cast"
   setup = true
 
   [[packages.tackle.download]]
-  site = "tackle.tools"
+  site = "tackle.subaud.tools"
   product = "tackle"
   tool = "scratch"
   bin = "scratch"
 
   [[packages.tackle.download]]
-  site = "tackle.tools"
+  site = "tackle.subaud.tools"
   product = "tackle"
   tool = "creel"
   bin = "creel"
@@ -274,11 +274,11 @@ needs = ["core"]
   command-exists = "creel"
 
 [packages.sift]
-description = "sift: tidy your agent's instruction files (tackle.tools)"
+description = "sift: tidy your agent's instruction files (sift.subaud.tools)"
 needs = ["core"]
 
   [[packages.sift.download]]
-  site = "tackle.tools"
+  site = "tackle.subaud.tools"
   product = "tackle"
   tool = "sift"
   bin = "sift"
@@ -288,11 +288,11 @@ needs = ["core"]
   command-exists = "sift"
 
 [packages.imprint]
-description = "imprint: publish npm packages with your agent (tackle.tools)"
+description = "imprint: publish npm packages with your agent (imprint.subaud.tools)"
 needs = ["core"]
 
   [[packages.imprint.download]]
-  site = "tackle.tools"
+  site = "tackle.subaud.tools"
   product = "tackle"
   tool = "imprint"
   bin = "imprint"
@@ -302,11 +302,11 @@ needs = ["core"]
   command-exists = "imprint"
 
 [packages.cull]
-description = "cull: weed out tests that don't earn their place (tackle.tools)"
+description = "cull: weed out tests that don't earn their place (cull.subaud.tools)"
 needs = ["core"]
 
   [[packages.cull.download]]
-  site = "tackle.tools"
+  site = "tackle.subaud.tools"
   product = "tackle"
   tool = "cull"
   bin = "cull"
@@ -316,11 +316,11 @@ needs = ["core"]
   command-exists = "cull"
 
 [packages.casebook]
-description = "casebook: triage your repos, branches and PRs with your agent (casebook.tools)"
+description = "casebook: triage your repos, branches and PRs with your agent (casebook.subaud.tools)"
 needs = ["core"]
 
   [[packages.casebook.download]]
-  site = "casebook.tools"
+  site = "casebook.subaud.tools"
   tool = "casebook"
   bin = "casebook"
   setup = true
@@ -342,11 +342,11 @@ needs = ["core"]
   command-exists = "casebook"
 
 [packages.muda]
-description = "muda: find and fix delivery waste in your pipelines (muda.tools)"
+description = "muda: find and fix delivery waste in your pipelines (muda.subaud.tools)"
 needs = ["core"]
 
   [[packages.muda.download]]
-  site = "muda.tools"
+  site = "muda.subaud.tools"
   tool = "muda"
   bin = "muda"
   setup = true
@@ -355,11 +355,11 @@ needs = ["core"]
   command-exists = "muda"
 
 [packages.diazo]
-description = "diazo: plan a change with your agent on a shared page (diazo.tools)"
+description = "diazo: plan a change with your agent on a shared page (diazo.subaud.tools)"
 needs = ["core"]
 
   [[packages.diazo.download]]
-  site = "diazo.tools"
+  site = "diazo.subaud.tools"
   tool = "diazo"
   bin = "diazo"
   setup = true
@@ -367,25 +367,25 @@ needs = ["core"]
   # diazo's kinds of work, each a release with no program: kempt places its
   # definition and skill file in ~/.local/share/diazo/packages/<kind>/.
   [[packages.diazo.download]]
-  site = "diazo.tools"
+  site = "diazo.subaud.tools"
   product = "feature"
   tool = "feature"
   setup = true
 
   [[packages.diazo.download]]
-  site = "diazo.tools"
+  site = "diazo.subaud.tools"
   product = "investigation"
   tool = "investigation"
   setup = true
 
   [[packages.diazo.download]]
-  site = "diazo.tools"
+  site = "diazo.subaud.tools"
   product = "system"
   tool = "system"
   setup = true
 
   [[packages.diazo.download]]
-  site = "diazo.tools"
+  site = "diazo.subaud.tools"
   product = "verify"
   tool = "verify"
   setup = true
@@ -394,11 +394,11 @@ needs = ["core"]
   command-exists = "diazo"
 
 [packages.billet]
-description = "billet: your project workspaces in your own AWS account (billet.tools)"
+description = "billet: your project workspaces in your own AWS account (billet.subaud.tools)"
 needs = ["core"]
 
   [[packages.billet.download]]
-  site = "billet.tools"
+  site = "billet.subaud.tools"
   tool = "billet"
   bin = "billet"
   setup = true

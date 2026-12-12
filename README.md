@@ -1,6 +1,6 @@
 # subaud starter
 
-A minimal [kempt](https://kempt.tools) config that sets up a machine for the
+A minimal [kempt](https://kempt.subaud.tools) config that sets up a machine for the
 [subaud](https://subaud.tools) suite: tmux and Ghostty, the subaud 1.0
 tools (muster, galley, kempt, tackle, diazo, billet) with the skills,
 Claude Code plugin and pi channel each release ships, and the way of working:
