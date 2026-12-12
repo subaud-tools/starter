@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   new-to-kempt:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.1
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
     with:
       person: new-to-kempt
       systems: '["macos","ubuntu"]'
@@ -31,7 +31,7 @@ jobs:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   already-on-kempt:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.1
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
     with:
       person: already-on-kempt
       systems: '["macos","ubuntu"]'
@@ -39,7 +39,7 @@ jobs:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   own-setup:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.1
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
     with:
       person: own-setup
       systems: '["macos","ubuntu"]'
@@ -47,7 +47,7 @@ jobs:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   updating:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.1
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
     with:
       person: updating
       systems: '["macos","ubuntu"]'
@@ -55,7 +55,7 @@ jobs:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   wsl-stand-in:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.1
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
     with:
       person: wsl-stand-in
       systems: '["ubuntu-container"]'
