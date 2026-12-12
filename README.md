@@ -38,7 +38,7 @@ and opens your agent on "Get me started with subaud."
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
 | `tackle` | cast, scratch and creel |
-| `diazo` | plan a change with your agent on a shared page, with its four kinds of work (feature, investigation, system, verify) |
+| `diazo` | plan a change with your agent on a shared page |
 | `billet` | your project workspaces in your own AWS account |
 
 `kempt update` later pulls this repo and rolls every tool forward.
