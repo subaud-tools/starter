@@ -1,0 +1,40 @@
+{
+  "tool": "claude",
+  "section": "Agents",
+  "settings": [
+    {
+      "key": "model",
+      "name": "Claude Code · model",
+      "line": "the model a new Claude Code session starts with",
+      "file": "~/.claude/settings.json",
+      "path": "model",
+      "kind": "text"
+    },
+    {
+      "key": "defaultMode",
+      "name": "Claude Code · yolo",
+      "line": "how Claude Code asks before a tool call; Bypass permissions is yolo",
+      "file": "~/.claude/settings.json",
+      "path": "permissions.defaultMode",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "default",
+          "label": "Asks"
+        },
+        {
+          "value": "acceptEdits",
+          "label": "Accepts edits"
+        },
+        {
+          "value": "auto",
+          "label": "Auto"
+        },
+        {
+          "value": "bypassPermissions",
+          "label": "Bypass permissions (yolo)"
+        }
+      ]
+    }
+  ]
+}

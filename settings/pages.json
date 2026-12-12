@@ -1,0 +1,28 @@
+{
+  "tool": "pages",
+  "section": "Pages",
+  "settings": [
+    {
+      "key": "look",
+      "name": "Light or dark",
+      "line": "the look of every tool's page",
+      "file": "~/.config/subaud/pages.json",
+      "path": "look",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "system",
+          "label": "Follow the system"
+        },
+        {
+          "value": "light",
+          "label": "Light"
+        },
+        {
+          "value": "dark",
+          "label": "Dark"
+        }
+      ]
+    }
+  ]
+}
