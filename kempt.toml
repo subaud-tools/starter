@@ -55,9 +55,9 @@ needs = ["core"]
   only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
-# sidebar: yazi. cast's sidebar (off by default) runs yazi; adopt this to turn
-# it on (`kempt adopt sidebar`). A config already at ~/.config/yazi is backed
-# up before the link replaces it.
+# sidebar: yazi, which cast's sidebar runs. Adopting it (`kempt adopt sidebar`)
+# turns cast's sidebar on; there is no other sidebar setting. A config already
+# at ~/.config/yazi is backed up before the link replaces it.
 # ---------------------------------------------------------------------------
 [packages.sidebar]
 description = "yazi, for cast's sidebar"
@@ -72,6 +72,12 @@ needs = ["core"]
   from = "config/yazi"
   to = "~/.config/yazi"
   backup = true
+
+  # Turns cast's sidebar on. yazi is Mac-only here, so the sidebar is too.
+  [[packages.sidebar.toml-merge]]
+  file = "~/.config/cast/config.toml"
+  merge = { sidebar = true }
+  only = { os = "darwin" }
 
   # yazi is not installed on Linux, so there is nothing to verify there.
   [[packages.sidebar.verify]]
@@ -161,6 +167,12 @@ needs = ["core"]
   to = "~/.claude/agents/looker.md"
   backup = true
 
+  # The list of this package's settings, for kempt's Layers.
+  [[packages.way-of-working.symlink]]
+  from = "settings/claude.json"
+  to = "~/.config/kempt/settings/claude.json"
+  backup = true
+
   # Claude Code's read denies: the paths pi's permission policy denies (the
   # pi package), as Claude Code spells them. .github/check.py derives this
   # list from that policy and fails when the two differ, so change the policy
@@ -195,6 +207,12 @@ description = "kempt: keeps this machine matching this file (kempt.tools)"
 
   [[packages.kempt.verify]]
   command-exists = "kempt"
+
+  # The list of this package's settings, for kempt's Layers.
+  [[packages.kempt.symlink]]
+  from = "settings/pages.json"
+  to = "~/.config/kempt/settings/pages.json"
+  backup = true
 
 [packages.muster]
 description = "muster: messages between agent sessions on this machine (muster.tools)"
@@ -491,6 +509,12 @@ needs = ["core", "way-of-working"]
   [[packages.pi.symlink]]
   from = "subagents.json"
   to = "~/.pi/agent/subagents.json"
+  backup = true
+
+  # The list of this package's settings, for kempt's Layers.
+  [[packages.pi.symlink]]
+  from = "settings/pi.json"
+  to = "~/.config/kempt/settings/pi.json"
   backup = true
 
   # pi-mcp-adapter replaces pi's built-in MCP support, so the built-in stays

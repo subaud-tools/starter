@@ -43,6 +43,8 @@ and opens your agent on "Get me started with subaud."
 
 `kempt update` later pulls this repo and rolls every tool forward.
 
+`settings/` holds the lists of settings kempt's Layers shows (the agents' and the pages' look), linked into `~/.config/kempt/settings` by the `pi`, `way-of-working` and `kempt` packages.
+
 ## Packages to adopt
 
 These packages are not in `suite`; a machine adopts them on top of it. Ask your
@@ -57,7 +59,7 @@ agent, or run the command yourself:
 | `sift` | tidy your agent's instruction files | `kempt adopt sift && kempt apply -yes` |
 | `imprint` | publish npm packages with your agent | `kempt adopt imprint && kempt apply -yes` |
 | `cull` | weed out tests that don't earn their place | `kempt adopt cull && kempt apply -yes` |
-| `sidebar` | yazi, which cast's sidebar (off by default) runs; its config is linked into `~/.config/yazi` and an existing one is backed up first | `kempt adopt sidebar && kempt apply -yes` |
+| `sidebar` | yazi, which cast's sidebar runs; adopting it turns cast's sidebar on (`sidebar = true` in `~/.config/cast/config.toml`, on a Mac); its config is linked into `~/.config/yazi` and an existing one is backed up first | `kempt adopt sidebar && kempt apply -yes` |
 
 `kempt adopt` only saves the choice; `kempt apply` installs it. `pi` installs
 with npm on Node 24. On a Mac Node comes from Homebrew's `node@24`, which
