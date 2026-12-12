@@ -16,8 +16,8 @@ repo is public; a hit names the file, line and kind, never the text.
 
 skills: each folder under skills/ meets the standard in SKILLS.md: a SKILL.md
 whose name is the folder and whose description starts with "Use when", at
-most 10,000 bytes, linked by kempt.toml into both harnesses (pi only for
-PI_ONLY), named in way-of-working.md's "## Which skill" section, and, for the
+most 10,000 bytes, linked by kempt.toml (a skill entry or symlinks) into both
+harnesses (pi only for PI_ONLY), named in way-of-working.md's "## Which skill" section, and, for the
 ADAPTED skills, carrying the superpowers attribution line."""
 
 import fnmatch
@@ -182,6 +182,11 @@ def check_skills():
     manifest = tomllib.loads((root / "kempt.toml").read_text())
     links = {(s.get("from"), s.get("to")) for package in manifest.get("packages", {}).values()
              for s in package.get("symlink", [])}
+    for package in manifest.get("packages", {}).values():
+        for s in package.get("skill", []):
+            name = s.get("name") or pathlib.PurePosixPath(s["from"]).name
+            links.add((s["from"], f"~/.pi/agent/skills/{name}"))
+            links.add((s["from"], f"~/.claude/skills/{name}"))
     wow = (root / "way-of-working.md").read_text()
     router = re.search(r"^## Which skill\n(.*?)(?=^## |\Z)", wow, re.S | re.M)
     router = router.group(1) if router else ""
