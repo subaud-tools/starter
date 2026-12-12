@@ -364,6 +364,32 @@ needs = ["core"]
   bin = "diazo"
   setup = true
 
+  # diazo's kinds of work, each a release with no program: kempt places its
+  # definition and skill file in ~/.local/share/diazo/packages/<kind>/.
+  [[packages.diazo.download]]
+  site = "diazo.tools"
+  product = "feature"
+  tool = "feature"
+  setup = true
+
+  [[packages.diazo.download]]
+  site = "diazo.tools"
+  product = "investigation"
+  tool = "investigation"
+  setup = true
+
+  [[packages.diazo.download]]
+  site = "diazo.tools"
+  product = "system"
+  tool = "system"
+  setup = true
+
+  [[packages.diazo.download]]
+  site = "diazo.tools"
+  product = "verify"
+  tool = "verify"
+  setup = true
+
   [[packages.diazo.verify]]
   command-exists = "diazo"
 
