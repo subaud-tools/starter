@@ -83,8 +83,9 @@ needs = ["core"]
 # pi alike. The rules file reaches Claude Code through one import line in
 # ~/.claude/CLAUDE.md (the rest of that file stays yours) and pi as
 # ~/.pi/agent/APPEND_SYSTEM.md (your ~/.pi/agent/AGENTS.md is never touched).
-# Each skill is linked as its own folder, since tool releases write their own
-# skills beside them; a folder already at a skill's path is backed up first.
+# Each skill is a skill entry: kempt links its folder into ~/.claude/skills and
+# ~/.pi/agent/skills, backing up a folder already there (kempt 0.131.0).
+# pi-subagent-dispatch is pi's only, so it stays a link.
 # Claude Code also gets the worker, reviewer and looker subagents and the read denies
 # here (the pi package gives pi its own).
 # ---------------------------------------------------------------------------
@@ -106,85 +107,29 @@ needs = ["core"]
   to = "~/.pi/agent/APPEND_SYSTEM.md"
   backup = true
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/brainstorming"
-  to = "~/.claude/skills/brainstorming"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/brainstorming"
-  to = "~/.pi/agent/skills/brainstorming"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/writing-plans"
-  to = "~/.claude/skills/writing-plans"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/writing-plans"
-  to = "~/.pi/agent/skills/writing-plans"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/executing-plans"
-  to = "~/.claude/skills/executing-plans"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/executing-plans"
-  to = "~/.pi/agent/skills/executing-plans"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/test-driven-development"
-  to = "~/.claude/skills/test-driven-development"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/test-driven-development"
-  to = "~/.pi/agent/skills/test-driven-development"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/systematic-debugging"
-  to = "~/.claude/skills/systematic-debugging"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/systematic-debugging"
-  to = "~/.pi/agent/skills/systematic-debugging"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/receiving-code-review"
-  to = "~/.claude/skills/receiving-code-review"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/receiving-code-review"
-  to = "~/.pi/agent/skills/receiving-code-review"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/remembering"
-  to = "~/.claude/skills/remembering"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/remembering"
-  to = "~/.pi/agent/skills/remembering"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/running-long-jobs"
-  to = "~/.claude/skills/running-long-jobs"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
-  from = "skills/running-long-jobs"
-  to = "~/.pi/agent/skills/running-long-jobs"
-  backup = true
 
   # pi only: the skill says how a pi session picks a subagent's model.
   [[packages.way-of-working.symlink]]
@@ -192,25 +137,11 @@ needs = ["core"]
   to = "~/.pi/agent/skills/pi-subagent-dispatch"
   backup = true
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/cleaning-up-branches"
-  to = "~/.claude/skills/cleaning-up-branches"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
-  from = "skills/cleaning-up-branches"
-  to = "~/.pi/agent/skills/cleaning-up-branches"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/driving-chrome"
-  to = "~/.claude/skills/driving-chrome"
-  backup = true
-
-  [[packages.way-of-working.symlink]]
-  from = "skills/driving-chrome"
-  to = "~/.pi/agent/skills/driving-chrome"
-  backup = true
 
   # The worker, reviewer and looker subagents for Claude Code, from the
   # files pi links (the pi package). An agent file of yours at any of these

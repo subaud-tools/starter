@@ -33,7 +33,7 @@ and opens your agent on "Get me started with subaud."
 |---|---|
 | `core` | tmux |
 | `terminal` | Ghostty and FiraCode Nerd Font on a Mac: cast opens sessions in Ghostty |
-| `way-of-working` | the shared rules (`way-of-working.md`), loaded by Claude Code through one import line in `~/.claude/CLAUDE.md` and by pi as `~/.pi/agent/APPEND_SYSTEM.md`, and the process skills, each linked into `~/.claude/skills` and `~/.pi/agent/skills`; for Claude Code, also the worker, reviewer and looker subagents (`~/.claude/agents`) and the read denies below, added to `~/.claude/settings.json` |
+| `way-of-working` | the shared rules (`way-of-working.md`), loaded by Claude Code through one import line in `~/.claude/CLAUDE.md` and by pi as `~/.pi/agent/APPEND_SYSTEM.md`, and the process skills, each a skill entry, linked into `~/.claude/skills` and `~/.pi/agent/skills`; for Claude Code, also the worker, reviewer and looker subagents (`~/.claude/agents`) and the read denies below, added to `~/.claude/settings.json` |
 | `kempt` | kempt itself, so `kempt update` keeps it current |
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
