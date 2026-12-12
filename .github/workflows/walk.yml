@@ -8,38 +8,53 @@ name: walk
 # page (tools-actions walk/, called pinned). A red run opens one issue here
 # ("The daily walk is failing") with the run's link, or adds to the open one;
 # a green run closes it.
+#
+# A pull request walks its own change: kempt follows the pull request's branch
+# (starter_ref) when the line runs, so each person meets the starter as it
+# will be once merged. own-setup isn't walked on a pull request: that person
+# takes the starter as a layer, which the line adds from main, and the walk
+# refuses starter_ref for them. The walks on a pull request are required
+# checks on main; they open no issue.
 
 on:
   schedule:
     - cron: "17 11 * * *"
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
 
 concurrency:
-  group: walk
-  cancel-in-progress: false
+  group: walk-${{ github.event.pull_request.number || 'daily' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   new-to-kempt:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
+    name: walk
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.25.0
     with:
       person: new-to-kempt
+      starter_ref: ${{ github.head_ref }}
       systems: '["macos","ubuntu"]'
     secrets:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   already-on-kempt:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
+    name: walk
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.25.0
     with:
       person: already-on-kempt
+      starter_ref: ${{ github.head_ref }}
       systems: '["macos","ubuntu"]'
     secrets:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   own-setup:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
+    name: walk
+    if: ${{ github.event_name != 'pull_request' }}
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.25.0
     with:
       person: own-setup
       systems: '["macos","ubuntu"]'
@@ -47,24 +62,28 @@ jobs:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   updating:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
+    name: walk
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.25.0
     with:
       person: updating
+      starter_ref: ${{ github.head_ref }}
       systems: '["macos","ubuntu"]'
     secrets:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   wsl-stand-in:
-    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.24.2
+    name: walk
+    uses: subaud-tools/tools-actions/.github/workflows/walk.yml@v0.25.0
     with:
       person: wsl-stand-in
+      starter_ref: ${{ github.head_ref }}
       systems: '["ubuntu-container"]'
     secrets:
       SUBAUD_TOKEN: ${{ secrets.SUBAUD_TOKEN }}
 
   report:
     needs: [new-to-kempt, already-on-kempt, own-setup, updating, wsl-stand-in]
-    if: ${{ always() && !cancelled() }}
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-26.04
     permissions:
       issues: write
