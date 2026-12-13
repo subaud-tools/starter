@@ -111,6 +111,31 @@ def check_claude_denies(manifest):
     return errors
 
 
+def check_pi_selection(manifest, selected):
+    errors = []
+    definitions = manifest.get("packages", {})
+    resolved = set()
+    pending = list(selected | {"pi"})
+    while pending:
+        name = pending.pop()
+        if name not in resolved:
+            resolved.add(name)
+            pending.extend(definitions.get(name, {}).get("needs", []))
+    if "casebook" in resolved:
+        errors.append("kempt.toml: suite plus pi selects casebook")
+
+    pi = definitions.get("pi", {})
+    installs = [entry for step in pi.get("install", []) for entry in step.get("pi", [])]
+    settings = [entry for step in pi.get("json-merge", [])
+                if step.get("file") == "~/.pi/agent/settings.json"
+                for entry in step.get("merge", {}).get("packages", [])]
+    if installs != settings:
+        errors.append("kempt.toml: pi install and settings packages differ")
+    if "npm:pi-casebook" in installs + settings:
+        errors.append("kempt.toml: pi selects npm:pi-casebook")
+    return errors
+
+
 def check_manifest():
     import jsonschema
 
@@ -133,6 +158,7 @@ def check_manifest():
         errors.append(f"kempt.toml: ADOPTABLE names {name}, which has no package")
     for name in sorted(selected - packages):
         errors.append(f"kempt.toml: the suite profile names {name}, which has no package")
+    errors += check_pi_selection(manifest, selected)
     errors += check_claude_denies(manifest)
     if not errors:
         print(f"kempt.toml: ok ({len(packages)} packages: {len(selected)} in the suite profile, "
