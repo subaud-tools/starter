@@ -8,7 +8,8 @@
       "line": "the model a new pi session starts with",
       "file": "~/.pi/agent/settings.json",
       "path": "defaultModel",
-      "kind": "text"
+      "kind": "text",
+      "default": ""
     },
     {
       "key": "enabledModels",
@@ -16,7 +17,8 @@
       "line": "the models pi starts with and cycles through",
       "file": "~/.pi/agent/settings.json",
       "path": "enabledModels",
-      "kind": "list"
+      "kind": "list",
+      "default": []
     },
     {
       "key": "yoloMode",
@@ -24,7 +26,8 @@
       "line": "pi runs every tool call without asking",
       "file": "~/.pi/agent/extensions/pi-permission-system/config.json",
       "path": "yoloMode",
-      "kind": "onOff"
+      "kind": "onOff",
+      "default": false
     }
   ]
 }
