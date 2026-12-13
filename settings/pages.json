@@ -22,7 +22,8 @@
           "value": "dark",
           "label": "Dark"
         }
-      ]
+      ],
+      "default": "system"
     }
   ]
 }

@@ -19,7 +19,7 @@ jobs:
           go-version: stable
           cache: false
       - name: settings lists
-        run: go run github.com/subaud-tools/tools-common/settingslist/cmd/check@v0.192.0 settings
+        run: go run github.com/subaud-tools/tools-common/settingslist/cmd/check@v0.195.0 settings
       - name: skills load in pi
         uses: subaud-tools/tools-actions/skill-check@v0.21.0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
