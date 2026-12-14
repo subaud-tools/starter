@@ -390,6 +390,12 @@ needs = ["core"]
   tool = "verify"
   setup = true
 
+  [[packages.diazo.download]]
+  site = "diazo.subaud.tools"
+  product = "research"
+  tool = "research"
+  setup = true
+
   [[packages.diazo.verify]]
   command-exists = "diazo"
 
