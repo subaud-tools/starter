@@ -1,33 +1,38 @@
 # subaud starter
 
-A minimal [kempt](https://kempt.subaud.tools) config that sets up a machine for the
-[subaud](https://subaud.tools) suite: tmux and Ghostty, the subaud 1.0
-tools (muster, galley, kempt, tackle, diazo, billet) with the skills,
-Claude Code plugin and pi channel each release ships, and the way of working:
-shared rules and process skills for your agent. No shell config and no
-personal settings; every file it links over yours is backed up first.
+The starter is a [kempt](https://kempt.subaud.tools) configuration for the
+[subaud](https://subaud.tools) suite. It lists the tools, settings and shared
+instructions for your agents. The setup line connects your machine and asks
+kempt to apply that configuration.
 
 ## Use it
 
-You need a subaud.tools account with the suite. Your
-[account page](https://subaud.tools/account/) gives you one line to paste in a
-terminal on the machine:
+On your [account page](https://subaud.tools/account/), choose **Connect and
+set up** and select Claude Code or pi. Run the one-use line in a terminal on
+that machine within 15 minutes. Don't paste it into chat. If it expires, get
+a new line.
 
-```sh
-curl -fsSL https://subaud.tools/setup.sh | sh -s -- <key>
-```
+[Setup](https://subaud.tools/setup.sh) installs Homebrew on a Mac and makes
+sure tmux and Claude Code are installed, even if you already have pi. Choosing
+pi adds it alongside Claude Code. Setup can add `~/.local/bin` to your shell's
+`PATH`, the list of folders it searches for commands. cast's setup adds a line
+to `~/.zshrc` to load its shell integration.
 
-[setup.sh](https://subaud.tools/setup.sh) signs the machine in, installs
-Homebrew on a Mac and tmux, installs Claude Code when no agent (Claude Code or
-pi) is present, then runs
+- New to kempt? Setup starts with this repo's `suite` profile, the default set of packages.
+- Already following the starter? Setup updates your saved selection.
+- Using your own configuration? Setup adds the starter underneath it so your settings take precedence.
 
-```sh
-kempt init -yes -profile suite https://github.com/subaud-tools/starter.git
-```
-
-and opens your agent on "Get me started with subaud."
+On a Mac, follow the Chrome prompts. On Linux, run the printed `tmux -L … attach -t …`
+command in your terminal. Setup supplies "Get me started with subaud." when
+it creates a new cast session. Finish any sign-in your agent requests. Say the
+same words to replay the walks or start them in an existing session.
 
 ## What it installs
+
+The seven supported tools in 1.0 are **kempt, cast, creel, diazo, galley,
+muster and billet**. The `tackle` package also installs scratch. Neither
+scratch nor optional extras such as the sidebar and yazi have separate 1.0
+support.
 
 | Package | What |
 |---|---|
@@ -38,10 +43,14 @@ and opens your agent on "Get me started with subaud."
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
 | `tackle` | cast, scratch and creel |
-| `diazo` | plan a change with your agent on a shared page, with its four kinds of work (feature, investigation, system, verify) |
+| `diazo` | plan a feature, investigate a problem, design a system, verify a change or research a question with your agent |
 | `billet` | your project workspaces in your own AWS account |
 
-`kempt update` later pulls this repo and rolls every tool forward.
+Use `kempt outdated` to see what's behind. `kempt update` pulls this repo
+and applies updates for your selection. Pinned tools stay at the version you
+selected. If kempt holds
+a major upgrade, review the named tool and run `kempt upgrade <name>` to
+approve that upgrade separately.
 
 `settings/` holds the lists of settings kempt's Layers shows (the agents' and the pages' look), linked into `~/.config/kempt/settings` by the `pi`, `way-of-working` and `kempt` packages.
 
