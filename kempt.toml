@@ -9,7 +9,7 @@
 #   curl -fsSL https://subaud.tools/setup.sh | sh -s -- <key>
 #
 # setup.sh signs the machine in to subaud.tools (every download below is gated
-# on that sign-in), installs Homebrew on a Mac and tmux, and Claude Code when no
+# on that sign-in), installs Homebrew on macOS and tmux, and Claude Code when no
 # agent is there, then runs
 #   kempt init -yes -profile suite https://github.com/subaud-tools/starter.git
 # and opens the agent on "Get me started with subaud."
@@ -39,15 +39,15 @@ description = "tmux"
 # the path is backed up before the link replaces it.
 # ---------------------------------------------------------------------------
 [packages.terminal]
-description = "Ghostty (Mac), with FiraCode Nerd Font"
+description = "Ghostty (macOS), with FiraCode Nerd Font"
 needs = ["core"]
 
-  # Linux: Ghostty is a Mac cask here; it stays Mac-only.
+  # Linux: Ghostty is a macOS cask here; it stays macOS-only.
   [[packages.terminal.install]]
   brew.casks = ["ghostty", "font-fira-code-nerd-font"]
   only = { os = "darwin" }
 
-  # Ghostty is a Mac cask here, so its config is linked on a Mac only.
+  # Ghostty is a macOS cask here, so its config is linked on macOS only.
   [[packages.terminal.symlink]]
   from = "config/ghostty/config"
   to = "~/.config/ghostty/config"
@@ -63,7 +63,7 @@ needs = ["core"]
 description = "yazi, for cast's sidebar"
 needs = ["core"]
 
-  # yazi is not in Ubuntu 24.04's apt, so it stays Mac-only.
+  # yazi is not in Ubuntu 24.04's apt, so it stays macOS-only.
   [[packages.sidebar.install]]
   brew.formulas = ["yazi"]
   only = { os = "darwin" }
@@ -73,7 +73,7 @@ needs = ["core"]
   to = "~/.config/yazi"
   backup = true
 
-  # Turns cast's sidebar on. yazi is Mac-only here, so the sidebar is too.
+  # Turns cast's sidebar on. yazi is macOS-only here, so the sidebar is too.
   [[packages.sidebar.toml-merge]]
   file = "~/.config/cast/config.toml"
   merge = { sidebar = true }
@@ -424,11 +424,11 @@ needs = ["core"]
 description = "pi coding agent on the claude-bridge provider, with its extensions"
 needs = ["core", "way-of-working"]
 
-  # Node 24: pi runs on the Node LTS line. On a Mac brew wins: Homebrew's
+  # Node 24: pi runs on the Node LTS line. On macOS brew wins: Homebrew's
   # node@24, not its `node`, which tracks the newest major. On Linux apt
   # installs ddgr and pandoc, and kempt's node source installs Node 24 into
   # ~/.local before the npm step (Ubuntu's nodejs is older). ddgr, pandoc and
-  # trafilatura back pi-web-tools' search and fetch; trafilatura stays Mac
+  # trafilatura back pi-web-tools' search and fetch; trafilatura stays macOS
   # only, since Ubuntu's apt has none and pi's web fetch works without it.
   [[packages.pi.install]]
   brew.formulas = ["ddgr", "pandoc", "trafilatura", "node@24"]
@@ -444,7 +444,7 @@ needs = ["core", "way-of-working"]
 
   # Claude Code on Linux: billet's Claude sign-in runs `claude` as the
   # person, and the claude-bridge provider rests on that login. npm's global
-  # prefix on a workspace is ~/.local, so it lands in ~/.local/bin. On a Mac
+  # prefix on a workspace is ~/.local, so it lands in ~/.local/bin. On macOS
   # setup.sh installs Claude Code.
   [[packages.pi.install]]
   npm = ["@anthropic-ai/claude-code"]

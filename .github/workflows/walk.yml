@@ -3,7 +3,7 @@ name: walk
 # Once a day, and on demand, five walks play five people setting up the subaud
 # tools from the setup line on subaud.tools, against what is live: new to
 # kempt, already on kempt, keeping their own setup and updating from an older
-# install, each on a fresh Mac and Linux machine, and Linux standing in for
+# install, each on a fresh macOS and Linux machine, and Linux standing in for
 # WSL in a plain Ubuntu container. Each records the terminal and each tool's
 # page (tools-actions walk/, called pinned). A red run opens one issue here
 # ("The daily walk is failing") with the run's link, or adds to the open one;
