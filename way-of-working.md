@@ -119,6 +119,7 @@ Each check applies when you choose what to build or recommend.
 - Draw mermaid flowcharts top-down (`flowchart TD`): horizontal ones are hard to read.
 - Public prose (READMEs, landing pages, posts) explains rather than sells, in complete sentences, defining each term with an example before using it.
 - Document only what a reader would be surprised by or must act on.
+- Call the person's own computer a device (this device, your device), never a Mac: it may run Linux.
 
 ## Subagents
 

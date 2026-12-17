@@ -18,7 +18,7 @@ curl -fsSL https://subaud.tools/setup.sh | sh -s -- <key>
 ```
 
 [setup.sh](https://subaud.tools/setup.sh) signs the machine in, installs
-Homebrew on a Mac and tmux, installs Claude Code when no agent (Claude Code or
+Homebrew on macOS and tmux, installs Claude Code when no agent (Claude Code or
 pi) is present, then runs
 
 ```sh
@@ -32,7 +32,7 @@ and opens your agent on "Get me started with subaud."
 | Package | What |
 |---|---|
 | `core` | tmux |
-| `terminal` | Ghostty and FiraCode Nerd Font on a Mac: cast opens sessions in Ghostty |
+| `terminal` | Ghostty and FiraCode Nerd Font on macOS: cast opens sessions in Ghostty |
 | `way-of-working` | the shared rules (`way-of-working.md`), loaded by Claude Code through one import line in `~/.claude/CLAUDE.md` and by pi as `~/.pi/agent/APPEND_SYSTEM.md`, and the process skills, each a skill entry, linked into `~/.claude/skills` and `~/.pi/agent/skills`; for Claude Code, also the worker, reviewer and looker subagents (`~/.claude/agents`) and the read denies below, added to `~/.claude/settings.json` |
 | `kempt` | kempt itself, so `kempt update` keeps it current |
 | `muster` | messages between agent sessions on this machine |
@@ -59,10 +59,10 @@ agent, or run the command yourself:
 | `sift` | tidy your agent's instruction files | `kempt adopt sift && kempt apply -yes` |
 | `imprint` | publish npm packages with your agent | `kempt adopt imprint && kempt apply -yes` |
 | `cull` | weed out tests that don't earn their place | `kempt adopt cull && kempt apply -yes` |
-| `sidebar` | yazi, which cast's sidebar runs; adopting it turns cast's sidebar on (`sidebar = true` in `~/.config/cast/config.toml`, on a Mac); its config is linked into `~/.config/yazi` and an existing one is backed up first | `kempt adopt sidebar && kempt apply -yes` |
+| `sidebar` | yazi, which cast's sidebar runs; adopting it turns cast's sidebar on (`sidebar = true` in `~/.config/cast/config.toml`, on macOS); its config is linked into `~/.config/yazi` and an existing one is backed up first | `kempt adopt sidebar && kempt apply -yes` |
 
 `kempt adopt` only saves the choice; `kempt apply` installs it. `pi` installs
-with npm on Node 24. On a Mac Node comes from Homebrew's `node@24`, which
+with npm on Node 24. On macOS Node comes from Homebrew's `node@24`, which
 Homebrew leaves off PATH; kempt 0.23.0 and later put it on PATH for its own
 run, so one apply installs `node@24`, pi and pi's extensions (the package also
 adds one line to `~/.zprofile` so later shells have it). On Linux kempt
