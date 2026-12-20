@@ -42,10 +42,9 @@ description = "tmux"
 description = "Ghostty (macOS), with FiraCode Nerd Font"
 needs = ["core"]
 
-  # Linux: Ghostty is a macOS cask here; it stays macOS-only.
+  # Ghostty is a macOS cask: brew installs on macOS only, so nothing on Linux.
   [[packages.terminal.install]]
   brew.casks = ["ghostty", "font-fira-code-nerd-font"]
-  only = { os = "darwin" }
 
   # Ghostty is a macOS cask here, so its config is linked on macOS only.
   [[packages.terminal.symlink]]
@@ -63,10 +62,10 @@ needs = ["core"]
 description = "yazi, for cast's sidebar"
 needs = ["core"]
 
-  # yazi is not in Ubuntu 24.04's apt, so it stays macOS-only.
+  # yazi is not in Ubuntu 24.04's apt, and brew installs on macOS only, so
+  # yazi is macOS-only.
   [[packages.sidebar.install]]
   brew.formulas = ["yazi"]
-  only = { os = "darwin" }
 
   [[packages.sidebar.symlink]]
   from = "config/yazi"
