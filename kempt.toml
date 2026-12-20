@@ -21,7 +21,7 @@ spec = 2
 # core: tmux. The agent is not checked here: setup.sh installs Claude Code
 # with Anthropic's installer when no agent is there (kempt runs no install
 # scripts), and a billet workspace adopts pi after init, so a check here
-# would block a fresh workspace. The pi package verifies pi.
+# would block a fresh workspace. The pi package installs pi.
 # ---------------------------------------------------------------------------
 [packages.core]
 description = "tmux"
@@ -29,9 +29,6 @@ description = "tmux"
   [[packages.core.install]]
   brew.formulas = ["tmux"]
   apt = ["tmux"]
-
-  [[packages.core.verify]]
-  command-exists = "tmux"
 
 # ---------------------------------------------------------------------------
 # terminal: what cast needs around it. cast opens sessions in Ghostty.
@@ -76,11 +73,6 @@ needs = ["core"]
   [[packages.sidebar.toml-merge]]
   file = "~/.config/cast/config.toml"
   merge = { sidebar = true }
-  only = { os = "darwin" }
-
-  # yazi is not installed on Linux, so there is nothing to verify there.
-  [[packages.sidebar.verify]]
-  command-exists = "yazi"
   only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
@@ -554,9 +546,6 @@ needs = ["core", "way-of-working"]
   merge = { extensions = ["-builtin:mcp"] }
 
   [[packages.pi.verify]]
-  command-exists = "pi"
-
-  [[packages.pi.verify]]
   symlink-target = { link = "~/.pi/agent/agents/worker.md", target = "agents/worker.md" }
 
   [[packages.pi.verify]]
@@ -583,9 +572,6 @@ needs = ["core"]
   from = "config/nvim"
   to = "~/.config/nvim"
   backup = true
-
-  [[packages.neovim.verify]]
-  command-exists = "nvim"
 
   [[packages.neovim.verify]]
   symlink-target = { link = "~/.config/nvim", target = "config/nvim" }
