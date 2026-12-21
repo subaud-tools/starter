@@ -11,8 +11,8 @@
       "properties": {
         "spec": {
           "type": "integer",
-          "enum": [1, 2],
-          "description": "Manifest schema version. 2 adds release setup: download setup = true and managed-file steps."
+          "enum": [1, 2, 3],
+          "description": "Manifest schema version. 2 adds release setup: download setup = true and managed-file steps. 3 adds a package's tools."
         },
         "layer": {
           "type": "string",
@@ -22,6 +22,10 @@
         "on": {
           "type": "string",
           "description": "The git URL of the base manifest this layer sits on (layer files only). When a machine's base becomes a layer with on, kempt update makes on the base and keeps the old base as a layer."
+        },
+        "root": {
+          "type": "boolean",
+          "description": "A project file (layer = \"project\") marks its folder the workspace root: kempt stops looking for folder files above it."
         }
       }
     },
@@ -49,6 +53,11 @@
         "minItems": 1,
         "items": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" }
       }
+    },
+    "layers": {
+      "type": "object",
+      "description": "Layer name -> its GitHub repo (owner/name): kempt adds, pulls and removes these with this layer (a user layer only)",
+      "additionalProperties": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" }
     }
   },
   "$defs": {
@@ -85,6 +94,12 @@
           "items": { "type": "string" }
         },
         "only": { "$ref": "#/$defs/only" },
+        "tools": {
+          "type": "object",
+          "description": "The package's named tools (spec 3), in the order written: [packages.<package>.tools.<tool>].",
+          "propertyNames": { "pattern": "^[A-Za-z0-9_-]+$" },
+          "additionalProperties": { "$ref": "#/$defs/tool" }
+        },
         "install": {
           "type": "array",
           "items": { "$ref": "#/$defs/installStep" }
@@ -140,6 +155,86 @@
         "channel": {
           "type": "array",
           "items": { "$ref": "#/$defs/channelStep" }
+        },
+        "addition": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/additionStep" }
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "description": "One tool inside a package (spec 3), named <package>.<tool>: its own steps, run after its package's. Its package's needs and only cover it; it has no needs and no tools.",
+      "additionalProperties": false,
+      "properties": {
+        "description": { "type": "string" },
+        "default": {
+          "type": "boolean",
+          "description": "false: the tool is off until adopted. A tool is on by default."
+        },
+        "only": {
+          "$ref": "#/$defs/only",
+          "description": "Narrows the package's only."
+        },
+        "install": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/installStep" }
+        },
+        "github-release": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/githubReleaseStep" }
+        },
+        "download": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/downloadStep" }
+        },
+        "git-clone": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/gitCloneStep" }
+        },
+        "service": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/serviceStep" }
+        },
+        "symlink": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/symlinkStep" }
+        },
+        "managed-file": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/managedFileStep" }
+        },
+        "json-merge": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/jsonMergeStep" }
+        },
+        "toml-merge": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/tomlMergeStep" }
+        },
+        "line-in-file": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/lineInFileStep" }
+        },
+        "verify": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/verifyStep" }
+        },
+        "mcp-server": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/mcpServerStep" }
+        },
+        "skill": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/skillStep" }
+        },
+        "channel": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/channelStep" }
+        },
+        "addition": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/additionStep" }
         }
       }
     },
@@ -317,6 +412,17 @@
       "required": ["from"],
       "properties": {
         "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "from": { "type": "string" },
+        "only": { "$ref": "#/$defs/only" }
+      }
+    },
+    "additionStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Lines of yours joined to the end of one of ours: to names a skill, which-skill, or agent:worker|reviewer|looker; from is a markdown file inside the layer.",
+      "required": ["to", "from"],
+      "properties": {
+        "to": { "type": "string", "pattern": "^([A-Za-z0-9_-]+|agent:(worker|reviewer|looker))$" },
         "from": { "type": "string" },
         "only": { "$ref": "#/$defs/only" }
       }
