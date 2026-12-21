@@ -21,7 +21,7 @@ spec = 3
 # core: tmux. The agent is not checked here: setup.sh installs Claude Code
 # with Anthropic's installer when no agent is there (kempt runs no install
 # scripts), and a billet workspace adopts pi after init, so a check here
-# would block a fresh workspace. The pi package verifies pi.
+# would block a fresh workspace. The pi package installs pi.
 # ---------------------------------------------------------------------------
 [packages.core]
 description = "tmux"
@@ -30,29 +30,23 @@ description = "tmux"
   brew.formulas = ["tmux"]
   apt = ["tmux"]
 
-  [[packages.core.verify]]
-  command-exists = "tmux"
-
 # ---------------------------------------------------------------------------
 # terminal: what cast needs around it. cast opens sessions in Ghostty.
 # FiraCode Nerd Font is the font the Ghostty config names. A config already at
 # the path is backed up before the link replaces it.
 # ---------------------------------------------------------------------------
 [packages.terminal]
-description = "Ghostty (macOS), with FiraCode Nerd Font"
+description = "Ghostty with FiraCode Nerd Font"
 needs = ["core"]
+only = { os = "darwin" }
 
-  # Linux: Ghostty is a macOS cask here; it stays macOS-only.
   [[packages.terminal.install]]
   brew.casks = ["ghostty", "font-fira-code-nerd-font"]
-  only = { os = "darwin" }
 
-  # Ghostty is a macOS cask here, so its config is linked on macOS only.
   [[packages.terminal.symlink]]
   from = "config/ghostty/config"
   to = "~/.config/ghostty/config"
   backup = true
-  only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
 # sidebar: yazi, which cast's sidebar runs. Adopting it (`kempt adopt sidebar`)
@@ -63,10 +57,10 @@ needs = ["core"]
 description = "yazi, for cast's sidebar"
 needs = ["core"]
 
-  # yazi is not in Ubuntu 24.04's apt, so it stays macOS-only.
+  # yazi is not in Ubuntu 24.04's apt, and brew installs on macOS only, so
+  # yazi is macOS-only.
   [[packages.sidebar.install]]
   brew.formulas = ["yazi"]
-  only = { os = "darwin" }
 
   [[packages.sidebar.symlink]]
   from = "config/yazi"
@@ -77,11 +71,6 @@ needs = ["core"]
   [[packages.sidebar.toml-merge]]
   file = "~/.config/cast/config.toml"
   merge = { sidebar = true }
-  only = { os = "darwin" }
-
-  # yazi is not installed on Linux, so there is nothing to verify there.
-  [[packages.sidebar.verify]]
-  command-exists = "yazi"
   only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
@@ -564,9 +553,6 @@ needs = ["core", "way-of-working"]
   merge = { extensions = ["-builtin:mcp"] }
 
   [[packages.pi.verify]]
-  command-exists = "pi"
-
-  [[packages.pi.verify]]
   symlink-target = { link = "~/.pi/agent/agents/worker.md", target = "agents/worker.md" }
 
   [[packages.pi.verify]]
@@ -593,9 +579,6 @@ needs = ["core"]
   from = "config/nvim"
   to = "~/.config/nvim"
   backup = true
-
-  [[packages.neovim.verify]]
-  command-exists = "nvim"
 
   [[packages.neovim.verify]]
   symlink-target = { link = "~/.config/nvim", target = "config/nvim" }
