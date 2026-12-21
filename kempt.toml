@@ -36,19 +36,17 @@ description = "tmux"
 # the path is backed up before the link replaces it.
 # ---------------------------------------------------------------------------
 [packages.terminal]
-description = "Ghostty (macOS), with FiraCode Nerd Font"
+description = "Ghostty with FiraCode Nerd Font"
 needs = ["core"]
+only = { os = "darwin" }
 
-  # Ghostty is a macOS cask: brew installs on macOS only, so nothing on Linux.
   [[packages.terminal.install]]
   brew.casks = ["ghostty", "font-fira-code-nerd-font"]
 
-  # Ghostty is a macOS cask here, so its config is linked on macOS only.
   [[packages.terminal.symlink]]
   from = "config/ghostty/config"
   to = "~/.config/ghostty/config"
   backup = true
-  only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
 # sidebar: yazi, which cast's sidebar runs. Adopting it (`kempt adopt sidebar`)
