@@ -15,7 +15,7 @@
 # and opens the agent on "Get me started with subaud."
 
 [kempt]
-spec = 2
+spec = 3
 
 # ---------------------------------------------------------------------------
 # core: tmux. The agent is not checked here: setup.sh installs Claude Code
@@ -244,33 +244,42 @@ needs = ["core"]
 description = "tackle: cast, scratch and creel (tackle.subaud.tools)"
 needs = ["core"]
 
-  [[packages.tackle.download]]
+[packages.tackle.tools.cast]
+description = "the way in to your agent sessions"
+
+  [[packages.tackle.tools.cast.download]]
   site = "tackle.subaud.tools"
   product = "tackle"
   tool = "cast"
   bin = "cast"
   setup = true
 
-  [[packages.tackle.download]]
+  [[packages.tackle.tools.cast.verify]]
+  command-exists = "cast"
+
+[packages.tackle.tools.scratch]
+description = "scratch notes for each folder"
+
+  [[packages.tackle.tools.scratch.download]]
   site = "tackle.subaud.tools"
   product = "tackle"
   tool = "scratch"
   bin = "scratch"
 
-  [[packages.tackle.download]]
+  [[packages.tackle.tools.scratch.verify]]
+  command-exists = "scratch"
+
+[packages.tackle.tools.creel]
+description = "saves a key without it passing through the chat"
+
+  [[packages.tackle.tools.creel.download]]
   site = "tackle.subaud.tools"
   product = "tackle"
   tool = "creel"
   bin = "creel"
   setup = true
 
-  [[packages.tackle.verify]]
-  command-exists = "cast"
-
-  [[packages.tackle.verify]]
-  command-exists = "scratch"
-
-  [[packages.tackle.verify]]
+  [[packages.tackle.tools.creel.verify]]
   command-exists = "creel"
 
 [packages.sift]
