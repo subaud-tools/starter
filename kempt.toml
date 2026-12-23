@@ -266,7 +266,9 @@ needs = ["core"]
   never = { command = "git stash" }
   reason = "git stash hides work; commit or use a worktree"
 
-  # What runs without asking.
+  # What runs without asking. A rule goes by how a command starts, so whatever
+  # follows is allowed too: give Claude Code only a command with no option that
+  # runs another program.
   [[packages.way-of-working.permission]]
   allow = { command = "git add" }
 
@@ -274,20 +276,7 @@ needs = ["core"]
   allow = { command = "git commit" }
 
   [[packages.way-of-working.permission]]
-  allow = { command = "git pull" }
-
-  [[packages.way-of-working.permission]]
-  allow = { command = "git fetch" }
-
-  [[packages.way-of-working.permission]]
   allow = { command = "git ls-tree" }
-
-  # pi only: a rule goes by how a command starts, so this also lets through
-  # git push --dry-run --no-dry-run, a real push, which Claude Code should ask
-  # about.
-  [[packages.way-of-working.permission]]
-  allow = { command = "git push --dry-run*" }
-  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "gh pr list" }
@@ -311,94 +300,114 @@ needs = ["core"]
   allow = { command = "gh run view" }
 
   [[packages.way-of-working.permission]]
+  allow = { command = "muster" }
+
+  # pi only. Claude Code runs the reads among these (ls, git status) without
+  # asking and checks their options itself, which a rule here would switch off.
+  # It asks before the rest: git pull and git fetch --upload-pack, go build
+  # -toolexec, galley edit --on-revise and tmux capture-pane \; run-shell run
+  # another program, gh -R can merge and delete, and git push --dry-run
+  # --no-dry-run is a real push. It also warns at every start about a rule with
+  # a * in the middle, as in git -C * status.
+  [[packages.way-of-working.permission]]
+  allow = { command = "git pull" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git fetch" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git push --dry-run*" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
   allow = { command = "cd" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "grep" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "ls" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "sleep" }
-
-  [[packages.way-of-working.permission]]
-  allow = { command = "npx --version" }
-
-  [[packages.way-of-working.permission]]
-  allow = { command = "npx --help" }
-
-  [[packages.way-of-working.permission]]
-  allow = { command = "npm --version" }
-
-  [[packages.way-of-working.permission]]
-  allow = { command = "pip --version" }
-
-  [[packages.way-of-working.permission]]
-  allow = { command = "pip3 --version" }
-
-  [[packages.way-of-working.permission]]
-  allow = { command = "muster" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "galley" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "head" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "cat" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "tail" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "sed -n" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "sort" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "wc" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "which" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "pwd" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "git log" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "git status" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "git diff" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "git show" }
+  agents = ["pi"]
 
-  # pi only: gh -R <repo> can be followed by any gh command, merging and
-  # deleting among them, which Claude Code should ask about.
   [[packages.way-of-working.permission]]
   allow = { command = "gh -R" }
   agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "tmux capture-pane" }
+  agents = ["pi"]
 
-  # pi only: Claude Code warns at every start about a rule with a * in the
-  # middle.
   [[packages.way-of-working.permission]]
   allow = { command = "git -C * status" }
   agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "git rev-parse" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "go build" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { website = "github.com" }
@@ -734,6 +743,8 @@ needs = ["core", "way-of-working"]
 
   # pi's own settings beside the permissions in way-of-working: its answer for
   # anything no permission covers (each table's "*"), its own tools and skills,
+  # five version and help checks exactly as written (a permission would allow
+  # npm --version --no-version publish too),
   # folders outside the project (it may read its own skills, ~/.pi/agent/skills,
   # without asking), and yolo mode, off, so a call no rule allows asks first. A
   # never rule holds either way. No prompt answerer. A refusal goes in
@@ -743,7 +754,7 @@ needs = ["core", "way-of-working"]
   [[packages.pi.json-merge]]
   file = "~/.pi/agent/extensions/pi-permission-system/config.json"
   arrays = "replace"
-  merge = { "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json", "permission" = { "*" = "ask", "path" = { "*" = "allow" }, "read" = "allow", "write" = "allow", "edit" = "allow", "WebSearch" = "allow", "WebFetch" = { "*" = "ask" }, "bash" = { "*" = "ask" }, "mcp" = { "*" = "ask" }, "Agent" = "allow", "get_subagent_result" = "allow", "steer_subagent" = "allow", "grep" = "allow", "find" = "allow", "ls" = "allow", "schedule" = "allow", "request_secret" = "allow", "websearch" = "allow", "webfetch" = { "*" = "ask" }, "file_channel_status" = "allow", "skill" = { "*" = "ask", "update-config" = "allow" }, "external_directory" = { "*" = "ask", "~/.nvm/versions/*" = "allow", "~/.pi/agent/skills/*" = "allow", "/tmp/*" = "allow", "/private/var/folders/*" = "allow" }, "muster_channel_status" = "allow", "galley_channel_status" = "allow", "galley_ack" = "allow", "galley_review" = "allow", "cancel_wakeup" = "allow", "schedule_wakeup" = "allow", "artifact" = "allow" }, "yoloMode" = false, "authorizerChain" = [], "promptAnswerers" = [] }
+  merge = { "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json", "permission" = { "*" = "ask", "path" = { "*" = "allow" }, "read" = "allow", "write" = "allow", "edit" = "allow", "WebSearch" = "allow", "WebFetch" = { "*" = "ask" }, "bash" = { "*" = "ask", "npx --version" = "allow", "npx --help" = "allow", "npm --version" = "allow", "pip --version" = "allow", "pip3 --version" = "allow" }, "mcp" = { "*" = "ask" }, "Agent" = "allow", "get_subagent_result" = "allow", "steer_subagent" = "allow", "grep" = "allow", "find" = "allow", "ls" = "allow", "schedule" = "allow", "request_secret" = "allow", "websearch" = "allow", "webfetch" = { "*" = "ask" }, "file_channel_status" = "allow", "skill" = { "*" = "ask", "update-config" = "allow" }, "external_directory" = { "*" = "ask", "~/.nvm/versions/*" = "allow", "~/.pi/agent/skills/*" = "allow", "/tmp/*" = "allow", "/private/var/folders/*" = "allow" }, "muster_channel_status" = "allow", "galley_channel_status" = "allow", "galley_ack" = "allow", "galley_review" = "allow", "cancel_wakeup" = "allow", "schedule_wakeup" = "allow", "artifact" = "allow" }, "yoloMode" = false, "authorizerChain" = [], "promptAnswerers" = [] }
 
   # claude-bridge: the provider uses only the MCP servers pi passes it, keeps
   # Claude Code's auto-memory off, never opts into long-context extra usage,

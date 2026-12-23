@@ -106,25 +106,35 @@ The `way-of-working` package holds one list of permissions for both agents, and 
 
 Neither agent may run `git stash`, which hides work.
 
-These rules hold whether or not you turn on yolo mode, and no allow rule beats them. Rules you added by hand to either file stay. Neighbouring files that hold no secret, such as `~/.aws/config` and pi's `settings.json`, stay readable.
+These rules hold whether or not you turn on yolo mode, and no allow rule beats them. Rules you added by hand to either file stay, but kempt orders pi's file so that never beats ask and ask beats allow: an allow you wrote inside a refused folder, or beside a wider ask, no longer wins. Neighbouring files that hold no secret, such as `~/.aws/config` and pi's `settings.json`, stay readable.
 
 Two things differ between the agents:
 
 - Claude Code refuses names such as `.env.local` only in the folder it runs in and the folders inside it, because its exceptions, here `.example`, reach no further. pi refuses them everywhere. Both refuse names ending in `.env` everywhere.
 - pi tells the agent why it was refused and what to do instead. Claude Code has no place for a reason.
 
-The rules stop an accident, and a simple instruction planted in something the agent reads. They are not a sandbox. A command that reads files without naming them, such as `grep -r` run in the folder that holds the file, isn't caught, and neither is a script that opens the file itself. A program such as `gh`, `aws` or `git push` still uses its own token when the agent runs it.
+The rules stop an accident, and a simple instruction planted in something the agent reads. They are not a sandbox. These aren't always caught: a command that reads files without naming them, such as `grep -r` run in the folder that holds the file; one the agent doesn't check for file names, such as `git diff --no-index` in Claude Code; and a script that opens the file itself. A program such as `gh`, `aws` or `git push` still uses its own token when the agent runs it.
 
 ### What runs without asking
 
-Both agents run these without asking, with or without anything after them, and fetch pages from github.com:
+A rule goes by how a command starts, so whatever follows is allowed too, options included. Claude Code therefore gets only commands with no known option that runs another program:
 
-- `git add`, `commit`, `pull`, `fetch`, `status`, `log`, `diff`, `show`, `ls-tree` and `rev-parse`
+- `git add`, `git commit` and `git ls-tree`
 - `gh pr list`, `view`, `diff` and `checks`, `gh repo view`, `gh run list` and `gh run view`
-- `cd`, `ls`, `pwd`, `which`, `cat`, `head`, `tail`, `grep`, `sed -n`, `sort`, `wc` and `sleep`
-- `go build`, `tmux capture-pane`, `muster`, `galley`, `npx --version`, `npx --help`, `npm --version`, `pip --version` and `pip3 --version`
+- `muster`
 
-pi alone also runs `git -C <folder> status`, `gh -R <repo>` and `git push --dry-run` without asking. Claude Code warns at every start about a rule like the first, and the second would let it merge and delete. A rule goes by how a command starts and doesn't notice a later option that undoes it, so the third also lets a real push through in pi. In Claude Code every push asks, and in pi a plain `git push` does, unless yolo mode is on.
+Both agents also fetch pages from github.com. Claude Code goes on running plain reads such as `ls`, `cat` and `git status` without asking, as it does by itself.
+
+pi runs those without asking, and these too:
+
+- `git pull`, `fetch`, `status`, `log`, `diff`, `show`, `rev-parse`, `push --dry-run` and `-C <folder> status`
+- `cd`, `ls`, `pwd`, `which`, `cat`, `head`, `tail`, `grep`, `sed -n`, `sort`, `wc` and `sleep`
+- `go build`, `tmux capture-pane`, `galley` and `gh -R <repo>`
+- `npm --version`, `npx --version`, `npx --help`, `pip --version` and `pip3 --version`, exactly as written
+
+Some of these can do more than they look: `gh -R` can merge and delete, and `git push --dry-run --no-dry-run` pushes. A plain `git push` asks in pi unless yolo mode is on.
+
+If you installed pi yourself, without the `pi` package, these rules are added to its permission file too. Limit a rule to one agent in Layers, on kempt's page.
 
 ## Checks
 
