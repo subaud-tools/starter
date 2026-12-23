@@ -11,8 +11,8 @@
       "properties": {
         "spec": {
           "type": "integer",
-          "enum": [1, 2, 3],
-          "description": "Manifest schema version. 2 adds release setup: download setup = true and managed-file steps. 3 adds a package's tools."
+          "enum": [1, 2, 3, 4],
+          "description": "Manifest schema version. 2 adds release setup: download setup = true and managed-file steps. 3 adds a package's tools. 4 adds subagents, rules, hooks, who gets a piece (agents, workspaces) and [limits]."
         },
         "layer": {
           "type": "string",
@@ -58,9 +58,45 @@
       "type": "object",
       "description": "Layer name -> its GitHub repo (owner/name): kempt adds, pulls and removes these with this layer (a user layer only)",
       "additionalProperties": { "type": "string", "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$" }
+    },
+    "limits": {
+      "type": "object",
+      "description": "Spec 4: who gets a piece of another layer, in place of its author's choice (the base and user layers only): [limits.<layer>.<kind>.<piece>].",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "skill": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } },
+          "subagent": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } },
+          "rules": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } },
+          "mcp-server": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } },
+          "channel": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit", "properties": { "agents": { "contains": { "const": "pi" } } } } },
+          "hook": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } }
+        }
+      }
     }
   },
   "$defs": {
+    "agents": {
+      "type": "array",
+      "description": "Spec 4: the agents that get this piece. Left out: every agent that can use it.",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["claude-code", "pi"] }
+    },
+    "pieceWorkspaces": {
+      "type": "array",
+      "description": "Spec 4: the workspaces that get this piece. Left out: everywhere.",
+      "items": { "type": "string" }
+    },
+    "limit": {
+      "type": "object",
+      "description": "A key left out keeps the author's value; workspaces = [] means everywhere.",
+      "additionalProperties": false,
+      "properties": {
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" }
+      }
+    },
     "only": {
       "type": "object",
       "additionalProperties": false,
@@ -104,10 +140,6 @@
           "type": "array",
           "items": { "$ref": "#/$defs/installStep" }
         },
-        "github-release": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/githubReleaseStep" }
-        },
         "download": {
           "type": "array",
           "items": { "$ref": "#/$defs/downloadStep" }
@@ -159,6 +191,18 @@
         "addition": {
           "type": "array",
           "items": { "$ref": "#/$defs/additionStep" }
+        },
+        "subagent": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/subagentStep" }
+        },
+        "rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/rulesStep" }
+        },
+        "hook": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/hookStep" }
         }
       }
     },
@@ -176,13 +220,13 @@
           "$ref": "#/$defs/only",
           "description": "Narrows the package's only."
         },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
         "install": {
           "type": "array",
           "items": { "$ref": "#/$defs/installStep" }
-        },
-        "github-release": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/githubReleaseStep" }
         },
         "download": {
           "type": "array",
@@ -235,6 +279,18 @@
         "addition": {
           "type": "array",
           "items": { "$ref": "#/$defs/additionStep" }
+        },
+        "subagent": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/subagentStep" }
+        },
+        "rules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/rulesStep" }
+        },
+        "hook": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/hookStep" }
         }
       }
     },
@@ -259,16 +315,6 @@
         "only": { "$ref": "#/$defs/only" }
       }
     },
-    "githubReleaseStep": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "repo": { "type": "string" },
-        "asset": { "type": "string" },
-        "bin": { "type": "string" },
-        "only": { "$ref": "#/$defs/only" }
-      }
-    },
     "downloadStep": {
       "type": "object",
       "additionalProperties": false,
@@ -277,7 +323,11 @@
         "tool": { "type": "string" },
         "product": { "type": "string" },
         "version": { "type": "string" },
-        "bin": { "type": "string" },
+        "bin": { "type": "string", "description": "The program installed in ~/.local/bin; defaults to tool from a site." },
+        "repo": { "type": "string", "description": "A GitHub release's owner/name; with file and bin." },
+        "file": { "type": "string", "description": "The release file's name; {tag} stands for the release's tag." },
+        "url": { "type": "string", "description": "A direct link to one file; with bin." },
+        "checksums": { "type": "string", "description": "A direct link's shasum list, when <url>.sha256 is not beside it." },
         "setup": {
           "type": "boolean",
           "description": "Spec 2: plan the release's setup bundle (its [packages.integration]) at the same version."
@@ -402,6 +452,8 @@
         "args": { "type": "array", "items": { "type": "string" } },
         "env": { "type": "object", "additionalProperties": { "type": "string" } },
         "url": { "type": "string" },
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
         "only": { "$ref": "#/$defs/only" }
       }
     },
@@ -413,6 +465,48 @@
       "properties": {
         "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
         "from": { "type": "string" },
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
+        "only": { "$ref": "#/$defs/only" }
+      }
+    },
+    "subagentStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Spec 4: one agent file, from relative to the layer; name defaults to the file's name without .md.",
+      "required": ["from"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "from": { "type": "string" },
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
+        "only": { "$ref": "#/$defs/only" }
+      }
+    },
+    "rulesStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Spec 4: one Markdown file agents always read, from relative to the layer; name defaults to the file's name without .md.",
+      "required": ["from"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "from": { "type": "string" },
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
+        "only": { "$ref": "#/$defs/only" }
+      }
+    },
+    "hookStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Spec 4: one command run at a set moment: on is Claude Code's name for the moment, for its optional matcher.",
+      "required": ["on", "command"],
+      "properties": {
+        "on": { "type": "string", "minLength": 1 },
+        "for": { "type": "string" },
+        "command": { "type": "string", "minLength": 1 },
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
         "only": { "$ref": "#/$defs/only" }
       }
     },
@@ -437,6 +531,8 @@
         "command": { "type": "string" },
         "args": { "type": "array", "items": { "type": "string" } },
         "env": { "type": "object", "additionalProperties": { "type": "string" } },
+        "agents": { "$ref": "#/$defs/agents", "contains": { "const": "pi" } },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
         "only": { "$ref": "#/$defs/only" }
       }
     },

@@ -15,7 +15,7 @@
 # and opens the agent on "Get me started with subaud."
 
 [kempt]
-spec = 3
+spec = 4
 
 # ---------------------------------------------------------------------------
 # core: tmux. The agent is not checked here: setup.sh installs Claude Code
@@ -85,33 +85,23 @@ needs = ["core"]
   only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
-# way-of-working: the shared rules and the process skills, for Claude Code and
-# pi alike. The rules file reaches Claude Code through one import line in
-# ~/.claude/CLAUDE.md (the rest of that file stays yours) and pi as
-# ~/.pi/agent/APPEND_SYSTEM.md (your ~/.pi/agent/AGENTS.md is never touched).
-# Each skill is a skill entry: kempt links its folder into ~/.claude/skills and
-# ~/.pi/agent/skills, backing up a folder already there (kempt 0.131.0).
-# pi-subagent-dispatch is pi's only, so it stays a link.
-# Claude Code also gets the worker, reviewer and looker subagents and the read denies
-# here (the pi package gives pi its own).
+# way-of-working: the shared rules, the process skills and the worker, reviewer
+# and looker subagents, for Claude Code and pi alike. Each is a piece (spec 4,
+# kempt 0.159.0): it is written once here, and kempt places it for every agent
+# that can use it, or only for those its `agents` names. A file or folder of
+# yours already at a piece's path is backed up first.
+#   rules     ~/.claude/rules, and ~/.pi/agent/APPEND_SYSTEM.md for pi (your
+#             CLAUDE.md and AGENTS.md stay yours)
+#   skill     ~/.claude/skills and ~/.pi/agent/skills
+#   subagent  ~/.claude/agents and ~/.pi/agent/agents
+# Claude Code also gets the read denies here (the pi package gives pi its own).
 # ---------------------------------------------------------------------------
 [packages.way-of-working]
-description = "The shared rules and the process skills, for Claude Code and pi"
+description = "The shared rules, the process skills and the subagents, for Claude Code and pi"
 needs = ["core"]
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.rules]]
   from = "way-of-working.md"
-  to = "~/.claude/subaud-way-of-working.md"
-  backup = true
-
-  [[packages.way-of-working.line-in-file]]
-  file = "~/.claude/CLAUDE.md"
-  line = "@~/.claude/subaud-way-of-working.md"
-
-  [[packages.way-of-working.symlink]]
-  from = "way-of-working.md"
-  to = "~/.pi/agent/APPEND_SYSTEM.md"
-  backup = true
 
   [[packages.way-of-working.skill]]
   from = "skills/brainstorming"
@@ -138,10 +128,9 @@ needs = ["core"]
   from = "skills/running-long-jobs"
 
   # pi only: the skill says how a pi session picks a subagent's model.
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/pi-subagent-dispatch"
-  to = "~/.pi/agent/skills/pi-subagent-dispatch"
-  backup = true
+  agents = ["pi"]
 
   [[packages.way-of-working.skill]]
   from = "skills/cleaning-up-branches"
@@ -149,23 +138,16 @@ needs = ["core"]
   [[packages.way-of-working.skill]]
   from = "skills/driving-chrome"
 
-  # The worker, reviewer and looker subagents for Claude Code, from the
-  # files pi links (the pi package). An agent file of yours at any of these
-  # paths is backed up first.
-  [[packages.way-of-working.symlink]]
+  # The subagents. They pin no model, so the dispatch picks one (in pi, the
+  # pi-subagent-dispatch skill says how).
+  [[packages.way-of-working.subagent]]
   from = "agents/worker.md"
-  to = "~/.claude/agents/worker.md"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.subagent]]
   from = "agents/reviewer.md"
-  to = "~/.claude/agents/reviewer.md"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.subagent]]
   from = "agents/looker.md"
-  to = "~/.claude/agents/looker.md"
-  backup = true
 
   # The list of this package's settings, for kempt's Layers.
   [[packages.way-of-working.symlink]]
@@ -423,11 +405,11 @@ needs = ["core"]
 
 # ---------------------------------------------------------------------------
 # pi: the pi coding agent on the Claude Code login (the claude-bridge
-# provider), with its extensions, the worker, reviewer and looker subagents, and a
-# permission policy that asks before anything off its allow list. On Linux it
-# also installs Claude Code, which that login needs. Not in the suite: setup.sh
-# adopts it when the line names pi (`kempt adopt pi`), and a billet workspace
-# adopts it for every person.
+# provider), with its extensions and a permission policy that asks before
+# anything off its allow list. Its rules, skills and subagents come from
+# way-of-working. On Linux it also installs Claude Code, which that login
+# needs. Not in the suite: setup.sh adopts it when the line names pi
+# (`kempt adopt pi`), and a billet workspace adopts it for every person.
 # ---------------------------------------------------------------------------
 [packages.pi]
 description = "pi coding agent on the claude-bridge provider, with its extensions"
@@ -474,6 +456,11 @@ needs = ["core", "way-of-working"]
     "npm:@subaud-tools/pi-claude-bridge@0.13.3-subaud-tools.2",
     # Provider usage meter; keep it right after the bridge.
     "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1",
+    # Runs hooks written for Claude Code, from ~/.pi/agent/hooks.json and a
+    # trusted folder's .pi/hooks.json, on any model. Keep it before the
+    # permission system: a hook can rewrite a tool call, and the permission
+    # system should judge the call that will run.
+    "npm:@cheetahbyte/pi-hooks@0.3.0",
     # The permission system, installed under the upstream name through an npm
     # alias so the upstream package can never also load. Bump the version at
     # the end of the string.
@@ -507,7 +494,7 @@ needs = ["core", "way-of-working"]
   file = "~/.pi/agent/settings.json"
   arrays = "replace"
   remove = [ "compaction.modelOverrides" ]
-  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000 }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.3-subaud-tools.2", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@42.2.0-subaud-tools.1", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.5", "npm:pi-wakeup@0.5.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-auto-reload@0.2.1" ] }
+  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000 }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.3-subaud-tools.2", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@cheetahbyte/pi-hooks@0.3.0", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@42.2.0-subaud-tools.1", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.5", "npm:pi-wakeup@0.5.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-auto-reload@0.2.1" ] }
 
   # The permission policy: yolo mode off, so a tool call off the allow list
   # asks first, and the denies (environment files, ~/.ssh, token files, git
@@ -520,28 +507,13 @@ needs = ["core", "way-of-working"]
   arrays = "replace"
   merge = { "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json", "permission" = { "*" = "ask", "path" = { "*" = "allow", "*.env" = { "action" = "deny", "reason" = "environment files hold secrets; read the .env.example instead" }, "*.env.*" = { "action" = "deny", "reason" = "environment files hold secrets; read the .env.example instead" }, "*.env.example" = "allow", "~/.ssh/*" = { "action" = "deny", "reason" = "SSH keys and config are off limits to the agent" }, "~/.aws/credentials" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.aws/sso/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.aws/cli/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.npmrc" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.netrc" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.git-credentials" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/gh/hosts.yml" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.pi/agent/auth.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.pi/agent/mcp-oauth-encrypted/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.pi/agent/claude-bridge/accounts/*/.credentials.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.claude/.credentials.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.codex/auth.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/subaud/token" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.local/state/*/token" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.local/share/muster/remote-token" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/pi-mcp/oauth.key" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.ssh/*.pub" = "allow", "~/.kube/config" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.docker/config.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.gnupg/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/op/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" } }, "read" = "allow", "write" = "allow", "edit" = "allow", "WebSearch" = "allow", "WebFetch" = { "*" = "ask", "https://github.com/*" = "allow" }, "bash" = { "*" = "ask", "git stash" = { "action" = "deny", "reason" = "git stash hides work; commit or use a worktree" }, "git stash *" = { "action" = "deny", "reason" = "git stash hides work; commit or use a worktree" }, "git add *" = "allow", "git commit *" = "allow", "git pull *" = "allow", "git fetch *" = "allow", "git ls-tree *" = "allow", "git push --dry-run*" = "allow", "gh pr list *" = "allow", "gh pr view *" = "allow", "gh pr diff *" = "allow", "gh pr checks *" = "allow", "gh repo view *" = "allow", "gh run list *" = "allow", "gh run view *" = "allow", "cd *" = "allow", "grep *" = "allow", "ls *" = "allow", "sleep *" = "allow", "npx --version" = "allow", "npx --help" = "allow", "npm --version" = "allow", "pip --version" = "allow", "pip3 --version" = "allow", "muster" = "allow", "muster *" = "allow", "galley" = "allow", "galley *" = "allow", "head *" = "allow", "cat *" = "allow", "tail *" = "allow", "sed -n *" = "allow", "sort *" = "allow", "wc *" = "allow", "which *" = "allow", "pwd" = "allow", "git log *" = "allow", "git status" = "allow", "git status *" = "allow", "git diff *" = "allow", "git show *" = "allow", "gh -R *" = "allow", "tmux capture-pane *" = "allow", "git -C * status" = "allow", "git -C * status *" = "allow", "git rev-parse *" = "allow", "go build *" = "allow" }, "mcp" = { "*" = "ask" }, "Agent" = "allow", "get_subagent_result" = "allow", "steer_subagent" = "allow", "grep" = "allow", "find" = "allow", "ls" = "allow", "schedule" = "allow", "request_secret" = "allow", "websearch" = "allow", "webfetch" = { "*" = "ask", "https://github.com/*" = "allow" }, "file_channel_status" = "allow", "skill" = { "*" = "ask", "update-config" = "allow" }, "external_directory" = { "*" = "ask", "~/.nvm/versions/*" = "allow", "~/.pi/agent/skills/*" = "allow", "/tmp/*" = "allow", "/private/var/folders/*" = "allow" }, "muster_channel_status" = "allow", "galley_channel_status" = "allow", "galley_ack" = "allow", "galley_review" = "allow", "cancel_wakeup" = "allow", "schedule_wakeup" = "allow", "artifact" = "allow" }, "yoloMode" = false, "authorizerChain" = [], "promptAnswerers" = [] }
 
-  # claude-bridge: the provider uses only the MCP servers pi passes it, keeps Claude Code's auto-memory off, and
-  # never opts into long-context extra usage.
+  # claude-bridge: the provider uses only the MCP servers pi passes it, keeps
+  # Claude Code's auto-memory off, never opts into long-context extra usage,
+  # and doesn't run Claude Code's own hooks (~/.claude/settings.json and its
+  # plugins) inside pi. pi-hooks runs pi's hooks, so none runs twice.
   [[packages.pi.json-merge]]
   file = "~/.pi/agent/claude-bridge.json"
-  merge = { provider = { strictMcpConfig = true, autoMemoryEnabled = false, longContextExtraUsage = false } }
-
-  # The worker, reviewer and looker subagents. They pin no model, so the dispatch
-  # picks one (the pi-subagent-dispatch skill).
-  [[packages.pi.symlink]]
-  from = "agents/worker.md"
-  to = "~/.pi/agent/agents/worker.md"
-  backup = true
-
-  [[packages.pi.symlink]]
-  from = "agents/reviewer.md"
-  to = "~/.pi/agent/agents/reviewer.md"
-  backup = true
-
-  [[packages.pi.symlink]]
-  from = "agents/looker.md"
-  to = "~/.pi/agent/agents/looker.md"
-  backup = true
+  merge = { provider = { strictMcpConfig = true, autoMemoryEnabled = false, longContextExtraUsage = false, disableAllHooks = true } }
 
   # fallbackSubagent = "none": a misspelled subagent type fails instead of
   # quietly starting general-purpose. strictAgentFiles: a broken agent file
@@ -565,15 +537,6 @@ needs = ["core", "way-of-working"]
 
   [[packages.pi.verify]]
   command-exists = "pi"
-
-  [[packages.pi.verify]]
-  symlink-target = { link = "~/.pi/agent/agents/worker.md", target = "agents/worker.md" }
-
-  [[packages.pi.verify]]
-  symlink-target = { link = "~/.pi/agent/agents/reviewer.md", target = "agents/reviewer.md" }
-
-  [[packages.pi.verify]]
-  symlink-target = { link = "~/.pi/agent/agents/looker.md", target = "agents/looker.md" }
 
 # ---------------------------------------------------------------------------
 # neovim: Neovim with a LazyVim config, and what LazyVim needs (ripgrep, fd,

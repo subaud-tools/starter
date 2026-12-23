@@ -33,7 +33,7 @@ and opens your agent on "Get me started with subaud."
 |---|---|
 | `core` | tmux |
 | `terminal` | Ghostty and FiraCode Nerd Font on macOS: cast opens sessions in Ghostty |
-| `way-of-working` | the shared rules (`way-of-working.md`), loaded by Claude Code through one import line in `~/.claude/CLAUDE.md` and by pi as `~/.pi/agent/APPEND_SYSTEM.md`, and the process skills, each a skill entry, linked into `~/.claude/skills` and `~/.pi/agent/skills`; for Claude Code, also the worker, reviewer and looker subagents (`~/.claude/agents`) and the read denies below, added to `~/.claude/settings.json` |
+| `way-of-working` | for Claude Code and pi: the shared rules (`way-of-working.md`), the process skills, and the worker, reviewer and looker subagents; for Claude Code, also the read denies below, added to `~/.claude/settings.json` |
 | `kempt` | kempt itself, so `kempt update` keeps it current |
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
@@ -42,6 +42,16 @@ and opens your agent on "Get me started with subaud."
 | `billet` | your project workspaces in your own AWS account |
 
 `kempt update` later pulls this repo and rolls every tool forward.
+
+The rules, skills and subagents are pieces: `kempt.toml` names each one once, and kempt (0.159.0 or later) puts it where each agent reads it.
+
+| Piece | Claude Code | pi |
+|---|---|---|
+| Rules | `~/.claude/rules/way-of-working.md` | `~/.pi/agent/APPEND_SYSTEM.md` |
+| Skill | `~/.claude/skills/<name>` | `~/.pi/agent/skills/<name>` |
+| Subagent | `~/.claude/agents/<name>.md` | `~/.pi/agent/agents/<name>.md` |
+
+A piece goes to both agents unless its `agents` key names one: `pi-subagent-dispatch`, about choosing a subagent's model in pi, has `agents = ["pi"]`.
 
 `settings/` holds the lists of settings kempt's Layers shows (the agents' and the pages' look), linked into `~/.config/kempt/settings` by the `pi`, `way-of-working` and `kempt` packages.
 
@@ -52,7 +62,7 @@ agent, or run the command yourself:
 
 | Package | What | Adopt it |
 |---|---|---|
-| `pi` | the pi coding agent on your Claude Code login (the claude-bridge provider), its extensions, the worker, reviewer and looker subagents, and a permission policy that asks before any command off its allow list | `kempt adopt pi`, then apply (below) |
+| `pi` | the pi coding agent on your Claude Code login (the claude-bridge provider), its extensions, and a permission policy that asks before any command off its allow list | `kempt adopt pi`, then apply (below) |
 | `neovim` | Neovim with a LazyVim config, ripgrep, fd and FiraCode Nerd Font; an existing `~/.config/nvim` is backed up first | `kempt adopt neovim && kempt apply -yes` |
 | `casebook` | triage your repos, branches and PRs with your agent; an hourly tidy service removes finished worktrees | `kempt adopt casebook && kempt apply -yes` |
 | `muda` | find and fix delivery waste in your pipelines | `kempt adopt muda && kempt apply -yes` |
@@ -77,6 +87,12 @@ pi --version
 ```
 
 The account page's line does the same with ` pi` on its end.
+
+## Hooks in pi
+
+A hook is a command your agent runs at a set moment, such as a script that checks each shell command before it runs. The `pi` package installs [`@cheetahbyte/pi-hooks`](https://www.npmjs.com/package/@cheetahbyte/pi-hooks), which runs command hooks written for Claude Code when a session starts or ends, when you send a prompt, before and after a tool runs (or when it fails), when the agent finishes, and before and after a conversation is compacted. It reads them from `~/.pi/agent/hooks.json` and, once you have trusted a project, from that project's `.pi/hooks.json`. The starter has no hooks of its own.
+
+Claude Code's own hooks, the ones in `~/.claude/settings.json` and in its plugins, don't run inside pi: the package sets `disableAllHooks` in `~/.pi/agent/claude-bridge.json`, so that no hook runs twice. To run a hook in pi too, write it as a hook piece in your own kempt layer, or add it to `~/.pi/agent/hooks.json`.
 
 ## What the agent may not read
 
@@ -105,14 +121,15 @@ Three things differ from pi. Claude Code denies all of `~/.ssh`, the public halv
 
 CI checks that `kempt.toml` parses, matches kempt's schema
 (`.github/kempt.schema.json`, from `kempt schema`), and that the `suite`
-profile selects every package but the ones to adopt, and that the deny list
+profile selects every package but the ones to adopt, that each subagent and the
+rules are one piece in `way-of-working`, and that the deny list
 for Claude Code is pi's policy, path for path. It also fails when a
 tracked file holds a home path, an email address other than a noreply one, a
 12-digit number or a private key. Run all three with `python .github/check.py`. On
 a machine with kempt, `kempt lint kempt.toml` and
 `kempt plan -manifest kempt.toml -profile suite` check it fully.
 
-The `skills` check holds every skill under `skills/` to the standard in [SKILLS.md](SKILLS.md): a `Use when…` description, a `SKILL.md` of at most 10,000 bytes, links into both harnesses, a line in the way of working's `## Which skill`, and the superpowers attribution on the six adapted from it.
+The `skills` check holds every skill under `skills/` to the standard in [SKILLS.md](SKILLS.md): a `Use when…` description, a `SKILL.md` of at most 10,000 bytes, one skill piece in `kempt.toml`, a line in the way of working's `## Which skill`, and the superpowers attribution on the six adapted from it.
 
 The process skills are adapted in part from
 [obra/superpowers](https://github.com/obra/superpowers) (MIT); its license is
