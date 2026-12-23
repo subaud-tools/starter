@@ -15,7 +15,7 @@
 # and opens the agent on "Get me started with subaud."
 
 [kempt]
-spec = 3
+spec = 4
 
 # ---------------------------------------------------------------------------
 # core: tmux. The agent is not checked here: setup.sh installs Claude Code
@@ -85,33 +85,23 @@ needs = ["core"]
   only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
-# way-of-working: the shared rules and the process skills, for Claude Code and
-# pi alike. The rules file reaches Claude Code through one import line in
-# ~/.claude/CLAUDE.md (the rest of that file stays yours) and pi as
-# ~/.pi/agent/APPEND_SYSTEM.md (your ~/.pi/agent/AGENTS.md is never touched).
-# Each skill is a skill entry: kempt links its folder into ~/.claude/skills and
-# ~/.pi/agent/skills, backing up a folder already there (kempt 0.131.0).
-# pi-subagent-dispatch is pi's only, so it stays a link.
-# Claude Code also gets the worker, reviewer and looker subagents and the read denies
-# here (the pi package gives pi its own).
+# way-of-working: the shared rules, the process skills and the worker, reviewer
+# and looker subagents, for Claude Code and pi alike. Each is a piece (spec 4,
+# kempt 0.159.0): it is written once here, and kempt places it for every agent
+# that can use it, or only for those its `agents` names. A file or folder of
+# yours already at a piece's path is backed up first.
+#   rules     ~/.claude/rules, and ~/.pi/agent/APPEND_SYSTEM.md for pi (your
+#             CLAUDE.md and AGENTS.md stay yours)
+#   skill     ~/.claude/skills and ~/.pi/agent/skills
+#   subagent  ~/.claude/agents and ~/.pi/agent/agents
+# Claude Code also gets the read denies here (the pi package gives pi its own).
 # ---------------------------------------------------------------------------
 [packages.way-of-working]
-description = "The shared rules and the process skills, for Claude Code and pi"
+description = "The shared rules, the process skills and the subagents, for Claude Code and pi"
 needs = ["core"]
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.rules]]
   from = "way-of-working.md"
-  to = "~/.claude/subaud-way-of-working.md"
-  backup = true
-
-  [[packages.way-of-working.line-in-file]]
-  file = "~/.claude/CLAUDE.md"
-  line = "@~/.claude/subaud-way-of-working.md"
-
-  [[packages.way-of-working.symlink]]
-  from = "way-of-working.md"
-  to = "~/.pi/agent/APPEND_SYSTEM.md"
-  backup = true
 
   [[packages.way-of-working.skill]]
   from = "skills/brainstorming"
@@ -138,10 +128,9 @@ needs = ["core"]
   from = "skills/running-long-jobs"
 
   # pi only: the skill says how a pi session picks a subagent's model.
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.skill]]
   from = "skills/pi-subagent-dispatch"
-  to = "~/.pi/agent/skills/pi-subagent-dispatch"
-  backup = true
+  agents = ["pi"]
 
   [[packages.way-of-working.skill]]
   from = "skills/cleaning-up-branches"
@@ -149,23 +138,16 @@ needs = ["core"]
   [[packages.way-of-working.skill]]
   from = "skills/driving-chrome"
 
-  # The worker, reviewer and looker subagents for Claude Code, from the
-  # files pi links (the pi package). An agent file of yours at any of these
-  # paths is backed up first.
-  [[packages.way-of-working.symlink]]
+  # The subagents. They pin no model, so the dispatch picks one (in pi, the
+  # pi-subagent-dispatch skill says how).
+  [[packages.way-of-working.subagent]]
   from = "agents/worker.md"
-  to = "~/.claude/agents/worker.md"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.subagent]]
   from = "agents/reviewer.md"
-  to = "~/.claude/agents/reviewer.md"
-  backup = true
 
-  [[packages.way-of-working.symlink]]
+  [[packages.way-of-working.subagent]]
   from = "agents/looker.md"
-  to = "~/.claude/agents/looker.md"
-  backup = true
 
   # The list of this package's settings, for kempt's Layers.
   [[packages.way-of-working.symlink]]
@@ -423,11 +405,11 @@ needs = ["core"]
 
 # ---------------------------------------------------------------------------
 # pi: the pi coding agent on the Claude Code login (the claude-bridge
-# provider), with its extensions, the worker, reviewer and looker subagents, and a
-# permission policy that asks before anything off its allow list. On Linux it
-# also installs Claude Code, which that login needs. Not in the suite: setup.sh
-# adopts it when the line names pi (`kempt adopt pi`), and a billet workspace
-# adopts it for every person.
+# provider), with its extensions and a permission policy that asks before
+# anything off its allow list. Its rules, skills and subagents come from
+# way-of-working. On Linux it also installs Claude Code, which that login
+# needs. Not in the suite: setup.sh adopts it when the line names pi
+# (`kempt adopt pi`), and a billet workspace adopts it for every person.
 # ---------------------------------------------------------------------------
 [packages.pi]
 description = "pi coding agent on the claude-bridge provider, with its extensions"
@@ -526,23 +508,6 @@ needs = ["core", "way-of-working"]
   file = "~/.pi/agent/claude-bridge.json"
   merge = { provider = { strictMcpConfig = true, autoMemoryEnabled = false, longContextExtraUsage = false } }
 
-  # The worker, reviewer and looker subagents. They pin no model, so the dispatch
-  # picks one (the pi-subagent-dispatch skill).
-  [[packages.pi.symlink]]
-  from = "agents/worker.md"
-  to = "~/.pi/agent/agents/worker.md"
-  backup = true
-
-  [[packages.pi.symlink]]
-  from = "agents/reviewer.md"
-  to = "~/.pi/agent/agents/reviewer.md"
-  backup = true
-
-  [[packages.pi.symlink]]
-  from = "agents/looker.md"
-  to = "~/.pi/agent/agents/looker.md"
-  backup = true
-
   # fallbackSubagent = "none": a misspelled subagent type fails instead of
   # quietly starting general-purpose. strictAgentFiles: a broken agent file
   # shows at startup.
@@ -565,15 +530,6 @@ needs = ["core", "way-of-working"]
 
   [[packages.pi.verify]]
   command-exists = "pi"
-
-  [[packages.pi.verify]]
-  symlink-target = { link = "~/.pi/agent/agents/worker.md", target = "agents/worker.md" }
-
-  [[packages.pi.verify]]
-  symlink-target = { link = "~/.pi/agent/agents/reviewer.md", target = "agents/reviewer.md" }
-
-  [[packages.pi.verify]]
-  symlink-target = { link = "~/.pi/agent/agents/looker.md", target = "agents/looker.md" }
 
 # ---------------------------------------------------------------------------
 # neovim: Neovim with a LazyVim config, and what LazyVim needs (ripgrep, fd,

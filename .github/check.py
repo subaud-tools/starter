@@ -3,7 +3,9 @@
 manifest: kempt.toml parses, matches kempt's JSON Schema (written by
 `kempt schema`, kept in .github/kempt.schema.json), and the suite profile
 selects every package in the file except the ones a machine adopts on top
-(ADOPTABLE). It also checks that Claude Code is denied every path pi's
+(ADOPTABLE). Each file in agents/ must be one subagent piece in the
+way-of-working package, and way-of-working.md its one rules piece. It also
+checks that Claude Code is denied every path pi's
 permission policy denies: the deny list merged into ~/.claude/settings.json
 must be the pi policy's path denies, translated by claude_denies below, so
 the two cannot drift. kempt itself is not public, so CI checks the manifest's
@@ -16,9 +18,10 @@ repo is public; a hit names the file, line and kind, never the text.
 
 skills: each folder under skills/ meets the standard in SKILLS.md: a SKILL.md
 whose name is the folder and whose description starts with "Use when", at
-most 10,000 bytes, linked by kempt.toml (a skill entry or symlinks) into both
-harnesses (pi only for PI_ONLY), named in way-of-working.md's "## Which skill" section, and, for the
-ADAPTED skills, carrying the superpowers attribution line."""
+most 10,000 bytes, one skill piece in kempt.toml (its `agents` key says who
+gets it, everyone when left out), named in way-of-working.md's "## Which skill"
+section, and, for the ADAPTED skills, carrying the superpowers attribution
+line."""
 
 import fnmatch
 import json
@@ -43,9 +46,6 @@ PRIVATE = [
     ("12-digit number", re.compile(r"\b\d{12}\b")),
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
 ]
-
-# Skills about pi alone, linked into pi and never into Claude Code.
-PI_ONLY = {"pi-subagent-dispatch"}
 
 # Skills adapted from obra/superpowers, which keep its attribution line.
 ADAPTED = {"brainstorming", "writing-plans", "executing-plans", "receiving-code-review",
@@ -136,6 +136,28 @@ def check_pi_selection(manifest, selected):
     return errors
 
 
+def pieces(manifest, kind):
+    """(package, step) for each piece of one kind, in the manifest's order."""
+    return [(name, step) for name, package in manifest.get("packages", {}).items()
+            for step in package.get(kind, [])]
+
+
+def check_way_of_working(manifest):
+    errors = []
+    subagents = [(package, step.get("from")) for package, step in pieces(manifest, "subagent")]
+    files = [f"agents/{p.name}" for p in sorted((root / "agents").glob("*.md"))]
+    for path in files:
+        if [package for package, source in subagents if source == path] != ["way-of-working"]:
+            errors.append(f"{path}: not one subagent piece in kempt.toml's way-of-working package")
+    for package, source in subagents:
+        if source not in files:
+            errors.append(f"kempt.toml: package {package} has subagent {source}, which has no file in agents/")
+    rules = [(package, step.get("from")) for package, step in pieces(manifest, "rules")]
+    if rules != [("way-of-working", "way-of-working.md")]:
+        errors.append("kempt.toml: way-of-working.md is not its one rules piece, in the way-of-working package")
+    return errors
+
+
 def check_manifest():
     import jsonschema
 
@@ -158,6 +180,7 @@ def check_manifest():
         errors.append(f"kempt.toml: ADOPTABLE names {name}, which has no package")
     for name in sorted(selected - packages):
         errors.append(f"kempt.toml: the suite profile names {name}, which has no package")
+    errors += check_way_of_working(manifest)
     errors += check_pi_selection(manifest, selected)
     errors += check_claude_denies(manifest)
     if not errors:
@@ -206,13 +229,8 @@ def frontmatter(text):
 
 def check_skills():
     manifest = tomllib.loads((root / "kempt.toml").read_text())
-    links = {(s.get("from"), s.get("to")) for package in manifest.get("packages", {}).values()
-             for s in package.get("symlink", [])}
-    for package in manifest.get("packages", {}).values():
-        for s in package.get("skill", []):
-            name = s.get("name") or pathlib.PurePosixPath(s["from"]).name
-            links.add((s["from"], f"~/.pi/agent/skills/{name}"))
-            links.add((s["from"], f"~/.claude/skills/{name}"))
+    linked = [(s.get("from"), s.get("name") or pathlib.PurePosixPath(s.get("from", "")).name)
+              for _, s in pieces(manifest, "skill")]
     wow = (root / "way-of-working.md").read_text()
     router = re.search(r"^## Which skill\n(.*?)(?=^## |\Z)", wow, re.S | re.M)
     router = router.group(1) if router else ""
@@ -231,19 +249,13 @@ def check_skills():
             errors.append(f"skills/{name}: description does not start with \"Use when\"")
         if len(data) > SKILL_MAX_BYTES:
             errors.append(f"skills/{name}: SKILL.md is {len(data)} bytes, over {SKILL_MAX_BYTES}")
-        src = f"skills/{name}"
-        if (src, f"~/.pi/agent/skills/{name}") not in links:
-            errors.append(f"skills/{name}: kempt.toml does not link it into ~/.pi/agent/skills/{name}")
-        claude = (src, f"~/.claude/skills/{name}") in links
-        if name in PI_ONLY and claude:
-            errors.append(f"skills/{name}: kempt.toml links it into ~/.claude/skills, but it is pi only")
-        if name not in PI_ONLY and not claude:
-            errors.append(f"skills/{name}: kempt.toml does not link it into ~/.claude/skills/{name}")
+        if linked.count((f"skills/{name}", name)) != 1:
+            errors.append(f"skills/{name}: not one skill piece in kempt.toml, under the folder's name")
         if f"**{name}**" not in router:
             errors.append(f"skills/{name}: way-of-working.md's \"## Which skill\" section does not name it")
         if name in ADAPTED and ATTRIBUTION not in data.decode():
             errors.append(f"skills/{name}: the superpowers attribution line is missing")
-    for name in sorted((PI_ONLY | ADAPTED) - set(skills)):
+    for name in sorted(ADAPTED - set(skills)):
         errors.append(f"check.py names skill {name}, which has no folder under skills/")
     if not errors:
         print(f"skills: ok ({len(skills)} skills)")
