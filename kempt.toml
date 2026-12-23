@@ -15,7 +15,7 @@
 # and opens the agent on "Get me started with subaud."
 
 [kempt]
-spec = 4
+spec = 7
 
 # ---------------------------------------------------------------------------
 # core: tmux. The agent is not checked here: setup.sh installs Claude Code
@@ -86,18 +86,20 @@ needs = ["core"]
 
 # ---------------------------------------------------------------------------
 # way-of-working: the shared rules, the process skills and the worker, reviewer
-# and looker subagents, for Claude Code and pi alike. Each is a piece (spec 4,
-# kempt 0.159.0): it is written once here, and kempt places it for every agent
+# and looker subagents, and what an agent may do, for Claude Code and pi alike.
+# Each is a piece: it is written once here, and kempt places it for every agent
 # that can use it, or only for those its `agents` names. A file or folder of
 # yours already at a piece's path is backed up first.
 #   rules     ~/.claude/rules, and ~/.pi/agent/APPEND_SYSTEM.md for pi (your
 #             CLAUDE.md and AGENTS.md stay yours)
 #   skill     ~/.claude/skills and ~/.pi/agent/skills
 #   subagent  ~/.claude/agents and ~/.pi/agent/agents
-# Claude Code also gets the read denies here (the pi package gives pi its own).
+#   permission
+#             ~/.claude/settings.json, and
+#             ~/.pi/agent/extensions/pi-permission-system/config.json for pi
 # ---------------------------------------------------------------------------
 [packages.way-of-working]
-description = "The shared rules, the process skills and the subagents, for Claude Code and pi"
+description = "The shared rules, the process skills, the subagents and the permissions, for Claude Code and pi"
 needs = ["core"]
 
   [[packages.way-of-working.rules]]
@@ -155,18 +157,260 @@ needs = ["core"]
   to = "~/.config/kempt/settings/claude.json"
   backup = true
 
-  # Claude Code's read denies: the paths pi's permission policy denies (the
-  # pi package), as Claude Code spells them. .github/check.py derives this
-  # list from that policy and fails when the two differ, so change the policy
-  # and this list together. Appended: rules already in your settings.json
-  # stay, and so does every other key. Two differences from pi: the public
-  # halves of SSH keys (~/.ssh/*.pub) are denied with the rest of ~/.ssh,
-  # since a `!` carve-out reaches only rules relative to the current
-  # directory; and .env.* files are denied under the directory Claude Code
-  # runs in rather than everywhere, so that .env.example can stay readable.
-  [[packages.way-of-working.json-merge]]
-  file = "~/.claude/settings.json"
-  merge = { permissions = { deny = [ "Read(//**/*.env)", "Read(*.env.*)", "Read(!*.env.example)", "Read(~/.ssh/**)", "Read(~/.aws/credentials)", "Read(~/.aws/sso/**)", "Read(~/.aws/cli/**)", "Read(~/.npmrc)", "Read(~/.netrc)", "Read(~/.git-credentials)", "Read(~/.config/gh/hosts.yml)", "Read(~/.pi/agent/auth.json)", "Read(~/.pi/agent/mcp-oauth-encrypted/**)", "Read(~/.pi/agent/claude-bridge/accounts/*/.credentials.json)", "Read(~/.claude/.credentials.json)", "Read(~/.codex/auth.json)", "Read(~/.config/subaud/token)", "Read(~/.local/state/*/token)", "Read(~/.local/share/muster/remote-token)", "Read(~/.config/pi-mcp/oauth.key)", "Read(~/.kube/config)", "Read(~/.docker/config.json)", "Read(~/.gnupg/**)", "Read(~/.config/op/**)" ] } }
+  # What an agent may never do, and what it may do without asking (spec 7, kempt
+  # 0.164.0). Each rule is written once and kempt puts it in both agents' files,
+  # ~/.claude/settings.json and pi's permission file. Never beats allow. Rules
+  # you added to either file by hand stay. pi tells the agent the reason; Claude
+  # Code has no place for one. The rules stop accidents and aren't a sandbox.
+
+  # Files no agent may read or change.
+  [[packages.way-of-working.permission]]
+  never = { files = "*.env" }
+  reason = "environment files hold secrets; read the .env.example instead"
+
+  # Names ending in .example hold no secret, so they stay readable. An exception
+  # in Claude Code reaches only the folder it runs in and those inside it, so
+  # there this rule refuses nothing outside them.
+  [[packages.way-of-working.permission]]
+  never = { files = ".env.*", except = ".example" }
+  reason = "environment files hold secrets; read the .env.example instead"
+
+  # Public keys (~/.ssh/*.pub) too: a refused folder has no exceptions.
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.ssh/" }
+  reason = "SSH keys and config are off limits to the agent"
+
+  # Token files. A program such as gh or aws still uses its own token.
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.aws/credentials" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.aws/sso/" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.aws/cli/" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.npmrc" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.netrc" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.git-credentials" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.config/gh/hosts.yml" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.pi/agent/auth.json" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.pi/agent/mcp-oauth-encrypted/" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.pi/agent/claude-bridge/accounts/*/.credentials.json" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.claude/.credentials.json" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.codex/auth.json" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.config/subaud/token" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.local/state/*/token" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.local/share/muster/remote-token" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.config/pi-mcp/oauth.key" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.kube/config" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.docker/config.json" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.gnupg/" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  [[packages.way-of-working.permission]]
+  never = { files = "~/.config/op/" }
+  reason = "credential files are off limits to the agent; run the program that owns the token instead"
+
+  # Commands. A rule covers the command with or without anything after it.
+  [[packages.way-of-working.permission]]
+  never = { command = "git stash" }
+  reason = "git stash hides work; commit or use a worktree"
+
+  # What runs without asking. A rule goes by how a command starts, so whatever
+  # follows is allowed too: give Claude Code only a command with no option that
+  # runs another program.
+  [[packages.way-of-working.permission]]
+  allow = { command = "git add" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git commit" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git ls-tree" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh pr list" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh pr view" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh pr diff" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh pr checks" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh repo view" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh run list" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh run view" }
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "muster" }
+
+  # pi only. Claude Code runs the reads among these (ls, git status) without
+  # asking and checks their options itself, which a rule here would switch off.
+  # It asks before the rest: git pull and git fetch --upload-pack, go build
+  # -toolexec, galley edit --on-revise and tmux capture-pane \; run-shell run
+  # another program, gh -R can merge and delete, and git push --dry-run
+  # --no-dry-run is a real push. It also warns at every start about a rule with
+  # a * in the middle, as in git -C * status.
+  [[packages.way-of-working.permission]]
+  allow = { command = "git pull" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git fetch" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git push --dry-run*" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cd" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "grep" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "ls" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "sleep" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "galley" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "head" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cat" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "tail" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "sed -n" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "sort" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "wc" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "which" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "pwd" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git log" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git status" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git diff" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git show" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "gh -R" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "tmux capture-pane" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git -C * status" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "git rev-parse" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "go build" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { website = "github.com" }
 
   [[packages.way-of-working.verify]]
   symlink-target = { link = "~/.pi/agent/APPEND_SYSTEM.md", target = "way-of-working.md" }
@@ -406,8 +650,8 @@ needs = ["core"]
 # ---------------------------------------------------------------------------
 # pi: the pi coding agent on the Claude Code login (the claude-bridge
 # provider), with its extensions and a permission policy that asks before
-# anything off its allow list. Its rules, skills and subagents come from
-# way-of-working. On Linux it also installs Claude Code, which that login
+# anything no rule allows. Its rules, skills, subagents and permissions come
+# from way-of-working. On Linux it also installs Claude Code, which that login
 # needs. Not in the suite: setup.sh adopts it when the line names pi
 # (`kempt adopt pi`), and a billet workspace adopts it for every person.
 # ---------------------------------------------------------------------------
@@ -465,7 +709,7 @@ needs = ["core", "way-of-working"]
     # The permission system, installed under the upstream name through an npm
     # alias so the upstream package can never also load. Bump the version at
     # the end of the string.
-    "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@42.2.0-subaud-tools.1",
+    "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@44.0.2-subaud-tools.2",
     "npm:@tintinweb/pi-subagents",
     "npm:@bitcraft-apps/pi-web-tools",
     "npm:pi-quiet@0.2.1",
@@ -495,18 +739,22 @@ needs = ["core", "way-of-working"]
   file = "~/.pi/agent/settings.json"
   arrays = "replace"
   remove = [ "compaction.modelOverrides" ]
-  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000 }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.3-subaud-tools.2", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@subaud-tools/pi-hooks@1.0.1", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@42.2.0-subaud-tools.1", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.5", "npm:pi-wakeup@0.5.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-auto-reload@0.2.1" ] }
+  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000 }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.3-subaud-tools.2", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@subaud-tools/pi-hooks@1.0.1", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@44.0.2-subaud-tools.2", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.5", "npm:pi-wakeup@0.5.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-auto-reload@0.2.1" ] }
 
-  # The permission policy: yolo mode off, so a tool call off the allow list
-  # asks first, and the denies (environment files, ~/.ssh, token files, git
-  # stash) hold either way. The token-file denies stop a direct read; they do
-  # not stop a program using its own token. pi may read its own skills (~/.pi/agent/skills) without asking.
-  # No prompt answerer. Rules added by hand on a machine survive:
-  # the merge adds, it doesn't remove.
+  # pi's own settings beside the permissions in way-of-working: its answer for
+  # anything no permission covers (each table's "*"), its own tools and skills,
+  # five version and help checks exactly as written (a permission would allow
+  # npm --version --no-version publish too),
+  # folders outside the project (it may read its own skills, ~/.pi/agent/skills,
+  # without asking), and yolo mode, off, so a call no rule allows asks first. A
+  # never rule holds either way. No prompt answerer. A refusal goes in
+  # way-of-working, for both agents; .github/check.py fails on a deny here.
+  # Settings added by hand on a machine survive: the merge adds, it doesn't
+  # remove.
   [[packages.pi.json-merge]]
   file = "~/.pi/agent/extensions/pi-permission-system/config.json"
   arrays = "replace"
-  merge = { "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json", "permission" = { "*" = "ask", "path" = { "*" = "allow", "*.env" = { "action" = "deny", "reason" = "environment files hold secrets; read the .env.example instead" }, "*.env.*" = { "action" = "deny", "reason" = "environment files hold secrets; read the .env.example instead" }, "*.env.example" = "allow", "~/.ssh/*" = { "action" = "deny", "reason" = "SSH keys and config are off limits to the agent" }, "~/.aws/credentials" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.aws/sso/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.aws/cli/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.npmrc" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.netrc" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.git-credentials" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/gh/hosts.yml" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.pi/agent/auth.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.pi/agent/mcp-oauth-encrypted/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.pi/agent/claude-bridge/accounts/*/.credentials.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.claude/.credentials.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.codex/auth.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/subaud/token" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.local/state/*/token" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.local/share/muster/remote-token" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/pi-mcp/oauth.key" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.ssh/*.pub" = "allow", "~/.kube/config" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.docker/config.json" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.gnupg/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" }, "~/.config/op/*" = { "action" = "deny", "reason" = "credential files are off limits to the agent; run the program that owns the token instead" } }, "read" = "allow", "write" = "allow", "edit" = "allow", "WebSearch" = "allow", "WebFetch" = { "*" = "ask", "https://github.com/*" = "allow" }, "bash" = { "*" = "ask", "git stash" = { "action" = "deny", "reason" = "git stash hides work; commit or use a worktree" }, "git stash *" = { "action" = "deny", "reason" = "git stash hides work; commit or use a worktree" }, "git add *" = "allow", "git commit *" = "allow", "git pull *" = "allow", "git fetch *" = "allow", "git ls-tree *" = "allow", "git push --dry-run*" = "allow", "gh pr list *" = "allow", "gh pr view *" = "allow", "gh pr diff *" = "allow", "gh pr checks *" = "allow", "gh repo view *" = "allow", "gh run list *" = "allow", "gh run view *" = "allow", "cd *" = "allow", "grep *" = "allow", "ls *" = "allow", "sleep *" = "allow", "npx --version" = "allow", "npx --help" = "allow", "npm --version" = "allow", "pip --version" = "allow", "pip3 --version" = "allow", "muster" = "allow", "muster *" = "allow", "galley" = "allow", "galley *" = "allow", "head *" = "allow", "cat *" = "allow", "tail *" = "allow", "sed -n *" = "allow", "sort *" = "allow", "wc *" = "allow", "which *" = "allow", "pwd" = "allow", "git log *" = "allow", "git status" = "allow", "git status *" = "allow", "git diff *" = "allow", "git show *" = "allow", "gh -R *" = "allow", "tmux capture-pane *" = "allow", "git -C * status" = "allow", "git -C * status *" = "allow", "git rev-parse *" = "allow", "go build *" = "allow" }, "mcp" = { "*" = "ask" }, "Agent" = "allow", "get_subagent_result" = "allow", "steer_subagent" = "allow", "grep" = "allow", "find" = "allow", "ls" = "allow", "schedule" = "allow", "request_secret" = "allow", "websearch" = "allow", "webfetch" = { "*" = "ask", "https://github.com/*" = "allow" }, "file_channel_status" = "allow", "skill" = { "*" = "ask", "update-config" = "allow" }, "external_directory" = { "*" = "ask", "~/.nvm/versions/*" = "allow", "~/.pi/agent/skills/*" = "allow", "/tmp/*" = "allow", "/private/var/folders/*" = "allow" }, "muster_channel_status" = "allow", "galley_channel_status" = "allow", "galley_ack" = "allow", "galley_review" = "allow", "cancel_wakeup" = "allow", "schedule_wakeup" = "allow", "artifact" = "allow" }, "yoloMode" = false, "authorizerChain" = [], "promptAnswerers" = [] }
+  merge = { "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json", "permission" = { "*" = "ask", "path" = { "*" = "allow" }, "read" = "allow", "write" = "allow", "edit" = "allow", "WebSearch" = "allow", "WebFetch" = { "*" = "ask" }, "bash" = { "*" = "ask", "npx --version" = "allow", "npx --help" = "allow", "npm --version" = "allow", "pip --version" = "allow", "pip3 --version" = "allow" }, "mcp" = { "*" = "ask" }, "Agent" = "allow", "get_subagent_result" = "allow", "steer_subagent" = "allow", "grep" = "allow", "find" = "allow", "ls" = "allow", "schedule" = "allow", "request_secret" = "allow", "websearch" = "allow", "webfetch" = { "*" = "ask" }, "file_channel_status" = "allow", "skill" = { "*" = "ask", "update-config" = "allow" }, "external_directory" = { "*" = "ask", "~/.nvm/versions/*" = "allow", "~/.pi/agent/skills/*" = "allow", "/tmp/*" = "allow", "/private/var/folders/*" = "allow" }, "muster_channel_status" = "allow", "galley_channel_status" = "allow", "galley_ack" = "allow", "galley_review" = "allow", "cancel_wakeup" = "allow", "schedule_wakeup" = "allow", "artifact" = "allow" }, "yoloMode" = false, "authorizerChain" = [], "promptAnswerers" = [] }
 
   # claude-bridge: the provider uses only the MCP servers pi passes it, keeps
   # Claude Code's auto-memory off, never opts into long-context extra usage,

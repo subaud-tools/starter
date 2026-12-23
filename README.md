@@ -33,7 +33,7 @@ and opens your agent on "Get me started with subaud."
 |---|---|
 | `core` | tmux |
 | `terminal` | Ghostty and FiraCode Nerd Font on macOS: cast opens sessions in Ghostty |
-| `way-of-working` | for Claude Code and pi: the shared rules (`way-of-working.md`), the process skills, and the worker, reviewer and looker subagents; for Claude Code, also the read denies below, added to `~/.claude/settings.json` |
+| `way-of-working` | for Claude Code and pi: the shared rules (`way-of-working.md`), the process skills, the worker, reviewer and looker subagents, and what an agent may not read and may run without asking (below) |
 | `kempt` | kempt itself, so `kempt update` keeps it current |
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
@@ -43,13 +43,14 @@ and opens your agent on "Get me started with subaud."
 
 `kempt update` later pulls this repo and rolls every tool forward.
 
-The rules, skills and subagents are pieces: `kempt.toml` names each one once, and kempt (0.159.0 or later) puts it where each agent reads it.
+The rules, skills, subagents and permissions are pieces: `kempt.toml` names each one once, and kempt (0.164.0 or later) puts it where each agent reads it.
 
 | Piece | Claude Code | pi |
 |---|---|---|
 | Rules | `~/.claude/rules/way-of-working.md` | `~/.pi/agent/APPEND_SYSTEM.md` |
 | Skill | `~/.claude/skills/<name>` | `~/.pi/agent/skills/<name>` |
 | Subagent | `~/.claude/agents/<name>.md` | `~/.pi/agent/agents/<name>.md` |
+| Permission | `~/.claude/settings.json` | `~/.pi/agent/extensions/pi-permission-system/config.json` |
 
 A piece goes to both agents unless its `agents` key names one: `pi-subagent-dispatch`, about choosing a subagent's model in pi, has `agents = ["pi"]`.
 
@@ -62,7 +63,7 @@ agent, or run the command yourself:
 
 | Package | What | Adopt it |
 |---|---|---|
-| `pi` | the pi coding agent on your Claude Code login (the claude-bridge provider), its extensions, and a permission policy that asks before any command off its allow list | `kempt adopt pi`, then apply (below) |
+| `pi` | the pi coding agent on your Claude Code login (the claude-bridge provider), its extensions, and a permission policy that asks before any command no rule allows | `kempt adopt pi`, then apply (below) |
 | `neovim` | Neovim with a LazyVim config, ripgrep, fd and FiraCode Nerd Font; an existing `~/.config/nvim` is backed up first | `kempt adopt neovim && kempt apply -yes` |
 | `casebook` | triage your repos, branches and PRs with your agent; an hourly tidy service removes finished worktrees | `kempt adopt casebook && kempt apply -yes` |
 | `muda` | find and fix delivery waste in your pipelines | `kempt adopt muda && kempt apply -yes` |
@@ -96,34 +97,52 @@ Claude Code's own hooks, the ones in `~/.claude/settings.json` and in its plugin
 
 ## What the agent may not read
 
-The `pi` package's permission policy refuses agent reads of environment files
-(`.env`), `~/.ssh`, and the machine's token files: AWS credentials and sign-in
-caches, `~/.npmrc`, `~/.netrc`, the GitHub CLI's token file, pi's and Claude's
-credential files, the subaud token, each subaud tool's local page token,
-muster's hosted token, the kube and docker configs, GnuPG and 1Password
-folders. The rules hold whether or not you turn
-on yolo mode.
+The `way-of-working` package holds one list of permissions for both agents, and kempt writes each rule in both agents' files. Claude Code and pi may not read or change:
 
-They stop an accident, and a simple instruction planted in something the agent
-reads. They are not a sandbox: a path hidden inside a script or a wildcard is
-not caught, and a program such as `gh`, `aws` or `git push` still uses its own
-token when the agent runs it. Neighbouring files that hold no secret, such as
-`~/.aws/config`, pi's `settings.json` and the public halves of your SSH keys
-(`~/.ssh/*.pub`), stay readable.
+- environment files: names ending in `.env`, and names such as `.env.local`. Names ending in `.example`, such as `.env.example`, stay readable
+- everything in `~/.ssh`, the public halves of your keys included
+- the machine's token files: AWS credentials and sign-in caches, `~/.npmrc`, `~/.netrc`, `~/.git-credentials`, the GitHub CLI's token file, pi's, Claude's and Codex's credential files, the subaud token, each subaud tool's local page token, muster's hosted token, and the kube and docker configs
+- the GnuPG and 1Password folders
 
-Claude Code is denied the same files. The `way-of-working` package adds one `Read` deny rule for each of those paths to `permissions.deny` in `~/.claude/settings.json`. The rules are added to the list: rules you already have there stay, and so do your other settings. A deny rule holds in every permission mode, and an allow rule cannot override it.
+Neither agent may run `git stash`, which hides work.
 
-In Claude Code, a rule stops the Read, Edit and Write tools on a matching path, and a shell command that names the file to a command Claude Code recognizes, such as `cat`, `head`, `tail` or `sed`. For the Grep and Glob tools, Claude Code applies it as a best effort. A rule does not stop a command that reads files without naming them, such as `grep -r` run in the folder that holds the file, or a script that opens the file itself. As with pi, a program such as `gh` or `aws` still uses its own token.
+These rules hold whether or not you turn on yolo mode, and no allow rule beats them. Rules you added by hand to either file stay, but kempt orders pi's file so that never beats ask and ask beats allow: an allow you wrote inside a refused folder, or beside a wider ask, no longer wins. Neighbouring files that hold no secret, such as `~/.aws/config` and pi's `settings.json`, stay readable.
 
-Three things differ from pi. Claude Code denies all of `~/.ssh`, the public halves of your keys included, because its rules cannot make an exception inside a denied folder under your home directory. Files named `.env.local`, `.env.production` and the like are denied in the folder Claude Code runs in and the folders under it, not everywhere on the machine, so that `.env.example` can stay readable; files whose names end in `.env` are denied everywhere. And Claude Code gives the agent no reason with a refusal, where pi's policy tells it what to do instead.
+Two things differ between the agents:
+
+- Claude Code refuses names such as `.env.local` only in the folder it runs in and the folders inside it, because its exceptions, here `.example`, reach no further. pi refuses them everywhere. Both refuse names ending in `.env` everywhere.
+- pi tells the agent why it was refused and what to do instead. Claude Code has no place for a reason.
+
+The rules stop an accident, and a simple instruction planted in something the agent reads. They are not a sandbox. These aren't always caught: a command that reads files without naming them, such as `grep -r` run in the folder that holds the file; one the agent doesn't check for file names, such as `git diff --no-index` in Claude Code; and a script that opens the file itself. A program such as `gh`, `aws` or `git push` still uses its own token when the agent runs it.
+
+### What runs without asking
+
+A rule goes by how a command starts, so whatever follows is allowed too, options included. Claude Code therefore gets only commands with no known option that runs another program:
+
+- `git add`, `git commit` and `git ls-tree`
+- `gh pr list`, `view`, `diff` and `checks`, `gh repo view`, `gh run list` and `gh run view`
+- `muster`
+
+Both agents also fetch pages from github.com. Claude Code goes on running plain reads such as `ls`, `cat` and `git status` without asking, as it does by itself.
+
+pi runs those without asking, and these too:
+
+- `git pull`, `fetch`, `status`, `log`, `diff`, `show`, `rev-parse`, `push --dry-run` and `-C <folder> status`
+- `cd`, `ls`, `pwd`, `which`, `cat`, `head`, `tail`, `grep`, `sed -n`, `sort`, `wc` and `sleep`
+- `go build`, `tmux capture-pane`, `galley` and `gh -R <repo>`
+- `npm --version`, `npx --version`, `npx --help`, `pip --version` and `pip3 --version`, exactly as written
+
+Some of these can do more than they look: `gh -R` can merge and delete, and `git push --dry-run --no-dry-run` pushes. A plain `git push` asks in pi unless yolo mode is on.
+
+If you installed pi yourself, without the `pi` package, these rules are added to its permission file too. Limit a rule to one agent in Layers, on kempt's page.
 
 ## Checks
 
 CI checks that `kempt.toml` parses, matches kempt's schema
 (`.github/kempt.schema.json`, from `kempt schema`), and that the `suite`
 profile selects every package but the ones to adopt, that each subagent and the
-rules are one piece in `way-of-working`, and that the deny list
-for Claude Code is pi's policy, path for path. It also fails when a
+rules are one piece in `way-of-working`, and that pi's own policy denies
+nothing, since a refusal is written once, for both agents. It also fails when a
 tracked file holds a home path, an email address other than a noreply one, a
 12-digit number or a private key. Run all three with `python .github/check.py`. On
 a machine with kempt, `kempt lint kempt.toml` and

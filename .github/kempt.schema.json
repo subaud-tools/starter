@@ -11,8 +11,8 @@
       "properties": {
         "spec": {
           "type": "integer",
-          "enum": [1, 2, 3, 4],
-          "description": "Manifest schema version. 2 adds release setup: download setup = true and managed-file steps. 3 adds a package's tools. 4 adds subagents, rules, hooks, who gets a piece (agents, workspaces) and [limits]."
+          "enum": [1, 2, 3, 4, 5, 6, 7],
+          "description": "Manifest schema version. 2 adds release setup: download setup = true and managed-file steps. 3 adds a package's tools. 4 adds subagents, rules, hooks, who gets a piece (agents, workspaces) and [limits]. 5 adds the key an MCP server needs (key, header). 6 adds plugins, and a skill or subagent from an address. 7 adds permissions."
         },
         "layer": {
           "type": "string",
@@ -71,12 +71,24 @@
           "rules": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } },
           "mcp-server": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } },
           "channel": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit", "properties": { "agents": { "contains": { "const": "pi" } } } } },
-          "hook": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } }
+          "hook": { "type": "object", "additionalProperties": { "$ref": "#/$defs/limit" } },
+          "plugin": { "type": "object", "description": "Spec 6.", "additionalProperties": { "$ref": "#/$defs/limit" } },
+          "permission": { "type": "object", "description": "Spec 7.", "additionalProperties": { "$ref": "#/$defs/limit" } }
         }
       }
     }
   },
   "$defs": {
+    "address": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Spec 6: the Git repo it comes from, such as github.com/owner/name."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{40}$",
+      "description": "Spec 6: the exact version, as a full commit."
+    },
     "agents": {
       "type": "array",
       "description": "Spec 4: the agents that get this piece. Left out: every agent that can use it.",
@@ -203,6 +215,14 @@
         "hook": {
           "type": "array",
           "items": { "$ref": "#/$defs/hookStep" }
+        },
+        "plugin": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pluginStep" }
+        },
+        "permission": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/permissionStep" }
         }
       }
     },
@@ -291,6 +311,14 @@
         "hook": {
           "type": "array",
           "items": { "$ref": "#/$defs/hookStep" }
+        },
+        "plugin": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/pluginStep" }
+        },
+        "permission": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/permissionStep" }
         }
       }
     },
@@ -452,6 +480,20 @@
         "args": { "type": "array", "items": { "type": "string" } },
         "env": { "type": "object", "additionalProperties": { "type": "string" } },
         "url": { "type": "string" },
+        "key": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Spec 5: the key the server needs, by the name creel keeps it under, and why. Never the key itself.",
+          "required": ["name", "why"],
+          "properties": {
+            "name": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$" },
+            "why": { "type": "string", "minLength": 1 }
+          }
+        },
+        "header": {
+          "type": "string",
+          "description": "Spec 5: for a url server with a key, the header that sends it, with {<the key's name>} where it goes: Authorization: Bearer {TRACKER_TOKEN}."
+        },
         "agents": { "$ref": "#/$defs/agents" },
         "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
         "only": { "$ref": "#/$defs/only" }
@@ -460,11 +502,14 @@
     "skillStep": {
       "type": "object",
       "additionalProperties": false,
-      "description": "One skill folder, from relative to the layer; name defaults to from's base name.",
+      "description": "One skill folder, from relative to the layer, or to the repo at address (spec 6); name defaults to from's base name.",
       "required": ["from"],
+      "dependentRequired": { "address": ["version"], "version": ["address"] },
       "properties": {
         "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
         "from": { "type": "string" },
+        "address": { "$ref": "#/$defs/address" },
+        "version": { "$ref": "#/$defs/commit" },
         "agents": { "$ref": "#/$defs/agents" },
         "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
         "only": { "$ref": "#/$defs/only" }
@@ -473,11 +518,14 @@
     "subagentStep": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Spec 4: one agent file, from relative to the layer; name defaults to the file's name without .md.",
+      "description": "Spec 4: one agent file, from relative to the layer, or to the repo at address (spec 6); name defaults to the file's name without .md.",
       "required": ["from"],
+      "dependentRequired": { "address": ["version"], "version": ["address"] },
       "properties": {
         "name": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
         "from": { "type": "string" },
+        "address": { "$ref": "#/$defs/address" },
+        "version": { "$ref": "#/$defs/commit" },
         "agents": { "$ref": "#/$defs/agents" },
         "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
         "only": { "$ref": "#/$defs/only" }
@@ -505,6 +553,65 @@
         "on": { "type": "string", "minLength": 1 },
         "for": { "type": "string" },
         "command": { "type": "string", "minLength": 1 },
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
+        "only": { "$ref": "#/$defs/only" }
+      }
+    },
+    "pluginStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Spec 6: one plugin someone else made, kept whole: name is the one in its plugin.json, from its folder in the repo (left out: the repo itself).",
+      "required": ["address", "name", "version"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "from": { "type": "string" },
+        "repo": { "type": "string", "description": "The repo it is in, when a marketplace at address keeps it in another one." },
+        "version": { "$ref": "#/$defs/commit" },
+        "agents": { "$ref": "#/$defs/agents" },
+        "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
+        "only": { "$ref": "#/$defs/only" }
+      }
+    },
+    "about": {
+      "type": "object",
+      "description": "What a permission is about: exactly one of files, command, website and server.",
+      "oneOf": [
+        { "required": ["files"] },
+        { "required": ["command"] },
+        { "required": ["website"] },
+        { "required": ["server"] }
+      ],
+      "properties": {
+        "files": { "type": "string", "pattern": "^(~/.*|/.*|[^/]+)$", "description": "Reading and changing files: a path starting with ~/ or /, with everything under it, or a file name in any folder, such as *.pem." },
+        "command": { "type": "string", "pattern": "^[^;|\\r\\n]+$", "not": { "pattern": "&&" }, "description": "A command, with or without anything after it; * stands for a part that varies." },
+        "website": { "type": "string", "pattern": "^[^/*]+$", "description": "Fetching pages from this address, such as github.com." },
+        "server": { "type": "string", "minLength": 1, "description": "Every tool of this MCP server." }
+      }
+    },
+    "permissionStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Spec 7: one permission: exactly one of never, ask and allow. Never beats ask, and ask beats allow.",
+      "oneOf": [
+        { "required": ["never"] },
+        { "required": ["ask"] },
+        { "required": ["allow"] }
+      ],
+      "dependentRequired": { "reason": ["never"] },
+      "properties": {
+        "never": {
+          "$ref": "#/$defs/about",
+          "unevaluatedProperties": false,
+          "dependentRequired": { "except": ["files"] },
+          "properties": {
+            "except": { "type": "string", "pattern": "^[^/]+$", "description": "On a file name: the ending of the names this rule leaves out, such as .example." }
+          }
+        },
+        "ask": { "$ref": "#/$defs/about", "unevaluatedProperties": false },
+        "allow": { "$ref": "#/$defs/about", "unevaluatedProperties": false },
+        "reason": { "type": "string", "description": "What the agent is told when it is refused. Claude Code has no place for it." },
         "agents": { "$ref": "#/$defs/agents" },
         "workspaces": { "$ref": "#/$defs/pieceWorkspaces" },
         "only": { "$ref": "#/$defs/only" }
