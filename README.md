@@ -88,12 +88,6 @@ pi --version
 
 The account page's line does the same with ` pi` on its end.
 
-## Hooks in pi
-
-A hook is a command your agent runs at a set moment, such as a script that checks each shell command before it runs. The `pi` package installs [`@cheetahbyte/pi-hooks`](https://www.npmjs.com/package/@cheetahbyte/pi-hooks), which runs command hooks written for Claude Code when a session starts or ends, when you send a prompt, before and after a tool runs (or when it fails), when the agent finishes, and before and after a conversation is compacted. It reads them from `~/.pi/agent/hooks.json` and, once you have trusted a project, from that project's `.pi/hooks.json`. The starter has no hooks of its own.
-
-Claude Code's own hooks, the ones in `~/.claude/settings.json` and in its plugins, don't run inside pi: the package sets `disableAllHooks` in `~/.pi/agent/claude-bridge.json`, so that no hook runs twice. To run a hook in pi too, write it as a hook piece in your own kempt layer, or add it to `~/.pi/agent/hooks.json`.
-
 ## What the agent may not read
 
 The `pi` package's permission policy refuses agent reads of environment files
