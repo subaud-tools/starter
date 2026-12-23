@@ -282,8 +282,12 @@ needs = ["core"]
   [[packages.way-of-working.permission]]
   allow = { command = "git ls-tree" }
 
+  # pi only: a rule goes by how a command starts, so this also lets through
+  # git push --dry-run --no-dry-run, a real push, which Claude Code should ask
+  # about.
   [[packages.way-of-working.permission]]
   allow = { command = "git push --dry-run*" }
+  agents = ["pi"]
 
   [[packages.way-of-working.permission]]
   allow = { command = "gh pr list" }

@@ -119,12 +119,12 @@ The rules stop an accident, and a simple instruction planted in something the ag
 
 Both agents run these without asking, with or without anything after them, and fetch pages from github.com:
 
-- `git add`, `commit`, `pull`, `fetch`, `status`, `log`, `diff`, `show`, `ls-tree`, `rev-parse` and `push --dry-run`
+- `git add`, `commit`, `pull`, `fetch`, `status`, `log`, `diff`, `show`, `ls-tree` and `rev-parse`
 - `gh pr list`, `view`, `diff` and `checks`, `gh repo view`, `gh run list` and `gh run view`
 - `cd`, `ls`, `pwd`, `which`, `cat`, `head`, `tail`, `grep`, `sed -n`, `sort`, `wc` and `sleep`
 - `go build`, `tmux capture-pane`, `muster`, `galley`, `npx --version`, `npx --help`, `npm --version`, `pip --version` and `pip3 --version`
 
-pi alone also runs `git -C <folder> status` and `gh -R <repo>` without asking. Claude Code warns at every start about a rule like the first, and the second would let it merge and delete. A plain `git push` still asks in both, unless yolo mode is on. A rule goes by how a command starts and doesn't notice a later option that undoes it: `git push --dry-run --no-dry-run` pushes without asking.
+pi alone also runs `git -C <folder> status`, `gh -R <repo>` and `git push --dry-run` without asking. Claude Code warns at every start about a rule like the first, and the second would let it merge and delete. A rule goes by how a command starts and doesn't notice a later option that undoes it, so the third also lets a real push through in pi. In Claude Code every push asks, and in pi a plain `git push` does, unless yolo mode is on.
 
 ## Checks
 
