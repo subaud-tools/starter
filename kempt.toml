@@ -409,6 +409,37 @@ needs = ["core"]
   allow = { command = "go build" }
   agents = ["pi"]
 
+  # cast, by command: the getting-started walk, what the skills run, and plain
+  # reads. Never a bare "cast": cast new starts agents, and cast model types into
+  # a session. creel stays out too: creel exec runs any command with a key.
+  [[packages.way-of-working.permission]]
+  allow = { command = "cast guide" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cast list" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cast current" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cast help" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cast version" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cast terminal" }
+  agents = ["pi"]
+
+  [[packages.way-of-working.permission]]
+  allow = { command = "cast window" }
+  agents = ["pi"]
+
   [[packages.way-of-working.permission]]
   allow = { website = "github.com" }
 
@@ -751,10 +782,19 @@ needs = ["core", "way-of-working"]
   # way-of-working, for both agents; .github/check.py fails on a deny here.
   # Settings added by hand on a machine survive: the merge adds, it doesn't
   # remove.
+  #
+  # So our own setup asks nothing: the skills this file and the tools place, by
+  # name, since pi has no rule for a skill's folder (muster's own release
+  # brings its rules); the folders those skills and the rules really
+  # live in, to read only; the walk's scratch folder; the diazo and galley tools
+  # the walk calls, not the ones that approve or start an agent; and the tmux
+  # session's name, exactly as written, since a tmux format can run a command.
+  # shellTools has wake_when_done's command judged as a bash command is. The mcp
+  # tool still asks. .github/pi-permissions checks all of it.
   [[packages.pi.json-merge]]
   file = "~/.pi/agent/extensions/pi-permission-system/config.json"
   arrays = "replace"
-  merge = { "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json", "permission" = { "*" = "ask", "path" = { "*" = "allow" }, "read" = "allow", "write" = "allow", "edit" = "allow", "WebSearch" = "allow", "WebFetch" = { "*" = "ask" }, "bash" = { "*" = "ask", "npx --version" = "allow", "npx --help" = "allow", "npm --version" = "allow", "pip --version" = "allow", "pip3 --version" = "allow" }, "mcp" = { "*" = "ask" }, "Agent" = "allow", "get_subagent_result" = "allow", "steer_subagent" = "allow", "grep" = "allow", "find" = "allow", "ls" = "allow", "schedule" = "allow", "request_secret" = "allow", "websearch" = "allow", "webfetch" = { "*" = "ask" }, "file_channel_status" = "allow", "skill" = { "*" = "ask", "update-config" = "allow" }, "external_directory" = { "*" = "ask", "~/.nvm/versions/*" = "allow", "~/.pi/agent/skills/*" = "allow", "/tmp/*" = "allow", "/private/var/folders/*" = "allow" }, "muster_channel_status" = "allow", "galley_channel_status" = "allow", "galley_ack" = "allow", "galley_review" = "allow", "cancel_wakeup" = "allow", "schedule_wakeup" = "allow", "artifact" = "allow" }, "yoloMode" = false, "authorizerChain" = [], "promptAnswerers" = [] }
+  merge = { "$schema" = "https://raw.githubusercontent.com/gotgenes/pi-packages/main/packages/pi-permission-system/schemas/permissions.schema.json", "permission" = { "*" = "ask", "path" = { "*" = "allow" }, "read" = "allow", "write" = "allow", "edit" = "allow", "WebSearch" = "allow", "WebFetch" = { "*" = "ask" }, "bash" = { "*" = "ask", "npx --version" = "allow", "npx --help" = "allow", "npm --version" = "allow", "pip --version" = "allow", "pip3 --version" = "allow", "tmux display-message -p '#S'" = "allow" }, "mcp" = { "*" = "ask" }, "Agent" = "allow", "get_subagent_result" = "allow", "steer_subagent" = "allow", "grep" = "allow", "find" = "allow", "ls" = "allow", "schedule" = "allow", "request_secret" = "allow", "websearch" = "allow", "webfetch" = { "*" = "ask" }, "file_channel_status" = "allow", "skill" = { "*" = "ask", "update-config" = "allow", "brainstorming" = "allow", "writing-plans" = "allow", "executing-plans" = "allow", "test-driven-development" = "allow", "systematic-debugging" = "allow", "receiving-code-review" = "allow", "remembering" = "allow", "running-long-jobs" = "allow", "pi-subagent-dispatch" = "allow", "cleaning-up-branches" = "allow", "driving-chrome" = "allow", "getting-started-with-subaud" = "allow", "using-the-tools" = "allow", "laying-out-a-page" = "allow", "reviewing-a-document" = "allow", "diazo" = "allow", "mapping-a-repo" = "allow", "keeping-the-map-true" = "allow", "writing-a-diazo-package" = "allow", "kempt" = "allow", "billet" = "allow", "casebook" = "allow", "sift" = "allow", "imprint" = "allow", "cull" = "allow", "muda" = "allow", "muda-design" = "allow", "muda-diagnose" = "allow", "muda-fix" = "allow", "muda-measure" = "allow", "muda-verify" = "allow" }, "external_directory" = { "*" = "ask", "~/.nvm/versions/*" = "allow", "~/.pi/agent/skills/*" = "allow", "/tmp/*" = "allow", "/private/var/folders/*" = "allow", "~/.local/state/cast/getting-started/*" = "allow" }, "external_directory_read" = { "~/.config/kempt/repo/skills/*" = "allow", "~/.config/kempt/repo/way-of-working.md" = "allow", "~/.local/share/kempt/added/base/plugin/*/skills/*" = "allow", "~/.pi/agent/APPEND_SYSTEM.md" = "allow" }, "muster_channel_status" = "allow", "galley_channel_status" = "allow", "galley_ack" = "allow", "galley_review" = "allow", "galley_open" = "allow", "galley_reply" = "allow", "diazo_open" = "allow", "diazo_status" = "allow", "diazo_update" = "allow", "diazo_reply" = "allow", "diazo_print_spec" = "allow", "diazo_print_plan" = "allow", "cancel_wakeup" = "allow", "schedule_wakeup" = "allow", "artifact" = "allow" }, "shellTools" = { "wake_when_done" = { "commandArgument" = "command" } }, "yoloMode" = false, "authorizerChain" = [], "promptAnswerers" = [] }
 
   # claude-bridge: the provider uses only the MCP servers pi passes it, keeps
   # Claude Code's auto-memory off, never opts into long-context extra usage,

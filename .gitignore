@@ -3,3 +3,6 @@ docs/plans/
 docs/superpowers/
 __pycache__/
 *.pyc
+node_modules/
+.github/pi-permissions/policy.json
+.github/pi-permissions/home-*/
