@@ -1,33 +1,24 @@
 # subaud starter
 
-A minimal [kempt](https://kempt.subaud.tools) config that sets up a machine for the
-[subaud](https://subaud.tools) suite: tmux and Ghostty, the subaud 1.0
-tools (muster, galley, kempt, tackle, diazo, billet) with the skills,
-Claude Code plugin and pi channel each release ships, and the way of working:
-shared rules and process skills for your agent. No shell config and no
-personal settings; every file it links over yours is backed up first.
+The starter is the [kempt](https://kempt.subaud.tools) config that sets a device up for the [subaud](https://subaud.tools) suite: tmux and Ghostty, the subaud tools (kempt, muster, galley, diazo, billet, and tackle's cast, scratch and creel) with the plugin each release ships, and the way of working: shared rules and process skills for your agent. It has no personal settings, and every file it links over yours is backed up first.
 
 ## Use it
 
-You need a subaud.tools account with the suite. Your
-[account page](https://subaud.tools/account/) gives you one line to paste in a
-terminal on the machine:
+You need a subaud.tools account with the suite. On your [account page](https://subaud.tools/account/), choose **Connect and set up**, pick Claude Code or pi, and paste the line it gives you in a terminal on this device. The line works once, within 15 minutes; if it runs out, the page gives you a fresh one. Don't paste it into a chat.
 
-```sh
-curl -fsSL https://subaud.tools/setup.sh | sh -s -- <key>
-```
+[setup.sh](https://subaud.tools/setup.sh) connects this device to your account and installs what is missing: Homebrew and Google Chrome on macOS, tmux, and Claude Code, which pi runs on too. If you aren't signed in to Claude, your browser opens for you to sign in. Then it sets kempt up:
 
-[setup.sh](https://subaud.tools/setup.sh) signs the machine in, installs
-Homebrew on macOS and tmux, installs Claude Code when no agent (Claude Code or
-pi) is present, then runs
+- With no kempt here yet, it runs `kempt init` with this repo's `suite` profile.
+- If kempt already follows the starter, it updates your setup.
+- If kempt follows a repo of your own, it adds the starter underneath, so yours is kept where both set up the same thing.
 
-```sh
-kempt init -yes -profile suite https://github.com/subaud-tools/starter.git
-```
+Setup also adds `~/.local/bin` to the `PATH` in your shell profile, and cast adds a line to `~/.zshrc` for its shell command.
 
-and opens your agent on "Get me started with subaud."
+Last, it opens your agent in cast on "Get me started with subaud." On macOS the session opens in Chrome, with kempt's page behind it. On Linux setup prints the commands that open them.
 
 ## What it installs
+
+Version 1.0 supports seven tools: kempt, cast, creel, diazo, galley, muster and billet. scratch comes with cast and creel. The [packages to adopt](#packages-to-adopt) are extras.
 
 | Package | What |
 |---|---|
@@ -38,10 +29,12 @@ and opens your agent on "Get me started with subaud."
 | `muster` | messages between agent sessions on this machine |
 | `galley` | review a document with your agent on a page |
 | `tackle` | cast, scratch and creel |
-| `diazo` | plan a change with your agent on a shared page, with its four kinds of work (feature, investigation, system, verify) |
+| `diazo` | plan a change with your agent on a shared page, with its five kinds of work (feature, investigation, system, verify, research) |
 | `billet` | your project workspaces in your own AWS account |
 
-`kempt update` later pulls this repo and rolls every tool forward.
+`kempt outdated` lists what is behind. `kempt update` pulls this repo and brings each tool to its newest release, showing what will change first. It holds back a new major version and names it; `kempt upgrade <name>` takes it. A tool you pinned stays at its version.
+
+To stop using kempt on a device, open the ⋯ in **Layers** on kempt's page and choose **Stop managing this device…**. Your files, tools and settings stay, and kempt changes nothing until you press **Manage this device again**.
 
 The rules, skills, subagents and permissions are pieces: `kempt.toml` names each one once, and kempt (0.164.0 or later) puts it where each agent reads it.
 
