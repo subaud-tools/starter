@@ -18,7 +18,7 @@ Last, it opens your agent in cast on "Get me started with subaud." On macOS the 
 
 ## What it installs
 
-Version 1.0 supports seven tools: kempt, cast, creel, diazo, galley, muster and billet. scratch comes with cast and creel. The [packages to adopt](#packages-to-adopt) are extras.
+The supported tools are kempt, cast, creel, diazo, galley, muster and billet. scratch, which comes with cast and creel, is an extra. The [packages to adopt](#packages-to-adopt) are extras too.
 
 | Package | What |
 |---|---|
