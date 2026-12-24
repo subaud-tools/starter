@@ -631,6 +631,12 @@ needs = ["core"]
   tool = "research"
   setup = true
 
+  [[packages.diazo.download]]
+  site = "diazo.subaud.tools"
+  product = "design"
+  tool = "design"
+  setup = true
+
   [[packages.diazo.verify]]
   command-exists = "diazo"
 
