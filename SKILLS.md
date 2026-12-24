@@ -14,6 +14,7 @@ The `skills` check, for each folder under `skills/`:
 - `SKILL.md` exists, its `name` equals the folder, and its `description` starts with `Use when`.
 - `SKILL.md` is at most 10,000 bytes.
 - `kempt.toml` has the folder as one skill piece, under the folder's name. Who gets it is the piece's `agents` key, or both harnesses when it has none.
+- pi's permission policy, in the `pi` package of `kempt.toml`, allows the skill by name, so pi reads it without asking.
 - way-of-working.md's `## Which skill` section names the skill in bold.
 - The six in check.py's `ADAPTED` carry the attribution line.
 

@@ -18,7 +18,8 @@ repo is public; a hit names the file, line and kind, never the text.
 skills: each folder under skills/ meets the standard in SKILLS.md: a SKILL.md
 whose name is the folder and whose description starts with "Use when", at
 most 10,000 bytes, one skill piece in kempt.toml (its `agents` key says who
-gets it, everyone when left out), named in way-of-working.md's "## Which skill"
+gets it, everyone when left out), allowed by name in pi's permission policy so
+pi reads it without asking, named in way-of-working.md's "## Which skill"
 section, and, for the ADAPTED skills, carrying the superpowers attribution
 line."""
 
@@ -193,6 +194,8 @@ def check_skills():
     wow = (root / "way-of-working.md").read_text()
     router = re.search(r"^## Which skill\n(.*?)(?=^## |\Z)", wow, re.S | re.M)
     router = router.group(1) if router else ""
+    allowed = {name for _, step in pieces(manifest, "json-merge") if step.get("file") == PI_POLICY
+               for name, says in step["merge"].get("permission", {}).get("skill", {}).items() if says == "allow"}
     errors = []
     skills = sorted(p.name for p in (root / "skills").iterdir() if p.is_dir())
     for name in skills:
@@ -210,6 +213,8 @@ def check_skills():
             errors.append(f"skills/{name}: SKILL.md is {len(data)} bytes, over {SKILL_MAX_BYTES}")
         if linked.count((f"skills/{name}", name)) != 1:
             errors.append(f"skills/{name}: not one skill piece in kempt.toml, under the folder's name")
+        if name not in allowed:
+            errors.append(f"skills/{name}: pi's permission policy in kempt.toml does not allow it, so pi asks to read it")
         if f"**{name}**" not in router:
             errors.append(f"skills/{name}: way-of-working.md's \"## Which skill\" section does not name it")
         if name in ADAPTED and ATTRIBUTION not in data.decode():

@@ -122,7 +122,10 @@ pi runs those without asking, and these too:
 - `git pull`, `fetch`, `status`, `log`, `diff`, `show`, `rev-parse`, `push --dry-run` and `-C <folder> status`
 - `cd`, `ls`, `pwd`, `which`, `cat`, `head`, `tail`, `grep`, `sed -n`, `sort`, `wc` and `sleep`
 - `go build`, `tmux capture-pane`, `galley` and `gh -R <repo>`
-- `npm --version`, `npx --version`, `npx --help`, `pip --version` and `pip3 --version`, exactly as written
+- `cast guide`, `list`, `current`, `help`, `version`, `terminal` and `window`. The rest of cast asks: `cast new` starts an agent
+- `npm --version`, `npx --version`, `npx --help`, `pip --version` and `pip3 --version`, and `tmux display-message -p '#S'`, exactly as written
+
+pi also reads the skills and rules this setup places, writes in the getting-started walk's scratch folder, and calls the diazo and galley tools the walk uses, without asking. `wake_when_done` is judged by the command it runs. `creel exec` always asks, since it runs any command with your key.
 
 Some of these can do more than they look: `gh -R` can merge and delete, and `git push --dry-run --no-dry-run` pushes. A plain `git push` asks in pi unless yolo mode is on.
 
@@ -140,7 +143,11 @@ tracked file holds a home path, an email address other than a noreply one, a
 a device with kempt, `kempt lint kempt.toml` and
 `kempt plan -manifest kempt.toml -profile suite` check it fully.
 
-The `skills` check holds every skill under `skills/` to the standard in [SKILLS.md](SKILLS.md): a `Use when…` description, a `SKILL.md` of at most 10,000 bytes, one skill piece in `kempt.toml`, a line in the way of working's `## Which skill`, and the superpowers attribution on the six adapted from it.
+CI also has pi's own permission system decide the calls in
+`.github/pi-permissions/cases.json`: what must run without asking, what must
+ask and what must be refused. Add a call there when you change a permission.
+
+The `skills` check holds every skill under `skills/` to the standard in [SKILLS.md](SKILLS.md): a `Use when…` description, a `SKILL.md` of at most 10,000 bytes, one skill piece in `kempt.toml`, its name allowed in pi's permission policy, a line in the way of working's `## Which skill`, and the superpowers attribution on the six adapted from it.
 
 The process skills are adapted in part from
 [obra/superpowers](https://github.com/obra/superpowers) (MIT); its license is
