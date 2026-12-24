@@ -8,7 +8,45 @@
       "line": "the model a new Claude Code session starts with",
       "file": "~/.claude/settings.json",
       "path": "model",
-      "kind": "text",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "",
+          "label": "the default"
+        },
+        {
+          "value": "opus",
+          "label": "Opus"
+        },
+        {
+          "value": "fable",
+          "label": "Fable"
+        },
+        {
+          "value": "sonnet",
+          "label": "Sonnet"
+        },
+        {
+          "value": "haiku",
+          "label": "Haiku"
+        },
+        {
+          "value": "best",
+          "label": "Best (same as Opus)"
+        },
+        {
+          "value": "opus[1m]",
+          "label": "Opus, 1M context"
+        },
+        {
+          "value": "sonnet[1m]",
+          "label": "Sonnet, 1M context"
+        },
+        {
+          "value": "opusplan",
+          "label": "Opus in plan mode, then Sonnet"
+        }
+      ],
       "default": ""
     },
     {
