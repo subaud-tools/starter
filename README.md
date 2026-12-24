@@ -26,7 +26,7 @@ The supported tools are kempt, cast, creel, diazo, galley, muster and billet. sc
 | `terminal` | Ghostty and FiraCode Nerd Font on macOS: cast opens sessions in Ghostty |
 | `way-of-working` | for Claude Code and pi: the shared rules (`way-of-working.md`), the process skills, the worker, reviewer and looker subagents, and what an agent may not read and may run without asking (below) |
 | `kempt` | kempt itself, so `kempt update` keeps it current |
-| `muster` | messages between agent sessions on this machine |
+| `muster` | messages between agent sessions on this device |
 | `galley` | review a document with your agent on a page |
 | `tackle` | cast, scratch and creel |
 | `diazo` | plan a change with your agent on a shared page, with its five kinds of work (feature, investigation, system, verify, research) |
@@ -51,8 +51,7 @@ A piece goes to both agents unless its `agents` key names one: `pi-subagent-disp
 
 ## Packages to adopt
 
-These packages are not in `suite`; a machine adopts them on top of it. Ask your
-agent, or run the command yourself:
+These packages are not in `suite`; you add them on top of it. Ask your agent, or run the command yourself:
 
 | Package | What | Adopt it |
 |---|---|---|
@@ -94,7 +93,7 @@ The `way-of-working` package holds one list of permissions for both agents, and 
 
 - environment files: names ending in `.env`, and names such as `.env.local`. Names ending in `.example`, such as `.env.example`, stay readable
 - everything in `~/.ssh`, the public halves of your keys included
-- the machine's token files: AWS credentials and sign-in caches, `~/.npmrc`, `~/.netrc`, `~/.git-credentials`, the GitHub CLI's token file, pi's, Claude's and Codex's credential files, the subaud token, each subaud tool's local page token, muster's hosted token, and the kube and docker configs
+- the device's token files: AWS credentials and sign-in caches, `~/.npmrc`, `~/.netrc`, `~/.git-credentials`, the GitHub CLI's token file, pi's, Claude's and Codex's credential files, the subaud token, each subaud tool's local page token, muster's hosted token, and the kube and docker configs
 - the GnuPG and 1Password folders
 
 Neither agent may run `git stash`, which hides work.
@@ -138,7 +137,7 @@ rules are one piece in `way-of-working`, and that pi's own policy denies
 nothing, since a refusal is written once, for both agents. It also fails when a
 tracked file holds a home path, an email address other than a noreply one, a
 12-digit number or a private key. Run all three with `python .github/check.py`. On
-a machine with kempt, `kempt lint kempt.toml` and
+a device with kempt, `kempt lint kempt.toml` and
 `kempt plan -manifest kempt.toml -profile suite` check it fully.
 
 The `skills` check holds every skill under `skills/` to the standard in [SKILLS.md](SKILLS.md): a `Use when…` description, a `SKILL.md` of at most 10,000 bytes, one skill piece in `kempt.toml`, a line in the way of working's `## Which skill`, and the superpowers attribution on the six adapted from it.
