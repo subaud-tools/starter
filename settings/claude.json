@@ -75,6 +75,25 @@
         }
       ],
       "default": "default"
+    },
+    {
+      "key": "tui",
+      "name": "Claude Code · screen",
+      "line": "how Claude Code draws a session; Fullscreen keeps the input at the bottom and takes the mouse",
+      "file": "~/.claude/settings.json",
+      "path": "tui",
+      "kind": "choice",
+      "options": [
+        {
+          "value": "fullscreen",
+          "label": "Fullscreen"
+        },
+        {
+          "value": "default",
+          "label": "Classic"
+        }
+      ],
+      "default": "fullscreen"
     }
   ]
 }
