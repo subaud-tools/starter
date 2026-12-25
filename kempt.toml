@@ -151,6 +151,12 @@ needs = ["core"]
   [[packages.way-of-working.subagent]]
   from = "agents/looker.md"
 
+  # Claude Code's screen. Set, so a first session doesn't open with "Try the new
+  # fullscreen renderer?". Either value stops the question.
+  [[packages.way-of-working.json-merge]]
+  file = "~/.claude/settings.json"
+  merge = { tui = "fullscreen" }
+
   # The list of this package's settings, for kempt's Layers.
   [[packages.way-of-working.symlink]]
   from = "settings/claude.json"
