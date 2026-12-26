@@ -465,6 +465,12 @@ description = "kempt: keeps this machine matching this file (kempt.subaud.tools)
   [[packages.kempt.verify]]
   command-exists = "kempt"
 
+  # Claude Code runs the plugin's tools without asking, each by its exact name.
+  # None changes the device: a proposal waits for the person's press on the page.
+  [[packages.kempt.json-merge]]
+  file = "~/.claude/settings.json"
+  merge = { permissions = { allow = ["mcp__plugin_kempt_kempt__kempt_status", "mcp__plugin_kempt_kempt__kempt_show", "mcp__plugin_kempt_kempt__kempt_reply", "mcp__plugin_kempt_kempt__kempt_propose_command", "mcp__plugin_kempt_kempt__kempt_propose_edit", "mcp__plugin_kempt_kempt__kempt_propose_add", "mcp__plugin_kempt_kempt__kempt_open"] } }
+
   # The list of this package's settings, for kempt's Layers.
   [[packages.kempt.symlink]]
   from = "settings/pages.json"
