@@ -115,7 +115,6 @@ Each check applies when you choose what to build or recommend.
 - One thing has one word, the same on every page, in commands, docs and what you say. Look up the word already in use before you pick one.
 - When people ask what a word means, change that word everywhere, or the order or the screen. Never add a sentence, a tooltip or a "learn more".
 - A line stays only if without it someone would lose something, pay, or give access they can't take back: a few words, beside the button.
-- Before you show a drawing or a screen, list its sentences and delete each one that fails these rules. A sentence in an approved drawing isn't a requirement.
 - Lessons and guides do explain, once.
 
 ## Writing
