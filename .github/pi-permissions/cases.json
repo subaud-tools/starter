@@ -42,7 +42,14 @@
       ["diazo_status", {}],
       ["galley_open", { "doc": "README.md" }],
       ["galley_ack", { "doc": "README.md" }],
-      ["galley_reply", { "doc": "README.md" }]
+      ["galley_reply", { "doc": "README.md" }],
+      ["kempt_status", {}],
+      ["kempt_show", {}],
+      ["kempt_reply", {}],
+      ["kempt_propose_command", {}],
+      ["kempt_propose_edit", {}],
+      ["kempt_propose_add", {}],
+      ["kempt_open", {}]
     ],
     "ask": [
       "creel exec DEMO_KEY -- sh -c 'printf %s \"$DEMO_KEY\" | wc -m'",
@@ -75,6 +82,7 @@
       "cast list | sudo tee /etc/hosts",
       "cast guide $(sudo ls)",
       "git push --force",
+      "kempt apply -yes",
       "sudo cast guide start",
       "bash -c 'cast guide start'",
       "eval 'cast guide start'",
