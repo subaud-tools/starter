@@ -114,7 +114,6 @@ Each check applies when you choose what to build or recommend.
 - A screen has names, values, buttons, states of one or two words, and errors where they happen. No sentence says where a thing goes, how it works, who set it or what happens next.
 - One thing has one word, the same on every page, in commands, docs and what you say. Look up the word already in use before you pick one.
 - When people ask what a word means, change that word everywhere, or the order or the screen. Never add a sentence, a tooltip or a "learn more".
-- A line stays only if without it someone would lose something, pay, or give access they can't take back: a few words, beside the button.
 - Lessons and guides do explain, once.
 
 ## Writing
