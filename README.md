@@ -123,9 +123,9 @@ pi runs those without asking, and these too:
 - `cd`, `ls`, `pwd`, `which`, `cat`, `head`, `tail`, `grep`, `sed -n`, `sort`, `wc` and `sleep`
 - `go build`, `tmux capture-pane`, `galley` and `gh -R <repo>`
 - `cast guide`, `list`, `current`, `help`, `version`, `terminal` and `window`. The rest of cast asks: `cast new` starts an agent
-- `npm --version`, `npx --version`, `npx --help`, `pip --version` and `pip3 --version`, and `tmux display-message -p '#S'`, exactly as written
+- `npm --version`, `npx --version`, `npx --help`, `pip --version` and `pip3 --version`, and `tmux display-message -p '#S'`, exactly as written The `kempt` package lets Claude Code use kempt's own tools without asking too.
 
-pi also reads the skills and rules this setup places, writes in the getting-started walk's scratch folder, and calls the diazo and galley tools the walk uses, without asking. `wake_when_done` is judged by the command it runs. `creel exec` always asks, since it runs any command with your key.
+pi also reads the skills and rules this setup places, writes in the getting-started walk's scratch folder, and calls the diazo and galley tools the walk uses and kempt's own tools, without asking. None of kempt's changes the device: what it proposes waits for your press on kempt's page. `wake_when_done` is judged by the command it runs. `creel exec` always asks, since it runs any command with your key.
 
 Some of these can do more than they look: `gh -R` can merge and delete, and `git push --dry-run --no-dry-run` pushes. A plain `git push` asks in pi unless yolo mode is on.
 
