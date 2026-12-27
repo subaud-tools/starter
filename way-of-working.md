@@ -112,7 +112,7 @@ Each check applies when you choose what to build or recommend.
 ## Words on a screen
 
 - A screen has names, values, buttons, states of one or two words, and errors where they happen. No sentence says where a thing goes, how it works, who set it or what happens next.
-- One thing has one word, the same on every page, in commands, docs and what you say. Look up the word already in use before you pick one.
+- One thing has one word, the same on every page, in commands, docs and what you say. Look up the word already in use before you pick one: subaud.tools/guide/words has the subaud tools' own.
 - When people ask what a word means, change that word everywhere, or the order or the screen. Never add a sentence, a tooltip or a "learn more".
 - Lessons and guides do explain, once.
 
