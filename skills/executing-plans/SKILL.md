@@ -31,7 +31,7 @@ Tasks build their tests with **test-driven-development**: one failing test per b
 2. Read the plan once, note its Scope line, Global Constraints and Review Focus (for a diazo plan, its Summary and every task's Checks line). If the plan names a Spec, read that too: conflicts inside the plan resolve against it. A plan with no reachable spec gets a report note saying so; rulings made without one are provisional.
 3. Record the base commit: `BASE=$(git -C <wt> rev-parse HEAD)`; the commands below use `$BASE`.
 4. Pick a run directory outside the repo: `${XDG_STATE_HOME:-$HOME/.local/state}/plans/<plan-basename>/`. The report (`report.md`), the review package and long test output live there, never in the repo.
-5. In a diazo folder, post each task and close the build as diazo's `build.md` says.
+5. In a diazo folder, post each task and close the build as diazo's `tasks.md` says.
 
 ## Run it: worker
 
