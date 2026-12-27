@@ -652,6 +652,24 @@ needs = ["core"]
 
   [[packages.diazo.download]]
   site = "diazo.subaud.tools"
+  product = "build"
+  tool = "build"
+  setup = true
+
+  [[packages.diazo.download]]
+  site = "diazo.subaud.tools"
+  product = "investigate"
+  tool = "investigate"
+  setup = true
+
+  [[packages.diazo.download]]
+  site = "diazo.subaud.tools"
+  product = "design"
+  tool = "design"
+  setup = true
+
+  [[packages.diazo.download]]
+  site = "diazo.subaud.tools"
   product = "verify"
   tool = "verify"
   setup = true
