@@ -634,20 +634,20 @@ needs = ["core"]
   # definition and skill file in ~/.local/share/diazo/packages/<kind>/.
   [[packages.diazo.download]]
   site = "diazo.subaud.tools"
-  product = "feature"
-  tool = "feature"
+  product = "build"
+  tool = "build"
   setup = true
 
   [[packages.diazo.download]]
   site = "diazo.subaud.tools"
-  product = "investigation"
-  tool = "investigation"
+  product = "investigate"
+  tool = "investigate"
   setup = true
 
   [[packages.diazo.download]]
   site = "diazo.subaud.tools"
-  product = "system"
-  tool = "system"
+  product = "design"
+  tool = "design"
   setup = true
 
   [[packages.diazo.download]]
