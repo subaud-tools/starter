@@ -72,7 +72,7 @@ Classify first, announce the path, then create a task for each item on your path
 
 **Architectural:**
 1. **Explore project context**: check files, docs, recent commits, and read `architectural.md` beside this skill: it holds the depth this path's cards and spec follow
-2. **Open diazo**: load the diazo skill and open the planning folder with `diazo_open` (see "Where the spec goes" in `architectural.md`). A diazo folder has a kind, set as the folder opens: a bug or a failure to explain is an `investigation` (diazo's `investigation.md`), a ground-up system of several parts a `system` (diazo's `system.md`), anything else a `feature`
+2. **Open diazo**: load the diazo skill and open the planning folder with `diazo_open` (see "Where the spec goes" in `architectural.md`). A diazo folder has a kind, set as the folder opens: a bug or a failure to explain is `investigate` (diazo's `investigate.md`), a ground-up system of several parts is `design` (diazo's `design.md`), anything else is `build`
 3. **Understanding and decisions on the page**: follow the diazo skill; each decision's options follow "Exploring approaches" in `architectural.md`
 4. **Write and print the spec**: `spec.md` in the folder, self-reviewed ("Spec Self-Review" in `architectural.md`) before `diazo_print_spec`
 5. **The user approves the spec on the page**: this is the written-spec approval
