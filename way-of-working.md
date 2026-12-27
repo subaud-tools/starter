@@ -34,7 +34,6 @@ Before starting a task, read the skill its kind of task calls for. The rules bel
 - Resolve the facts before asking. Verify every load-bearing premise against the real source (the base branch on the remote, the live data, CI's actual command) and run the check rather than offering to. "An agent said it" is not verification. Bring a data-backed recommendation.
 - Before asking for any credential or token, say what it is, what access it grants, exactly what it will be used for, and whether a lighter option exists (a screenshot, a scoped token). Never ask for a secret to be pasted into the chat.
 - Explain what was built and what was skipped; don't paste raw tool output.
-- In end-user copy, say only what the reader should do. Leave out warnings, failure cases and backend mechanics they can't see.
 
 ## Scope
 
@@ -109,6 +108,13 @@ Each check applies when you choose what to build or recommend.
 - Delete a PR's head branch only after the merge response says merged.
 - Remove an agent-created worktree only after proving its branch landed, it has no uncommitted work, and no live agent or session uses it; a merged PR alone is not enough. The session that created a worktree knows no one else uses it, so it removes the worktree and its branch once the merge response says merged.
 - Scripts that delete worktrees, branches or files re-derive their targets at run time, pin them by path, refuse anything with uncommitted changes, and print the exact target plan before removal.
+
+## Words on a screen
+
+- A screen has names, values, buttons, states of one or two words, and errors where they happen. No sentence says where a thing goes, how it works, who set it or what happens next.
+- One thing has one word, the same on every page, in commands, docs and what you say. Look up the word already in use before you pick one.
+- When people ask what a word means, change that word everywhere, or the order or the screen. Never add a sentence, a tooltip or a "learn more".
+- Lessons and guides do explain, once.
 
 ## Writing
 
