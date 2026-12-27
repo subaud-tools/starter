@@ -29,7 +29,7 @@ The supported tools are kempt, cast, creel, diazo, galley, muster and billet. sc
 | `muster` | messages between agent sessions on this device |
 | `galley` | review a document with your agent on a page |
 | `tackle` | cast, scratch and creel |
-| `diazo` | plan a change with your agent on a shared page, with its five kinds of work (feature, investigation, system, verify, research) |
+| `diazo` | plan a change with your agent on a shared page, with its kinds of work (Build, Investigate, Research, Design, Verify) |
 | `billet` | your project workspaces in your own AWS account |
 
 `kempt outdated` lists what is behind. `kempt update` pulls this repo and brings each tool to its newest release, showing what will change first. It holds back a new major version and names it; `kempt upgrade <name>` takes it. A tool you pinned stays at its version.
