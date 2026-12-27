@@ -31,7 +31,7 @@
       "cast terminal --socket \"${TMUX%%,*}\" --pane \"$TMUX_PANE\" --json",
       "cast window --socket \"${TMUX%%,*}\" --pane \"$TMUX_PANE\"",
       "tmux display-message -p '#S'",
-      "muster agents 2>&1 | head -30; muster help send 2>&1 | head -40",
+      "muster sessions 2>&1 | head -30; muster help send 2>&1 | head -40",
       "which muster; muster status --json 2>&1 | head -50; tmux display-message -p '#S' 2>&1",
       ["wake_when_done", { "command": "muster watch | head -1", "reason": "a reply" }],
       ["diazo_open", { "path": "2026-01-01-practice" }],
