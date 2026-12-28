@@ -14,7 +14,7 @@ There is no memory store. Things worth keeping live in the file that owns them, 
 | How the user works, true in every project (communication, engineering approach, git habits, model routing) | the user's own global instructions file (`~/.claude/CLAUDE.md` for Claude Code, `~/.pi/agent/AGENTS.md` for pi), never the shared way-of-working file the starter links in |
 | A lesson for one of the starter's skills, its Which skill list, or its worker, reviewer or looker agent file | an addition in the user's own kempt layer (an `addition` entry naming the skill, `which-skill` or `agent:<name>`, with its lines in a markdown file; `kempt layer mine` makes the layer if there is none), never the starter's file, which the next update puts back |
 | A rule or lesson for one repo or workspace | that repo's `CLAUDE.md` (or `AGENTS.md` if that's what it uses) |
-| A rule every live session in a project must follow now | a muster standing order for that project (`muster standing set`) |
+| A rule every live session in a project must follow now | a muster notice for that project (`muster notice set`) |
 | Project knowledge: strategy, data quirks, how a system behaves | a doc in that project's repo, next to the docs it relates to |
 | A design decision | the project's spec or plan doc (for a public repo, in the private repo the user keeps its specs in, never committed in the public repo) |
 | Something to do later | a GitHub issue in the owning repo |

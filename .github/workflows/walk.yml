@@ -1,6 +1,7 @@
 name: walk
 
-# Once a day, and on demand, five walks play five people setting up the subaud
+# Once a day, and after each release of a tool (its release.yml starts this
+# workflow), five walks play five people setting up the subaud
 # tools from the setup line on subaud.tools, against what is live: new to
 # kempt, already on kempt, keeping their own setup and updating from an older
 # install, each on a fresh macOS and Linux machine, and Linux standing in for
