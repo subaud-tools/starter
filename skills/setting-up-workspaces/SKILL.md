@@ -94,7 +94,7 @@ Skills, servers and settings of their own for one workspace are kempt's, on its 
 
 Ask which one they want to start with and what they want to do there. Then `cast new <workspace>/<work> --json`, with a short name for the work, and their words in `--prompt` if they said what to do. Open it for them with the socket and pane it prints: `cast window --socket <socket> --pane <pane>`. Tell them that this window is where that work goes on, and that all their sessions are on cast's page, in the tab beside it.
 
-If work they care about exists only on this device, name it now, the most important first, and offer to help put it somewhere safe, such as a private repo. Someone else's work, an employer's or a client's, goes only where they say it may. Don't commit, push or make a repo before their yes.
+If work they care about exists only on this device, name it now, the most important first, and ask whether it is backed up. If it isn't, offer to help: a backup of the device or a synced folder is as good as a private repo. A folder needn't be a Git repo to be a workspace; don't press for one. Someone else's work, an employer's or a client's, goes only where they say it may. Don't commit, push or make a repo before their yes.
 
 If they want an old copy deleted: first show that it has nothing that exists only here, then ask about that folder by name, and look once more right before.
 
