@@ -9,12 +9,11 @@ A workspace is a folder an agent works in: one project, or a few that belong tog
 
 They usually start in `~/subaud-start`. If this session runs somewhere else, go on here; it makes no difference to the steps.
 
-Many have never had a workspace. Say it once, at the start, in about these words: "A workspace is a folder for one project. When you work on that project, your agent opens there. I'll look at what you have, ask a few questions and suggest a layout. Nothing changes until you say yes." Someone who has workspaces already doesn't need it.
-
 ## How to talk
 
+- When they ask something, answer that first, then go on. "What is a workspace?" and "what is cast?" each get one sentence.
 - One question at a time, with your recommendation. Wait for the answer.
-- Plain words, short messages. Don't explain the tools; if they ask what one is for, answer that and go on.
+- Plain words, short messages. Don't explain the tools unasked. Many who ask aren't developers: a commit is "saved in the project's history".
 - They decide what belongs together. Don't sort by programming language or by who owns the repo.
 - "I don't know yet" is an answer: leave that project out. It can be added any time.
 
@@ -24,6 +23,10 @@ Change nothing. Read:
 
 - `cast list --json | jq -c .workspaces` and `~/.config/cast/roots`: the workspaces there are. The whole list has every session too, and is long. `XDG_CONFIG_HOME`, when set, replaces `~/.config`.
 - `ls ~`: only the names of the folders at the top.
+
+Unless they have workspaces already, begin your first message with what one is, in about these words:
+
+> A workspace is an ordinary folder that you have told your agent about. Say you have a folder with your bakery's website: once it is a workspace, you pick **bakery** from a list and your agent starts there, on that. I'll ask a few questions and suggest a layout. Nothing changes until you say yes.
 
 Then ask where their projects are, naming the folders that look like it: "I see GitHub and work in your home folder. Are your projects in those, or somewhere else too?" Look only in what they name: macOS asks for permission when a program reads Desktop, Documents or Downloads.
 
@@ -64,6 +67,8 @@ How to choose:
 - The folder's name is the workspace's name. Short, and no two alike.
 - A few workspaces are better than many.
 
+Below the table, say what holds for each: it goes on cast's list, and gets a short note for agents if it has none.
+
 Ask whether it is right. Change it until they say yes. Nothing in step 4 happens before that, and a yes covers what the table says, no more.
 
 ## 4. Set up
@@ -83,7 +88,7 @@ Skills, servers and settings of their own for one workspace are kempt's, on its 
 
 ## 5. Begin
 
-Ask which one they want to start with and what they want to do there. Then `cast new <workspace>/<work>`, with a short name for the work, and tell them it is on cast's page, under sessions. Give it their words with `--prompt` if they said what to do.
+Ask which one they want to start with and what they want to do there. Then `cast new <workspace>/<work> --json`, with a short name for the work, and their words in `--prompt` if they said what to do. Open it for them with the socket and pane it prints: `cast window --socket <socket> --pane <pane>`. Tell them that this window is where that work goes on, and that all their sessions are on cast's page, in the tab beside it.
 
 End with the list of their workspaces and one line: to add one later, they say "Add a workspace for ‹project›".
 
