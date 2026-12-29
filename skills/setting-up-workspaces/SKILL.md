@@ -9,6 +9,8 @@ A workspace is a folder an agent works in: one project, or a few that belong tog
 
 They usually start in `~/subaud-start`. If this session runs somewhere else, go on here; it makes no difference to the steps.
 
+Many have never had a workspace. Say it once, at the start, in about these words: "A workspace is a folder for one project. When you work on that project, your agent opens there. I'll look at what you have, ask a few questions and suggest a layout. Nothing changes until you say yes." Someone who has workspaces already doesn't need it.
+
 ## How to talk
 
 - One question at a time, with your recommendation. Wait for the answer.
@@ -20,14 +22,20 @@ They usually start in `~/subaud-start`. If this session runs somewhere else, go 
 
 Change nothing. Read:
 
-- `cast list --json` and `~/.config/cast/roots`: the workspaces there are. `XDG_CONFIG_HOME`, when set, replaces `~/.config`.
+- `cast list --json | jq -c .workspaces` and `~/.config/cast/roots`: the workspaces there are. The whole list has every session too, and is long. `XDG_CONFIG_HOME`, when set, replaces `~/.config`.
 - `ls ~`: only the names of the folders at the top.
 
 Then ask where their projects are, naming the folders that look like it: "I see GitHub and work in your home folder. Are your projects in those, or somewhere else too?" Look only in what they name: macOS asks for permission when a program reads Desktop, Documents or Downloads.
 
 In those folders, for each project: its name, whether it is a Git repo (`git -C <folder> log -1 --format=%cr` says when it was last worked on), and whether it has a `CLAUDE.md` or an `AGENTS.md`. Two levels down is enough. Don't open `.env` files or anything that looks like a key.
 
-If cast already lists workspaces, they are the start. Suggest what to change about them; don't start over.
+Then you know which of these it is:
+
+- **Workspaces already.** cast lists more than `subaud-start`. They are the start: suggest what to change about them, don't start over.
+- **Projects, but loose.** Folders and repos side by side, or in several places. Most people. Go on with step 2.
+- **Nothing here yet.** Ask what they want to work on first, and whether it exists somewhere, such as on GitHub. If it does, and `gh auth status` says they are signed in, `gh repo list --limit 30` shows what they have; they choose. If it is new, ask for a name and a sentence. That one project is the whole layout; go to step 3. Don't invent more.
+
+A project need not be code or a Git repo: a folder of documents they work on with an agent is one too.
 
 ## 2. Ask
 
@@ -49,6 +57,7 @@ One layout, as a table: the workspace, the folders in it, and what changes on th
 
 How to choose:
 
+- **Someone new, with loose projects:** start with the two or three they use now. The rest can follow another day.
 - **Leave folders where they are** unless they ask to move one, or two projects belong together and lie apart. Then give both ways: move them into one folder, or keep two workspaces.
 - One project alone is its own workspace. A folder with several repos that belong together is one workspace.
 - A folder whose subfolders are all separate projects can go in as a whole, and each subfolder is then a workspace, new ones too. Only when they want all of them listed.
@@ -59,13 +68,16 @@ Ask whether it is right. Change it until they say yes. Nothing in step 4 happens
 
 ## 4. Set up
 
-1. **Move**, only what the table says. For each folder, first: `git status --short` is read out if it isn't empty, `git worktree list` shows only the folder itself, no session in `cast list --json` runs in it, and nothing has the new name already. If one of these isn't so, say it and leave that folder where it is. Then `mv`. Say beforehand that earlier Claude Code conversations belong to the old path and don't come along.
-2. **cast's list.** Copy `~/.config/cast/roots` to `roots.before-workspaces` beside it. Then add or change lines:
+1. **New ones.** A new project is a folder with `git init` and a `.gitignore` that has `.env` in it, beside their other projects, or in `~/projects` when there are none. One from GitHub is `gh repo clone <owner>/<name> <folder>`.
+2. **Move**, only what the table says. For each folder, first: `git status --short` is read out if it isn't empty, `git worktree list` shows only the folder itself, no session runs in it (`cast list --json | jq -r '.sessions[].dir'`), nothing has the new name already, and kempt doesn't read from it (`kempt layer list` and `kempt folder list` show the folders it uses). If one of these isn't so, say it and leave that folder where it is. Then `mv`. Say beforehand that earlier Claude Code conversations belong to the old path and don't come along.
+3. **cast's list.** Copy `~/.config/cast/roots` to `roots.before-workspaces` beside it. Then add or change lines:
    - `workspace:~/notes`: this folder is a workspace.
    - `~/GitHub`: each folder in it is a workspace.
 
-   Leave every line they didn't talk about, and comments, as they are. `cast list --json` must then name exactly the workspaces of the table and those that were there.
-3. **What it is.** In a workspace with no `CLAUDE.md` and no `AGENTS.md`, write `CLAUDE.md`: the sentence from step 2, the repos in it with one line each, and how to run and test it if the project itself says so. Ten lines at most, nothing guessed. Claude Code and pi both read it. If there is one already, leave it. In a Git repo, say that the file is new and not committed; whether it goes in is up to them, above all in a repo they share.
+   To take one workspace off a list that has its whole parent folder, put a `workspace:` line for each one that stays in place of the parent's line, and say that new folders there no longer show up by themselves. Taking it off the list touches no folder.
+
+   Leave every line they didn't talk about, and comments, as they are. The workspaces in `cast list --json` must then be exactly those of the table and those that were there and stay.
+4. **What it is.** In a workspace with no `CLAUDE.md` and no `AGENTS.md`, write `CLAUDE.md`: the sentence from step 2, the repos in it with one line each, and how to run and test it if the project itself says so. Ten lines at most, nothing guessed. Claude Code and pi both read it. If there is one already, leave it. In a Git repo, say that the file is new and not committed; whether it goes in is up to them, above all in a repo they share.
 
 Skills, servers and settings of their own for one workspace are kempt's, on its page under Configured. Mention it only if they ask for something that holds in one workspace alone.
 
@@ -73,7 +85,7 @@ Skills, servers and settings of their own for one workspace are kempt's, on its 
 
 Ask which one they want to start with and what they want to do there. Then `cast new <workspace>/<work>`, with a short name for the work, and tell them it is on cast's page, under sessions. Give it their words with `--prompt` if they said what to do.
 
-End with the list of their workspaces and one line: to add one later, they ask their agent to add the folder to cast's list.
+End with the list of their workspaces and one line: to add one later, they say "Add a workspace for ‹project›".
 
 ## If they want it back
 
