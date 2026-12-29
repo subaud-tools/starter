@@ -32,6 +32,10 @@ Then ask where their projects are, naming the folders that look like it: "I see 
 
 In those folders, for each project: its name, whether it is a Git repo (`git -C <folder> log -1 --format=%cr` says when it was last worked on), and whether it has a `CLAUDE.md` or an `AGENTS.md`. Two levels down is enough. Don't open `.env` files or anything that looks like a key.
 
+Note too which projects exist only on this device: a folder that isn't a Git repo, a repo with no remote, changes not committed, commits not pushed (`git log --branches --not --remotes --oneline`). It comes up in step 5.
+
+Two clones of one repo are a common find: say so, and which one was worked on last.
+
 Then you know which of these it is:
 
 - **Workspaces already.** cast lists more than `subaud-start`. They are the start: suggest what to change about them, don't start over.
@@ -89,6 +93,10 @@ Skills, servers and settings of their own for one workspace are kempt's, on its 
 ## 5. Begin
 
 Ask which one they want to start with and what they want to do there. Then `cast new <workspace>/<work> --json`, with a short name for the work, and their words in `--prompt` if they said what to do. Open it for them with the socket and pane it prints: `cast window --socket <socket> --pane <pane>`. Tell them that this window is where that work goes on, and that all their sessions are on cast's page, in the tab beside it.
+
+If work they care about exists only on this device, name it now, the most important first, and offer to help put it somewhere safe, such as a private repo. Someone else's work, an employer's or a client's, goes only where they say it may. Don't commit, push or make a repo before their yes.
+
+If they want an old copy deleted: first show that it has nothing that exists only here, then ask about that folder by name, and look once more right before.
 
 End with the list of their workspaces and one line: to add one later, they say "Add a workspace for ‹project›".
 
