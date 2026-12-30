@@ -721,10 +721,11 @@ needs = ["core", "way-of-working"]
 
   # nvm, fnm and the like put their node first in ~/.zshrc, after the line
   # above. Where that one is too old for pi, pi alone runs on node@24: the
-  # person's own projects keep the node they chose.
+  # person's own projects keep the node they chose, and so does what pi starts.
+  # A pi function of their own stays.
   [[packages.pi.line-in-file]]
   file = "~/.zshrc"
-  line = 'function pi { case "$(node -v 2>/dev/null)" in v22.19.*|v22.[2-9][0-9].*|v2[3-9].*|v[3-9][0-9].*) ;; *) local n; for n in /opt/homebrew/opt/node@24/bin/node /usr/local/opt/node@24/bin/node; do [ -x "$n" ] && { "$n" "$(whence -p pi)" "$@"; return; }; done ;; esac; command pi "$@"; }'
+  line = '(( $+functions[pi] )) || function pi { case "$(node -v 2>/dev/null)" in v22.19.*|v22.[2-9][0-9].*|v2[3-9].*|v[3-9][0-9].*) ;; *) local n; for n in /opt/homebrew/opt/node@24/bin/node /usr/local/opt/node@24/bin/node; do [ -x "$n" ] && { "$n" "$(whence -p pi)" "$@"; return; }; done ;; esac; command pi "$@"; }'
   only = { os = "darwin" }
 
   # Claude Code on Linux: billet's Claude sign-in runs `claude` as the
