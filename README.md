@@ -68,7 +68,8 @@ These packages are not in `suite`; you add them on top of it. Ask your agent, or
 with npm on Node 24. On macOS Node comes from Homebrew's `node@24`, which
 Homebrew leaves off PATH; kempt 0.23.0 and later put it on PATH for its own
 run, so one apply installs `node@24`, pi and pi's extensions (the package also
-adds one line to `~/.zprofile` so later shells have it). On Linux kempt
+adds one line to `~/.zprofile` so later shells have it where your own node is
+missing or older than 22.19; a newer one stays first). On Linux kempt
 0.121.0 and later install Node 24 into `~/.local` themselves; kempt checks
 every step before it applies any, so run apply again until it has nothing
 left to do (three applies cover Node, pi and pi's extensions):

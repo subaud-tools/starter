@@ -711,10 +711,12 @@ needs = ["core", "way-of-working"]
   node = "24"
 
   # node@24 is keg-only: Homebrew leaves it off PATH. This puts it on PATH for
-  # login shells, so npm, pi and the npm step below find it.
+  # login shells where there is no node pi runs on (22.19 and later, its
+  # engines), so the person's own node stays theirs. subaud.tools/setup.sh
+  # takes the same versions: change both.
   [[packages.pi.line-in-file]]
   file = "~/.zprofile"
-  line = 'for d in /opt/homebrew/opt/node@24/bin /usr/local/opt/node@24/bin; do [ -d "$d" ] && PATH="$d:$PATH"; done; export PATH'
+  line = 'case "$(node -v 2>/dev/null)" in v22.19.*|v22.[2-9][0-9].*|v2[3-9].*|v[3-9][0-9].*) ;; *) for d in /opt/homebrew/opt/node@24/bin /usr/local/opt/node@24/bin; do [ -d "$d" ] && PATH="$d:$PATH"; done; export PATH ;; esac'
   only = { os = "darwin" }
 
   # Claude Code on Linux: billet's Claude sign-in runs `claude` as the
