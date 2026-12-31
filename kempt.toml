@@ -748,7 +748,7 @@ needs = ["core", "way-of-working"]
   pi = [
     # The provider defaultProvider points at; keep it first so it loads before
     # channels.tools.
-    "npm:@subaud-tools/pi-claude-bridge@0.13.4-subaud-tools.1",
+    "npm:@subaud-tools/pi-claude-bridge@0.13.4-subaud-tools.2",
     # Provider usage meter; keep it right after the bridge.
     "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1",
     # Runs hooks written for Claude Code, on any model: yours from
@@ -790,7 +790,7 @@ needs = ["core", "way-of-working"]
   file = "~/.pi/agent/settings.json"
   arrays = "replace"
   remove = [ "compaction.modelOverrides" ]
-  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000 }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.4-subaud-tools.1", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@subaud-tools/pi-hooks@1.0.1", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@44.0.2-subaud-tools.3", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.6", "npm:pi-wakeup@0.5.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-auto-reload@0.2.1" ] }
+  merge = { defaultProvider = "claude-bridge", defaultThinkingLevel = "medium", hideThinkingBlock = true, theme = "dark", compaction = { enabled = true, reserveTokens = 16384, keepRecentTokens = 24000 }, packages = [ "npm:@subaud-tools/pi-claude-bridge@0.13.4-subaud-tools.2", "npm:@subaud-tools/pi-usage@0.14.4-subaud-tools.1", "npm:@subaud-tools/pi-hooks@1.0.1", "npm:@gotgenes/pi-permission-system@npm:@subaud-tools/pi-permission-system@44.0.2-subaud-tools.3", "npm:@tintinweb/pi-subagents", "npm:@bitcraft-apps/pi-web-tools", "npm:pi-quiet@0.2.1", "npm:@hank-warren/pi-plan-mode", "npm:@subaud-tools/pi-schedule@0.6.1-subaud-tools.2", "npm:channels.tools", "npm:pi-mcp-adapter", "npm:pi-tmux-bridge@0.1.6", "npm:pi-wakeup@0.5.0", "npm:pi-creel", "npm:pi-bang", "npm:pi-copy", "npm:pi-auto-reload@0.2.1" ] }
 
   # pi's own settings beside the permissions in way-of-working: its answer for
   # anything no permission covers (each table's "*"), its own tools and skills,
