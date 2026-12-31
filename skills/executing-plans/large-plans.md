@@ -15,7 +15,7 @@ After compaction, trust `report.md` and `git log`: resume at the first task with
 
 ## Several approved plans
 
-- When more than one plan is approved and ready to build, and their builds don't share a worktree, start them at the same time. Each plan gets its own worktree, its own worker (or large-plan mode), its own run directory, its own report and its own final review from the other model family, and ends with its own PR and release.
+- When more than one plan is approved and ready to build, and their builds don't share a worktree, start them at the same time. Each plan gets its own worktree, its own worker (or large-plan mode), its own run directory, its own report and its own final review, and ends with its own PR and release.
 - Two plans that would change the same worktree or branch build one after the other, the earlier first.
 - In diazo, post each plan's tasks `building` as they start: several plans may show as building at once.
 - The main session keeps coordinating and runs no task commands itself, as with one plan. When a plan's worker returns, check it and start that plan's review without waiting for the other plans.

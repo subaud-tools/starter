@@ -11,17 +11,19 @@ Verified 2026-10-04 on pi 1.0.1 and `@tintinweb/pi-subagents` 0.19.0.
 
 ## Choosing the model
 
-Who reviews whom is in **executing-plans**; this is how to carry it out. The `worker` and `reviewer` agent files carry **no `model:` or `isolated:` lines**, so the dispatch decides. (Frontmatter is authoritative in pi-subagents: a pinned field can't be overridden at dispatch.)
+**reviewing-a-change** says when to review and what to send; this is how to pick the models. The `worker` and `reviewer` agent files carry **no `model:` or `isolated:` lines**, so the dispatch decides. (Frontmatter is authoritative in pi-subagents: a pinned field can't be overridden at dispatch.)
 
 | Role | Model |
 |---|---|
 | `worker` (implementer) | omit `model`: it inherits the session model. Routine work: pass a smaller model on the same provider, e.g. a Sonnet model on `claude-bridge`. Never the smallest tier |
-| `reviewer` | a model from the **other provider family** from the implementer, on a provider you have signed in to with `/login` |
-| Security review or question | the same other-family rule |
+| `reviewer`, first dispatch | a Claude model, on `claude-bridge` |
+| `reviewer`, second dispatch | an OpenAI model, on a provider you have signed in to with `/login` |
+| Security review | the same two dispatches |
+| Security question | a model from the family this session isn't on |
 
 Claude runs through the `claude-bridge` provider, on the Claude Code login. Don't use the direct `anthropic/*` provider for children unless you have signed in to it.
 
-When the other family can't review (only one provider is signed in, its login expired, its usage ran out), the way of working's Subagents says what to do. Tell the user once that signing in to another provider (`/login`) restores the other-family review.
+When one family can't run, **reviewing-a-change** says what to do. If that is because its provider isn't signed in, add to the line you give the user that `/login` brings it back.
 
 Dispatch with `isolated: false` (the default). Name the brief and report files in the prompt.
 
