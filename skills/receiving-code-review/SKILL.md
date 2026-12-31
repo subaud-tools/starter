@@ -30,6 +30,8 @@ A review is evidence to check, not a list of orders. Verify each finding against
 
 **Follow-up line:** everything else. Style, naming, hypothetical cases, things nobody has hit, a reviewer's failing script for an input that hasn't happened, refactors, and improvements beyond the ask. Each gets one line in the report or an issue, and no code (the way of working, "Build for what has happened": a reviewer's or fuzzer's failing script hasn't happened).
 
+**One exception, for an outside project** (its maintainers are outside the user's own teams): a finding those maintainers would likely ask for is fixed, or stated in the pull request's description, even when the approved behavior works without it.
+
 A reviewer's severity label is advice. Grade a finding by what a person using the software gets if it ships.
 
 ## Is This Feature Actually Needed?

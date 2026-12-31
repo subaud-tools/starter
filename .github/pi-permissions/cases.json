@@ -20,6 +20,8 @@
       "cat ~/.pi/agent/APPEND_SYSTEM.md",
       ["write", { "path": "HOME/.local/state/cast/getting-started/start/README.md", "content": "x" }],
       ["edit", { "path": "HOME/.local/state/cast/getting-started/start/plan/spec.md" }],
+      ["write", { "path": "HOME/.local/state/reviews/app/fix-login/case/description.md", "content": "x" }],
+      ["read", { "path": "HOME/.local/state/plans/fix-login/case/change.diff" }],
       "cast guide start && cast guide show",
       "cast guide start diazo",
       "cast guide show --json 2>&1 | head -30",

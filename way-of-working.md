@@ -11,6 +11,7 @@ Before starting a task, read the skill its kind of task calls for. The rules bel
 - An approved plan to build → **executing-plans**
 - Code to write for a feature, a bug fix or a behaviour change → **test-driven-development**
 - A bug, a failing test or a build, or behaviour you didn't expect → **systematic-debugging**
+- A change that is ready, before its pull request merges or goes out → **reviewing-a-change**
 - Review findings from a reviewer, the user or a pull request comment → **receiving-code-review**
 - A command likely to take more than a minute, or a wait on CI, a release or a deploy → **running-long-jobs**
 - A subagent to dispatch from a pi session → **pi-subagent-dispatch**
@@ -79,7 +80,7 @@ Each check applies when you choose what to build or recommend.
 - Before using an LLM for a mechanical string task, build the regex too and compare both on real data.
 - When designing anything with a UI, build mockups without asking first; don't describe layouts only in text. When checking page work, look at the real rendered page and assert visibility and geometry, not just that elements exist. Screenshots go to the `looker` subagent with the mockup or the ask, plus what an image can't show (the expected layout, which controls belong together); you act on its few lines. Read an image yourself only when the user tells you to look at it yourself.
 - For anything the user uses directly (a TUI, CLI output, a page), the user's hands-on use is the merge gate: demo early and iterate one visible change at a time. In visual rounds a green gate means "ready for the user's next look"; open the PR when the user says the round is done.
-- In UX iteration, edit live and rebuild in seconds: no worker, review or full gate per change. Walk each change yourself in a headless browser (console errors, element positions, screenshots sent to the looker) before the user looks; run the gates and one review when the user says the round is done.
+- In UX iteration, edit live and rebuild in seconds: no worker, review or full gate per change. Walk each change yourself in a headless browser (console errors, element positions, screenshots sent to the looker) before the user looks; run the gates and the review when the user says the round is done.
 
 ## Running work
 
@@ -100,11 +101,12 @@ Each check applies when you choose what to build or recommend.
 
 ## Git
 
-- When a development branch is finished, push it, open a pull request against its base branch, and enable auto-merge; hold it only when the PR must wait on a deploy or variable, and say why. Don't merge locally. (Exception: visual rounds, above.)
+- When a development branch is finished, have the change reviewed, then push it, open a pull request against its base branch and enable auto-merge. Don't merge locally. (Exception: visual rounds, above.)
+- After the review, hold auto-merge only when the PR must wait on a deploy or variable, and say why.
 - Read the repo's instructions for its actual base branch, fetch it, and create new branches from `origin/<base>`, never from whatever happens to be checked out; fetch before trusting any remote-tracking ref.
 - Never switch branches, reset or `git stash` in a primary or shared clone; do branch work in a worktree, at `.worktrees/<repo>/<branch>` beside the repo unless the project says otherwise.
 - Require `git worktree add` to succeed, then confirm `git -C <wt> branch --show-current` matches the intended branch before any edits; an existing directory is not proof of creation.
-- Review in a separate worktree on its own review branch at the exact pushed commit; never reuse the implementer's active worktree.
+- Review in a separate worktree on its own review branch at the exact commit; never reuse the implementer's active worktree.
 - After a base branch squash-merges, rebase a stacked branch with `git rebase --onto <new-base> <old-parent-tip>`.
 - Delete a PR's head branch only after the merge response says merged.
 - Remove an agent-created worktree only after proving its branch landed, it has no uncommitted work, and no live agent or session uses it; a merged PR alone is not enough. The session that created a worktree knows no one else uses it, so it removes the worktree and its branch once the merge response says merged.
@@ -131,4 +133,4 @@ Each check applies when you choose what to build or recommend.
 ## Subagents
 
 - Subagent briefs size proof to risk: for a small change, CI and the first real run are the test; give each a timebox, and have it report back when stuck.
-- A reviewer runs on a different model family from the implementer, so its blind spots differ; when that family can't run (signed out, out of usage), use the same family rather than block, and say so in the PR.
+- Two fresh reviewers read every change, one Claude and one OpenAI, because their blind spots differ. When one can't run, the other does both: neither ever blocks the work.

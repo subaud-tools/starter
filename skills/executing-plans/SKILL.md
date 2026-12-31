@@ -1,13 +1,13 @@
 ---
 name: executing-plans
-description: Use when the user has approved a plan from writing-plans, or any written plan, and it is time to implement it. Executes it by dispatching one worker subagent for the whole plan, a fresh worker per task for a large plan, or working inline when the plan is small, then ends with a final review by a reviewer from the other provider family whose findings are handled per receiving-code-review.
+description: Use when the user has approved a plan from writing-plans, or any written plan, and it is time to implement it. Executes it by dispatching one worker subagent for the whole plan, a fresh worker per task for a large plan, or working inline when the plan is small, then ends with the two reviews in reviewing-a-change and a confirmed merge.
 ---
 
 # Executing Plans
 
 Adapted from obra/superpowers (MIT) at 8ca22db; its license is in the subaud starter repo at LICENSES/superpowers.
 
-Execute the whole plan without a reviewer per task. At the end, a reviewer from the other provider family reviews the whole change with fresh context, and its findings are handled with **receiving-code-review**: the run is finished when the approved behavior works and nothing regressed.
+Execute the whole plan without a reviewer per task. At the end, two fresh reviewers read the whole change (**reviewing-a-change**). The run is finished when the approved behavior works, nothing regressed and the change is merged.
 
 **Core principle:** The plan already did the thinking. Execute it exactly, prove each step with a test you watched fail and then pass, and leave a record that survives forgetting.
 
@@ -30,7 +30,7 @@ Tasks build their tests with **test-driven-development**: one failing test per b
 1. Resolve the canonical clone and workspace from its workspace instructions, then create and confirm the worktree and branch under the way of working's Git rules before naming a worker's worktree. Never implement on `main` without the user's explicit consent.
 2. Read the plan once, note its Scope line, Global Constraints and Review Focus (for a diazo plan, its Summary and every task's Checks line). If the plan names a Spec, read that too: conflicts inside the plan resolve against it. A plan with no reachable spec gets a report note saying so; rulings made without one are provisional.
 3. Record the base commit: `BASE=$(git -C <wt> rev-parse HEAD)`; the commands below use `$BASE`.
-4. Pick a run directory outside the repo: `${XDG_STATE_HOME:-$HOME/.local/state}/plans/<plan-basename>/`. The report (`report.md`), the review package and long test output live there, never in the repo.
+4. Pick a run directory outside the repo: `${XDG_STATE_HOME:-$HOME/.local/state}/plans/<plan-basename>/`. The report (`report.md`), the review's folders and long test output live there, never in the repo.
 5. In a diazo folder, post each task and close the build as diazo's `tasks.md` says.
 
 ## Run it: worker
@@ -64,26 +64,21 @@ When a run changes paths other sessions use, send one muster message to them say
 
 ## Final Review
 
-Build the package in the run directory:
+Every mode ends here. Review the whole change with **reviewing-a-change**: its two folders go in the run directory, and `report.md` is the builder's report. Never skip it or swap in your own read of the diff.
 
-```bash
-{ git -C <wt> log --oneline "$BASE"..HEAD; git -C <wt> diff "$BASE"...HEAD; } > <run-dir>/review-package.diff
-```
+Record in the report how each line of its list was settled:
 
-Every mode ends here. Dispatch a `reviewer` from the other provider family from the implementer, or the same family when the other can't run, as the way of working's Subagents says, noted in the PR and the report. Where the agent is pi, **pi-subagent-dispatch** names the models; in Claude Code, the Agent tool runs Claude models only, so a Claude implementer gets a same-family reviewer. Its three files are the plan (as the brief), the report, and the package. In the prompt, add the spec path, the plan's Review Focus section verbatim (for a diazo plan, its Summary and every task's Checks line; the reviewer checks each line deliberately), and a pointer to the report's `Ruling:` lines so it can weigh the calls made. It is the one fresh-context review the run buys; never skip it or swap in your own read of the diff.
-
-Hand the findings to **receiving-code-review** and follow it: verify each against the code before acting, then sort it. The reviewer's severity labels are advice; grade a finding by what a reasonable person using this software gets if it ships. Its "Cannot verify from diff" list is yours too: each line becomes a ruling or a finding.
-
-- **Shows the approved behavior failing in real use:** fix it. Re-dispatch the worker with these findings as its brief, or fix inline when they are small. Each fix is a test that reproduces the finding, watched failing, then passing, then the whole suite. Record each as `Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`.
-- **Wrong:** push back with evidence, recorded as `Final: Ruling: <finding> — <why the code stands> — <cost if wrong>`.
-- **Everything else** (style, hypothetical cases, things nobody has hit, improvements beyond the ask): the report as `Final: follow-up: <one-liner>` and your final message under "Follow-ups".
-
-The review is finished when the approved behavior works and nothing regressed. A reviewer finding something new is not by itself a reason for another review; if you ask for a re-review, it looks at the fix commits, not the whole change again.
+- **Fixed:** `Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`. Re-dispatch the worker with these findings as its brief, or fix inline when they are small.
+- **Stated in the pull request:** `Final: stated <finding>`.
+- **Left out because it is wrong:** `Final: Ruling: <finding> — <why the code stands> — <cost if wrong>`.
+- **Left out as a follow-up:** `Final: follow-up: <one-liner>`.
 
 ## Finish
 
-Push the branch, open a PR with `gh pr create --body-file` and enable auto-merge, as the way of working's Git says (in visual/UX rounds, wait for the user to say the round is done).
+Push the branch and open a PR with `gh pr create --body-file`. Enable auto-merge only once the review is settled (in visual/UX rounds, wait for the user to say the round is done).
+
+A task is done only once the merge response says merged and, where the base branch runs checks, they pass on that merge commit: pick the run by the commit's SHA (`gh run list --commit <sha>`), not the newest one. A failure there is yours to fix or explain before you go on. A pull request to an outside project is done once it is sent. **running-long-jobs** says how to wait.
 
 Once the merge response says merged, remove this run's worktree and its local branch, as the way of working's Git says: `git -C <wt> status --porcelain` prints nothing, then `git worktree remove <wt>` and `git branch -d <branch>` (`-D` after a squash merge, since squashed commits never become ancestors). If the merge comes after this session ends, **cleaning-up-branches** finds it.
 
-Your final message to the user carries, from the report: anything built beyond the plan's scope, every `Ruling:` line in order with its cost if wrong under "Rulings I made", and every follow-up under "Follow-ups". Both lists are exhaustive: your final message is the only place the decisions made on the user's behalf reach the user.
+Your final message to the user carries, from the report: anything built beyond the plan's scope, every `Ruling:` line in order with its cost if wrong under "Rulings I made" (not the `Final:` ones: the review settled those), and every follow-up under "Follow-ups". Both lists are exhaustive: your final message is the only place the decisions made on the user's behalf reach the user.

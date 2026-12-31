@@ -18,4 +18,4 @@ The `skills` check, for each folder under `skills/`:
 - way-of-working.md's `## Which skill` section names the skill in bold.
 - The six in check.py's `ADAPTED` carry the attribution line.
 
-"One place for each rule" can't be checked by a script. It's checked when a skill is rewritten, and in the final review of the change.
+"One place for each rule" can't be checked by a script. It's checked when a skill is rewritten, and in the review of the change.
