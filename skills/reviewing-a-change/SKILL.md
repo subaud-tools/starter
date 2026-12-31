@@ -15,12 +15,12 @@ Every change to how something works. Skills and other instructions agents follow
 
 Put it outside the repo: in the run directory when **executing-plans** made one, otherwise in `${XDG_STATE_HOME:-$HOME/.local/state}/reviews/<repo>/<branch>/`.
 
-- `case/change.diff`: `git -C <wt> diff origin/<base>...HEAD`
-- `case/commits.txt`: `git -C <wt> log --reverse origin/<base>..HEAD`
+- `case/change.diff`: `git -C <wt> diff <base>...HEAD`, where `<base>` is the branch the pull request targets, just fetched: `origin/main`, or `upstream/main` from a fork
+- `case/commits.txt`: `git -C <wt> log --reverse <base>..HEAD`
 - `case/description.md`: the pull request's title and body, written now if it isn't open yet. Say in it what you know is missing or untested.
 - `plan/`, only when there is a plan: copies of the plan, its spec and the builder's report. Nothing from here goes in `case/`.
 
-Make a separate checkout at the exact commit, as the way of working's Git says. Remove it when the review is settled.
+Make a separate checkout at the exact commit, as the way of working's Git says. When the review is settled, remove it and its review branch, which holds no commits of its own.
 
 ## 2. Start both reviewers
 
@@ -66,7 +66,7 @@ Check and sort each line with **receiving-code-review**, then settle it one of t
 
 **An outside project** is one whose maintainers are outside the user's own teams. There, **receiving-code-review** has a wider bar for what is fixed or stated, and whatever the user reads before the pull request goes out opens with the whole list. Everywhere else, show the user only the lines still open.
 
-The pull request says which reviews ran, and so does the sign-off when there is one.
+The pull request says which reviews ran, and names each "Fix before sending" that was left out, with the reason. The sign-off, when there is one, says which reviews ran.
 
 ## When one can't run
 

@@ -101,7 +101,7 @@ Each check applies when you choose what to build or recommend.
 
 ## Git
 
-- When a development branch is finished, push it, open a pull request against its base branch, have the change reviewed, then enable auto-merge. Don't merge locally. (Exception: visual rounds, above.)
+- When a development branch is finished, have the change reviewed, then push it, open a pull request against its base branch and enable auto-merge. Don't merge locally. (Exception: visual rounds, above.)
 - After the review, hold auto-merge only when the PR must wait on a deploy or variable, and say why.
 - Read the repo's instructions for its actual base branch, fetch it, and create new branches from `origin/<base>`, never from whatever happens to be checked out; fetch before trusting any remote-tracking ref.
 - Never switch branches, reset or `git stash` in a primary or shared clone; do branch work in a worktree, at `.worktrees/<repo>/<branch>` beside the repo unless the project says otherwise.

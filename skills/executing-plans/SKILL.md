@@ -77,7 +77,7 @@ Record in the report how each line of its list was settled:
 
 Push the branch and open a PR with `gh pr create --body-file`. Enable auto-merge only once the review is settled (in visual/UX rounds, wait for the user to say the round is done).
 
-A task is done only once the merge response says merged and the base branch's checks pass on that commit. **running-long-jobs** says how to wait for both.
+A task is done only once the merge response says merged and, where the base branch runs checks, they pass on that merge commit: pick the run by the commit's SHA (`gh run list --commit <sha>`), not the newest one. A failure there is yours to fix or explain before you go on. A pull request to an outside project is done once it is sent. **running-long-jobs** says how to wait.
 
 Once the merge response says merged, remove this run's worktree and its local branch, as the way of working's Git says: `git -C <wt> status --porcelain` prints nothing, then `git worktree remove <wt>` and `git branch -d <branch>` (`-D` after a squash merge, since squashed commits never become ancestors). If the merge comes after this session ends, **cleaning-up-branches** finds it.
 
