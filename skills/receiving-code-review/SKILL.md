@@ -24,13 +24,13 @@ A review is evidence to check, not a list of orders. Verify each finding against
 
 ## Sort Each Finding
 
-**Fix it:** the finding shows the approved behavior failing in real use (a reasonable person using what the user approved gets the wrong result, an error, or a regression of something that worked). Fix it, then run the whole suite. The fix gets a test only when someone really hit it, or when it breaks a promise in the repo's `docs/promises.md`: then under **test-driven-development**, a test that reproduces the finding, watched failing, then passing. Otherwise fix it without one, and check the fix by running the case once.
+**Fix it:** the finding shows the approved behavior failing in real use (a reasonable person using what the user approved gets the wrong result, an error, or a regression of something that worked). Fix it, then run the whole suite. The fix gets a test only when someone really hit it, or when it breaks a promise in the repo's `docs/promises.md`: then under **test-driven-development**, a test that reproduces the finding, watched failing, then passing. Otherwise fix it without one, and check the fix by running the case before and after: for a review's finding this holds over what **test-driven-development** and **systematic-debugging** say about tests.
 
 **Push back with evidence:** the finding is wrong for this codebase. Say why in one or two sentences and point at the proof (the line, the test, the command output, the spec section). Examples: the code path it describes isn't reachable; the build target makes the "legacy" code necessary; the spec chose this behavior.
 
 **Follow-up line:** everything else. Style, naming, hypothetical cases, things nobody has hit, a reviewer's failing script for an input that hasn't happened, refactors, and improvements beyond the ask. Each gets one line in the report or an issue, and no code (the way of working, "Build for what has happened": a reviewer's or fuzzer's failing script hasn't happened).
 
-**One exception, for an outside project** (its maintainers are outside the user's own teams): a finding those maintainers would likely ask for is fixed, or stated in the pull request's description, even when the approved behavior works without it.
+**One exception, for an outside project** (its maintainers are outside the user's own teams): a finding those maintainers would likely ask for is fixed, or stated in the pull request's description, even when the approved behavior works without it. Its fix gets a test where that project's own changes do.
 
 A reviewer's severity label is advice. Grade a finding by what a person using the software gets if it ships.
 
