@@ -31,7 +31,7 @@ import sys
 import tomllib
 
 # Packages a machine adopts on top of the suite (`kempt adopt <name>`).
-ADOPTABLE = {"pi", "neovim", "casebook", "muda", "sift", "imprint", "cull", "sidebar"}
+ADOPTABLE = {"pi", "neovim", "casebook", "muda", "sift", "imprint", "cull", "sidebar", "tailscale"}
 
 # pi's permission file, which kempt also writes the permissions in.
 PI_POLICY = "~/.pi/agent/extensions/pi-permission-system/config.json"

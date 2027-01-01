@@ -63,6 +63,7 @@ These packages are not in `suite`; you add them on top of it. Ask your agent, or
 | `imprint` | publish npm packages with your agent | `kempt adopt imprint && kempt apply -yes` |
 | `cull` | weed out tests that don't earn their place | `kempt adopt cull && kempt apply -yes` |
 | `sidebar` | yazi, which cast's sidebar runs; adopting it turns cast's sidebar on (`sidebar = true` in `~/.config/cast/config.toml`, on macOS); its config is linked into `~/.config/yazi` and an existing one is backed up first | `kempt adopt sidebar && kempt apply -yes` |
+| `tailscale` | Tailscale, a private network between your devices, on macOS; it asks for your password and for approval in System Settings, and you sign in to it yourself | `kempt adopt tailscale && kempt apply -yes` |
 
 `kempt adopt` only saves the choice; `kempt apply` installs it. `pi` installs
 with npm on Node 24. On macOS Node comes from Homebrew's `node@24`, which

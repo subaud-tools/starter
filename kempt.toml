@@ -1,8 +1,8 @@
 # kempt.toml: the subaud starter. Sets up a machine for the subaud suite:
 # tmux and Ghostty, the 1.0 suite tools with their release setup (skills,
 # Claude Code plugin, pi channel), and the way of working (shared rules and
-# process skills). casebook, muda, sift, imprint, cull and the sidebar (yazi)
-# are packages a machine adopts on top, like pi and neovim.
+# process skills). casebook, muda, sift, imprint, cull, the sidebar (yazi)
+# and tailscale are packages a machine adopts on top, like pi and neovim.
 #
 # https://subaud.tools/setup.sh runs it, from the line on the account page:
 #
@@ -82,6 +82,20 @@ needs = ["core"]
   # yazi is not installed on Linux, so there is nothing to verify there.
   [[packages.sidebar.verify]]
   command-exists = "yazi"
+  only = { os = "darwin" }
+
+# ---------------------------------------------------------------------------
+# tailscale: the private network that lets your other devices reach this one.
+# Nothing in the suite needs it, so a machine adopts it (`kempt adopt
+# tailscale`). You sign in to it yourself, once on each device.
+# ---------------------------------------------------------------------------
+[packages.tailscale]
+description = "Tailscale (macOS), a private network between your devices"
+
+  # Ubuntu's own apt has no Tailscale, and kempt adds no apt source, so it
+  # stays macOS-only.
+  [[packages.tailscale.install]]
+  brew.casks = ["tailscale-app"]
   only = { os = "darwin" }
 
 # ---------------------------------------------------------------------------
