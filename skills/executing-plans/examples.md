@@ -15,7 +15,7 @@ Read this before dispatching the first worker of a run: the excuses that skip a 
 | "Tests should pass, the change was trivial" | "Should" is not evidence. The report needs the command and its output. |
 | "The reviewer said Worth considering, so it can wait" | Grade what the person gets. Re-grade, then sort. |
 | "The reviewer found more, so review again" | The review is finished when the approved behavior works and nothing regressed. New findings get sorted like the rest. |
-| "The fix is obvious, no need for a failing test first" | The failing test is the only proof the finding was real and is now gone. |
+| "The fix is obvious, no need to see it fail first" | Seeing it fail, in a test or in one run of the case where **receiving-code-review** gives it no test, is the only proof the finding was real and is now gone. |
 | "I'll fix the follow-ups too while I'm in there" | Every follow-up fixed is work the user did not ask for. Record them; the user decides. |
 
 ## Example Workflow
@@ -33,7 +33,7 @@ You: I'm using the executing-plans skill. The plan is 3 tasks, so I'm dispatchin
 Claude: one to fix before sending (progress interval hardcoded), one worth considering
 OpenAI: the same interval finding, and another one worth considering
 [Verify each: the hardcoded interval breaks the configured value the user approved → fix; the other two → follow-ups]
-[Fix inline: test_progress_interval_configurable RED → GREEN; suite 15/15; commit. Approved behavior works: review finished]
+[Fix inline, with no test, as no one hit it: the configured interval ignored before, used after; suite 14/14; commit. Approved behavior works: review finished]
 [Push; gh pr create --body-file, saying which reviews ran; enable auto-merge]
 [The merge response says merged and main's checks pass on that commit: done]
 
