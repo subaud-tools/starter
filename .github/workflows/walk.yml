@@ -25,9 +25,11 @@ on:
 permissions:
   contents: read
 
+# A newer release ends the walk still running for the last one: both would walk
+# what is live, and only the newest is.
 concurrency:
   group: walk-${{ github.event.pull_request.number || 'daily' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: true
 
 jobs:
   new-to-kempt:
