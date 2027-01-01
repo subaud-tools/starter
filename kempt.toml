@@ -93,7 +93,8 @@ needs = ["core"]
 description = "Tailscale (macOS), a private network between your devices"
 
   # Ubuntu's own apt has no Tailscale, and kempt adds no apt source, so it
-  # stays macOS-only.
+  # stays macOS-only. This is the standalone app: it can't run beside the App
+  # Store's, which kempt doesn't see.
   [[packages.tailscale.install]]
   brew.casks = ["tailscale-app"]
   only = { os = "darwin" }
