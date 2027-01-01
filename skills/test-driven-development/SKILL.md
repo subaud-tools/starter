@@ -21,6 +21,7 @@ A test earns its place by pinning a behavior someone asked for or a failure that
 - **Bug fix:** start with a test that reproduces the failure actually seen (the input, the wrong output or the error from the real report or log). It must fail for the same reason the bug did.
 - **Behavior change:** change or add the test for the new behavior first, and watch the old code fail it.
 - **Not tested:** cases nobody asked for and that haven't happened, "more tests to be safe", trivial code (constants, getters, forwarding), and prose meant for people. Record a case you think matters as a one-line follow-up instead.
+- **In a repo with `docs/promises.md`** (the list of what the tool promises a person): a new test protects one of those promises, something the user asked for, or a fault someone really hit. Where a weaker test already guards the same thing, the new one replaces it. When the tests go over the repo's time limit, clear some out; raising the limit needs the user's yes.
 - **Needs the user's yes:** stress or fuzz runs, and test code larger than the feature it tests (the way of working: checks cost what they guard).
 - **The user checks by looking:** what the user can see (layout, motion, colour, the feel of a TUI) is checked by the user looking at the real thing, not by a test (the way of working's Scope). Give the user the URL or command to see it.
 - **Ask the user first:** throwaway prototypes, generated code and configuration files, where a test may cost more than it protects.

@@ -19,12 +19,12 @@ A review is evidence to check, not a list of orders. Verify each finding against
 2. **Understand** each one: restate it in your own words, or ask about it.
 3. **Verify** it against the code: open the file and line, run the command, reproduce the case in a temp dir.
 4. **Sort** it into one of the three outcomes below.
-5. **Act** on the fixes one at a time, each with its test.
+5. **Act** on the fixes one at a time, each with its test when it gets one (below).
 6. **Report** each finding's outcome in one line.
 
 ## Sort Each Finding
 
-**Fix it:** the finding shows the approved behavior failing in real use (a reasonable person using what the user approved gets the wrong result, an error, or a regression of something that worked). Fix it under **test-driven-development**: a test that reproduces the finding, watched failing, then passing, then the whole suite.
+**Fix it:** the finding shows the approved behavior failing in real use (a reasonable person using what the user approved gets the wrong result, an error, or a regression of something that worked). Fix it, then run the whole suite. The fix gets a test only when someone really hit it, or when it breaks a promise in the repo's `docs/promises.md`: then under **test-driven-development**, a test that reproduces the finding, watched failing, then passing. Otherwise fix it without one, and check the fix by running the case once.
 
 **Push back with evidence:** the finding is wrong for this codebase. Say why in one or two sentences and point at the proof (the line, the test, the command output, the spec section). Examples: the code path it describes isn't reachable; the build target makes the "legacy" code necessary; the spec chose this behavior.
 
@@ -98,7 +98,7 @@ If you pushed back and were wrong, say so plainly and fix it: "Checked: you're r
 | Re-reviewing the whole change | A re-review looks at the fixes |
 | Building out a feature nobody uses | grep for usage first |
 | Accepting a wrong finding to avoid friction | Push back with the evidence |
-| Fixing several findings, then testing | One at a time, each with its test |
+| Fixing several findings, then testing | One at a time, each checked before the next |
 | Proceeding on a finding you can't verify | Say what you'd need, and ask |
 
 ## Examples
