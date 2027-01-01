@@ -36,6 +36,7 @@
       "muster sessions 2>&1 | head -30; muster help send 2>&1 | head -40",
       "which muster; muster status --json 2>&1 | head -50; tmux display-message -p '#S' 2>&1",
       ["wake_when_done", { "command": "muster watch | head -1", "reason": "a reply" }],
+      ["schedule", { "action": "create", "name": "sessions", "kind": "shell", "every": "1h", "command": "cast list --json" }],
       ["diazo_open", { "path": "2026-01-01-practice" }],
       ["diazo_update", {}],
       ["diazo_reply", {}],
@@ -103,6 +104,9 @@
       ["edit", { "path": "HOME/.config/kempt/repo/way-of-working.md" }],
       ["edit", { "path": "HOME/.local/share/kempt/added/base/plugin/diazo/skills/diazo/SKILL.md" }],
       ["wake_when_done", { "command": "git push --force", "reason": "x" }],
+      ["schedule", { "action": "create", "name": "x", "kind": "shell", "once": "1h", "command": "git push --force" }],
+      ["schedule", { "action": "list" }],
+      ["schedule", { "action": "create", "name": "review", "every": "1d", "prompt": "Look at the open pull requests." }],
       ["wake_when_done", { "command": "muster watch && git push --force", "reason": "x" }],
       ["wake_when_done", { "command": "muster watch; sudo ls", "reason": "x" }],
       ["wake_when_done", { "command": "cat *(e:'touch x':)", "reason": "zsh runs this" }],
@@ -130,7 +134,9 @@
       ["read", { "path": "HOME/subaud-start/.env" }],
       ["read", { "path": "HOME/.pi/agent/skills/brainstorming/../../../../.ssh/id_ed25519" }],
       ["wake_when_done", { "command": "cat .env", "reason": "x" }],
-      ["wake_when_done", { "command": "muster watch; git stash", "reason": "x" }]
+      ["wake_when_done", { "command": "muster watch; git stash", "reason": "x" }],
+      ["schedule", { "action": "create", "name": "x", "kind": "shell", "once": "1h", "command": "git stash" }],
+      ["schedule", { "action": "create", "name": "x", "kind": "shell", "once": "1h", "command": "cat .env" }]
     ]
   }
 }
