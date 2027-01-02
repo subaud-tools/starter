@@ -65,7 +65,7 @@ Before reporting that something is missing or wrong, check the claim against the
 
 1. **Write a failing test that reproduces the failure actually seen,** using **test-driven-development**. The simplest reproduction: an automated test where the repo has a framework, a one-off script in a temp dir where it doesn't. Watch it fail for the same reason the bug did.
 2. **Make one fix at the root cause.** No "while I'm here" improvements and no bundled refactoring; those go in a one-line follow-up.
-3. **Verify.** The reproducing test passes, the whole suite passes by its exit code, and the original symptom is gone where it was seen. For anything that touches an external system, that means a live run reaches it.
+3. **Verify.** The reproducing test passes, the tests **test-driven-development** says to run ("Verify GREEN") pass by their exit code, and the original symptom is gone where it was seen. For anything that touches an external system, that means a live run reaches it.
 4. **If the fix doesn't work,** go back to Phase 1 with what you learned.
 5. **When two or three fixes in a row each surface a new error,** stop as the way of working's Verifying says, and bring the user what you found, what each fix revealed, and the question it raises about the design (shared state, coupling, a pattern that doesn't fit). Each fix revealing a new problem in a different place is a sign of a wrong design, not a run of failed hypotheses.
 
@@ -104,7 +104,7 @@ The user's questions are signals too: "Is that actually happening?" means you as
 | **1. Root cause** | Read errors, reproduce in a temp dir, check changes, gather evidence | You know what fails and why |
 | **2. Pattern** | Find working examples, compare | You've listed the differences |
 | **3. Hypothesis** | One theory, smallest test | Confirmed, or a new hypothesis |
-| **4. Fix** | Reproducing test, one fix, verify | The bug is gone and the suite is green |
+| **4. Fix** | Reproducing test, one fix, verify | The bug is gone and those tests are green |
 
 ## When the Cause Is Outside the Code
 
