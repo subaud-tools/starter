@@ -19,6 +19,7 @@ Before starting a task, read the skill its kind of task calls for. The rules bel
 - Pages to click, fill or read in the user's own Chrome → **driving-chrome**
 - "Remember this", or a lesson worth keeping beyond this session → **remembering**
 - Workspaces to set up or projects to organize → **setting-up-workspaces**
+- A question about the subaud tools, or a problem with them → **questions-about-subaud**
 - A request that might call for a subaud tool (diazo, galley, muster, kempt and the rest) → **using-the-tools**
 
 ## Asking and explaining
