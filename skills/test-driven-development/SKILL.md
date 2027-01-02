@@ -123,7 +123,7 @@ Don't add features, refactor other code, or "improve" beyond the test.
 
 Run the test, then the tests for the code you changed and the code that uses it, even when the task named only one test file.
 
-**The whole suite runs once.** Where CI runs it and must pass before a merge, that is the run: don't also run it yourself. Where it doesn't, run it once, when the work is done.
+**The whole suite runs once, on the final code.** Where CI runs it and must pass before a merge, that is the run: don't also run it yourself. Where it doesn't, or the change goes to an outside project, run it once, after any review fixes and before it merges or goes out.
 
 - The test passes and the others you ran still pass.
 - The output is clean (no new errors or warnings).

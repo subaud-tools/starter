@@ -68,7 +68,7 @@ Every mode ends here. Review the whole change with **reviewing-a-change**: its t
 
 Record in the report how each line of its list was settled:
 
-- **Fixed:** `Final: fixed <finding> — <test name> RED→GREEN, suite <N>/<N>`, or the command run and its result in place of the test when the fix gets none. Re-dispatch the worker with these findings as its brief, or fix inline when they are small.
+- **Fixed:** `Final: fixed <finding> — <test name> RED→GREEN, tests run <N>/<N>`, or the command run and its result in place of the test when the fix gets none. Re-dispatch the worker with these findings as its brief, or fix inline when they are small.
 - **Stated in the pull request:** `Final: stated <finding>`.
 - **Left out because it is wrong:** `Final: Ruling: <finding> — <why the code stands> — <cost if wrong>`.
 - **Left out as a follow-up:** `Final: follow-up: <one-liner>`.

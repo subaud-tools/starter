@@ -33,7 +33,7 @@ You: I'm using the executing-plans skill. The plan is 3 tasks, so I'm dispatchin
 Claude: one to fix before sending (progress interval hardcoded), one worth considering
 OpenAI: the same interval finding, and another one worth considering
 [Verify each: the hardcoded interval breaks the configured value the user approved → fix; the other two → follow-ups]
-[Fix inline, with no test, as no one hit it: the configured interval ignored before, used after; suite 14/14; commit. Approved behavior works: review finished]
+[Fix inline, with no test, as no one hit it: the configured interval ignored before, used after; tests run 14/14; commit. Approved behavior works: review finished]
 [Push; gh pr create --body-file, saying which reviews ran; enable auto-merge]
 [The merge response says merged and main's checks pass on that commit: done]
 
