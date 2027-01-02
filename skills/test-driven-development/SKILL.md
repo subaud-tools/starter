@@ -33,7 +33,7 @@ flowchart LR
     red["RED: write a failing test"] --> vr{"Fails for the<br/>expected reason?"}
     vr -- "wrong failure" --> red
     vr -- yes --> green["GREEN: minimal code"]
-    green --> vg{"Passes, and the<br/>suite is green?"}
+    green --> vg{"Passes, and the tests<br/>around it are green?"}
     vg -- no --> green
     vg -- yes --> refactor["REFACTOR: clean up"]
     refactor --> vg
@@ -121,12 +121,14 @@ Don't add features, refactor other code, or "improve" beyond the test.
 
 ### Verify GREEN: watch it pass
 
-Run the test, then the project's whole suite (bare `pytest`, `npm test`, `cargo test`, whatever the repo or its CI uses), even when the task named only one test file. A task's scope bounds the deliverable, not the verification.
+Run the test, then the tests for the code you changed and the code that uses it, even when the task named only one test file.
 
-- The test passes and the rest of the suite still passes.
+**The whole suite runs once.** Where CI runs it and must pass before a merge, that is the run: don't also run it yourself. Where it doesn't, run it once, when the work is done.
+
+- The test passes and the others you ran still pass.
 - The output is clean (no new errors or warnings).
 - If the test fails, fix the code, not the test.
-- Any failure in the suite, including one you didn't cause, goes in your report by name.
+- Any failure you see, including one you didn't cause, goes in your report by name.
 
 The verdict is the exit code, not piped or summarized output (the way of working, "Verifying").
 
@@ -204,7 +206,7 @@ Before calling the work done:
 - [ ] Each behavior the spec or plan asks for has a test, and each reported bug has a test reproducing it.
 - [ ] You watched each test fail for the expected reason before implementing.
 - [ ] You wrote minimal code to pass each test.
-- [ ] The whole suite passes by its exit code, with clean output.
+- [ ] The tests for what changed pass by their exit code, with clean output, and the whole suite has its one run ("Verify GREEN").
 - [ ] Tests use real code (mocks only where the real dependency is slow or external).
 - [ ] No tests for cases nobody asked for; those are follow-up lines.
 - [ ] Anything the user can see has been put in front of the user to look at.
